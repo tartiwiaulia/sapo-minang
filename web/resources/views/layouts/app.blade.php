@@ -127,7 +127,7 @@
         <footer class="mt-auto">
             <svg class="sambung-ombak -mt-px text-arang" style="background: {{ $atasFooter ?? 'transparent' }}" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c160-30 320-30 480 0s320 30 480 0 320-30 480 0v30H0z" fill="currentColor"/></svg>
             <div class="bg-arang pb-24 text-krem/70 md:pb-0">
-                <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
+                <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
                     <div>
                         <x-merek :gelap="true" />
                         <p class="mt-2 max-w-sm text-sm">Belajar menyapa keluarga Minangkabau dengan benar: dihitung dengan aturan adat, ditunjukkan di pohonmu sendiri.</p>
@@ -141,9 +141,9 @@
                     <div class="text-sm">
                         <p class="mb-2 font-semibold text-krem">Tentang</p>
                         <a href="{{ route('sumber') }}" class="block py-1 hover:text-emas">Sumber &amp; Lisensi</a>
-                        <p class="pt-1 text-xs text-krem/45">Tekinfo Hackathon 2026 · data belum dicek penutur asli</p>
                     </div>
                 </div>
+                <div class="mx-auto max-w-6xl border-t border-krem/10 px-4 py-5 text-xs text-krem/45 sm:px-6">© {{ date('Y') }} SapoMinang</div>
             </div>
         </footer>
     @endunless
