@@ -38,19 +38,17 @@
     {{-- bilah atas --}}
     <header class="vt-kepala sticky top-0 z-40 bg-krem/80 shadow-[0_1px_0_rgba(155,28,28,.06),0_8px_24px_-18px_rgba(90,40,10,.35)] backdrop-blur-xl">
         <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
-            <a href="{{ route('beranda') }}" class="group flex items-center gap-2.5" aria-label="SapoMinang, ke beranda">
-                <x-ikon-gonjong class="h-7 w-9 text-marun transition duration-500 group-hover:-translate-y-0.5 group-hover:text-merah" />
-                <span class="merek font-display text-[1.35rem] font-semibold">Sapo<span class="kilau-emas">Minang</span></span>
+            <a href="{{ route('beranda') }}" class="group shrink-0 transition duration-300 hover:opacity-90" aria-label="SapoMinang, ke beranda">
+                <x-merek />
             </a>
-            <nav class="relative ml-auto hidden items-center gap-1 md:flex" aria-label="Utama">
+            <nav class="menu-pil relative ml-auto hidden items-center rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-arang/[.07] md:flex" aria-label="Utama" data-aktif="{{ $aktif === false ? -1 : $aktif }}">
+                <span class="menu-pil-aktif" aria-hidden="true"></span>
                 @foreach ($menu as $i => $m)
-                    <a href="{{ route($m['rute']) }}"
-                       @class(['relative rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300', 'text-marun' => $aktif === $i, 'text-arang/60 hover:bg-marun/5 hover:text-arang' => $aktif !== $i])
+                    <a href="{{ route($m['rute']) }}" data-indeks="{{ $i }}"
+                       @class(['relative z-[1] flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-300', 'text-krem' => $aktif === $i, 'text-arang/60 hover:text-arang' => $aktif !== $i])
                        @if ($aktif === $i) aria-current="page" @endif>
+                        <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $m['ikon'] }}"/></svg>
                         {{ $m['label'] }}
-                        @if ($aktif === $i)
-                            <span class="pucuak-penanda -bottom-[14px]" data-indeks="{{ $i }}" aria-hidden="true"><span></span></span>
-                        @endif
                     </a>
                 @endforeach
             </nav>
@@ -92,7 +90,7 @@
             <div class="bg-arang pb-24 text-krem/70 md:pb-0">
                 <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
                     <div>
-                        <p class="merek font-display text-2xl font-semibold text-krem">Sapo<span class="kilau-emas">Minang</span></p>
+                        <x-merek :gelap="true" />
                         <p class="mt-2 max-w-sm text-sm">Belajar menyapa keluarga Minangkabau dengan benar: dihitung dengan aturan adat, ditunjukkan di pohonmu sendiri.</p>
                     </div>
                     <div class="text-sm">
@@ -119,10 +117,7 @@
                 <a href="{{ route($m['rute']) }}"
                    @class(['relative flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition', 'text-marun' => $aktif === $i, 'text-arang/50' => $aktif !== $i])
                    @if ($aktif === $i) aria-current="page" @endif>
-                    @if ($aktif === $i)
-                        <span class="pucuak-penanda top-0 rotate-180" data-indeks="{{ $i }}" aria-hidden="true"><span></span></span>
-                    @endif
-                    <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $m['ikon'] }}"/></svg>
+                    <span @class(['grid h-8 w-14 place-items-center rounded-full transition duration-300', 'bg-marun/10' => $aktif === $i])><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $m['ikon'] }}"/></svg></span>
                     {{ $m['label'] }}
                 </a>
             @endforeach
@@ -150,20 +145,30 @@
     </div>
 
     <script>
-        // penanda pucuak rabuang meluncur halus dari menu sebelumnya ke menu sekarang
+        // pil menu aktif: diletakkan di bawah menu sekarang, meluncur halus dari menu sebelumnya
         (() => {
+            const nav = document.querySelector('.menu-pil');
+            if (!nav) return;
+            const pil = nav.querySelector('.menu-pil-aktif');
+            const kini = +nav.dataset.aktif;
+            const tautan = nav.querySelector(`[data-indeks="${kini}"]`);
             const dulu = sessionStorage.getItem('sm:tab');
-            document.querySelectorAll('.pucuak-penanda').forEach((el) => {
-                const kini = +el.dataset.indeks;
-                if (dulu !== null && +dulu !== kini && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    const tautan = el.closest('a');
-                    const lebar = tautan.offsetWidth + (tautan.closest('nav').classList.contains('md:hidden') ? 0 : 4);
-                    const jarak = (+dulu - kini) * lebar;
-                    el.animate([{ transform: `translateX(${jarak}px)`, opacity: 0.4 }, { transform: 'translateX(0)', opacity: 1 }],
-                        { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' });
-                }
-                sessionStorage.setItem('sm:tab', kini);
-            });
+            const taruh = (el) => {
+                pil.style.width = `${el.offsetWidth}px`;
+                pil.style.transform = `translateX(${el.offsetLeft - 4}px)`;
+            };
+            if (!tautan) { pil.style.opacity = '0'; sessionStorage.removeItem('sm:tab'); return; }
+            const asal = dulu !== null ? nav.querySelector(`[data-indeks="${dulu}"]`) : null;
+            if (asal && asal !== tautan && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                pil.style.transition = 'none';
+                taruh(asal);
+                pil.getBoundingClientRect();
+                pil.style.transition = '';
+            }
+            requestAnimationFrame(() => taruh(tautan));
+            addEventListener('resize', () => taruh(tautan));
+            document.fonts?.ready.then(() => taruh(tautan));
+            sessionStorage.setItem('sm:tab', kini);
         })();
     </script>
 </body>

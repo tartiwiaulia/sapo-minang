@@ -16,8 +16,8 @@
         <div>
             <label for="password" class="mb-1.5 block text-sm font-semibold">Kata sandi</label>
             <div class="relative">
-                <input id="password" name="password" :type="lihat ? 'text' : 'password'" autocomplete="current-password" required class="isian pr-24 @error('password') salah @enderror">
-                <button type="button" x-on:click="lihat = !lihat" class="absolute right-2 top-1/2 min-h-9 -translate-y-1/2 rounded-full px-3 text-xs font-semibold text-marun hover:bg-marun/5" x-text="lihat ? 'Sembunyikan' : 'Lihat'"></button>
+                <input id="password" name="password" :type="lihat ? 'text' : 'password'" autocomplete="current-password" required class="isian pr-14 @error('password') salah @enderror">
+                <x-tombol-mata class="absolute right-1.5 top-1/2 -translate-y-1/2" />
             </div>
             @error('password')<p class="mt-1 text-sm font-medium text-merah">{{ $message }}</p>@enderror
         </div>

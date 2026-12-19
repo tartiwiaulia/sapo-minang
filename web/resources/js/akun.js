@@ -6,7 +6,7 @@ const idUser = document.querySelector('meta[name="pengguna"]')?.content || 'tamu
 const KUNCI = `sapominang:akun:${idUser}`;
 
 export const LENCANA = [
-    { kode: 'pohon_pertama', nama: 'Pohon Pertama', syarat: 'Simpan 1 orang ke pohon', ikon: 'pohon', target: 1, dari: (a) => a.pohon.length - 4 },
+    { kode: 'pohon_pertama', nama: 'Pohon Pertama', syarat: 'Simpan 1 orang ke pohon', ikon: 'pohon', target: 1, dari: (a) => a.pohon.length },
     { kode: 'keluarga_lengkap', nama: 'Keluarga Lengkap', syarat: 'Isi pohon sampai 10 orang', ikon: 'rumah', target: 10, dari: (a) => a.pohon.length },
     { kode: 'rajin_bertanya', nama: 'Rajin Bertanya', syarat: 'Tanya 10 kali', ikon: 'chat', target: 10, dari: (a) => a.hitung.tanya },
     { kode: 'mamak_sejati', nama: 'Mamak Sejati', syarat: 'Dapat 3 bintang di Tebak Sapaan', ikon: 'bintang', target: 1, dari: (a) => (Object.values(a.rekor.tebak).some((b) => b >= 3) ? 1 : 0) },
@@ -61,7 +61,7 @@ function awal() {
         terakhir: null,
         avatar: 'etek',
         lencana: [],
-        pohon: ['ibu', 'ayah', 'saudara_pr_ibu', 'saudara_lk_ibu'], // 4 anggota awal
+        pohon: [], // pengguna baru: pohon masih kosong, hanya Aku
         hitung: { tanya: 0, kamus: 0 },
         statistik: { tebakBenar: 0, tebakTotal: 0, sopanBenar: 0, sopanTotal: 0, komboTerbaik: 0, peti: 0, xpTotal: 20 },
         rekor: { tebak: {}, sopan: {} },

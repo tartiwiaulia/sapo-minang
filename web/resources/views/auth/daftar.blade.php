@@ -24,11 +24,17 @@
         <div class="grid gap-4 sm:grid-cols-2">
             <div>
                 <label for="password" class="mb-1.5 block text-sm font-semibold">Kata sandi</label>
-                <input id="password" name="password" :type="lihat ? 'text' : 'password'" x-model="sandi" autocomplete="new-password" required class="isian @error('password') salah @enderror">
+                <div class="relative">
+                    <input id="password" name="password" :type="lihat ? 'text' : 'password'" x-model="sandi" autocomplete="new-password" required class="isian pr-14 @error('password') salah @enderror">
+                    <x-tombol-mata class="absolute right-1.5 top-1/2 -translate-y-1/2" />
+                </div>
             </div>
             <div>
                 <label for="password_confirmation" class="mb-1.5 block text-sm font-semibold">Ulangi kata sandi</label>
-                <input id="password_confirmation" name="password_confirmation" :type="lihat ? 'text' : 'password'" x-model="ulang" autocomplete="new-password" required class="isian" :class="ulang && ulang !== sandi && 'salah'">
+                <div class="relative">
+                    <input id="password_confirmation" name="password_confirmation" :type="lihat ? 'text' : 'password'" x-model="ulang" autocomplete="new-password" required class="isian pr-14" :class="ulang && ulang !== sandi && 'salah'">
+                    <x-tombol-mata class="absolute right-1.5 top-1/2 -translate-y-1/2" />
+                </div>
             </div>
         </div>
         <div class="-mt-1 flex items-center gap-3">
@@ -36,7 +42,6 @@
                 <template x-for="n in 3"><span class="h-1.5 flex-1 rounded-full transition-colors duration-500" :class="n <= kuat ? (kuat === 1 ? 'bg-merah' : kuat === 2 ? 'bg-emas' : 'bg-suku') : 'bg-arang/10'"></span></template>
             </div>
             <span class="text-xs text-arang/55" x-text="!sandi ? 'Min. 8 karakter, huruf + angka' : ['Terlalu lemah', 'Lemah', 'Cukup', 'Kuat'][kuat]"></span>
-            <button type="button" x-on:click="lihat = !lihat" class="text-xs font-semibold text-marun hover:underline" x-text="lihat ? 'Sembunyikan' : 'Lihat'"></button>
         </div>
         @error('password')<p class="-mt-2 text-sm font-medium text-merah">{{ $message }}</p>@enderror
         <p x-show="ulang && ulang !== sandi" x-cloak class="-mt-2 text-sm text-merah">Kata sandi belum sama.</p>

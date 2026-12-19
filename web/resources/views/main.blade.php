@@ -78,19 +78,19 @@
             </ul>
         </div>
         <div class="ungkap panel-gelap flex flex-col items-center justify-center p-5 text-center" x-data="{ hadiah: 0 }">
-            <svg viewBox="0 0 120 100" class="w-28" :class="$store.akun.petiSiap && 'peti-goyang'" aria-hidden="true">
+            <svg viewBox="0 -36 120 136" class="w-28 overflow-visible" :class="$store.akun.petiSiap && 'peti-goyang'" aria-hidden="true">
                 <ellipse cx="60" cy="92" rx="44" ry="6" fill="#000" opacity=".3"/>
                 <rect x="16" y="44" width="88" height="44" rx="6" fill="#7a4a2a"/>
                 <rect x="16" y="44" width="88" height="10" fill="#5b3519"/>
                 <path d="M16 54h88" stroke="#e5a823" stroke-width="3"/>
-                <g :style="$store.akun.misi.peti ? 'transform: rotate(-28deg) translate(-6px,-10px); transform-origin: 16px 44px; transition: transform .8s cubic-bezier(.22,1,.36,1)' : 'transition: transform .8s'">
+                <g :style="$store.akun.misi.peti ? 'transform: rotate(-22deg); transform-origin: 16px 44px; transform-box: view-box; transition: transform .7s cubic-bezier(.22,1,.36,1)' : 'transform-origin: 16px 44px; transform-box: view-box; transition: transform .7s'">
                     <path d="M16 44c0-16 12-26 44-26s44 10 44 26z" fill="#9b1c1c"/>
                     <path d="M16 44c0-16 12-26 44-26s44 10 44 26" fill="none" stroke="#e5a823" stroke-width="3"/>
                     <path d="M30 30l6 8 6-8 6 8 6-8 6 8 6-8 6 8 6-8 6 8" fill="none" stroke="#e5a823" stroke-width="1.6" opacity=".8"/>
                 </g>
                 <rect x="52" y="40" width="16" height="18" rx="3" fill="#e5a823"/>
                 <circle cx="60" cy="49" r="3" fill="#5b3519"/>
-                <g x-show="$store.akun.misi.peti"><circle cx="60" cy="36" r="16" fill="#ffd56a" opacity=".5"/></g>
+                <g x-show="$store.akun.misi.peti" class="cahaya-peti"><ellipse cx="62" cy="40" rx="34" ry="10" fill="#ffd56a" opacity=".55"/><path d="M40 40 30 4M62 38V-2M84 40l10-36" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
             </svg>
             <p class="mt-2 font-display text-xl font-semibold">Peti Songket</p>
             <p class="mt-1 text-xs text-krem/65" x-show="!$store.akun.misi.peti && !$store.akun.petiSiap">Selesaikan 3 misi untuk membukanya.</p>

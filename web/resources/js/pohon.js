@@ -57,6 +57,7 @@ export function buatPohon(ref, { onPilih } = {}) {
     const simpul = new Map(); // kode -> { el, garis, denyut, fase }
     let anggota = [];
     let hantu = null;
+    let jejak = []; // simpul perantara sementara (jalur menuju jawaban), belum disimpan
     let dipilih = null;
 
     // ---------- buat simpul ----------
@@ -135,8 +136,8 @@ export function buatPohon(ref, { onPilih } = {}) {
     }
 
     // ---------- gambar ----------
-    function render({ tumbuhkan = [] } = {}) {
-        const target = new Set(['aku', ...anggota, ...(hantu ? [hantu] : [])]);
+    function render({ tumbuhkan = [], tahan = new Set() } = {}) {
+        const target = new Set(['aku', ...anggota, ...jejak, ...(hantu ? [hantu] : [])]);
         // hapus yang tidak ada lagi
         for (const [kode, info] of simpul) {
             if (!target.has(kode)) {
@@ -160,32 +161,114 @@ export function buatPohon(ref, { onPilih } = {}) {
             info.garis?.remove();
             info.denyut?.remove();
             Object.assign(info, buatGaris(kode, target));
-            info.el.classList.toggle('hantu', kode === hantu);
-            info.garis.classList.toggle('garis-bayangan', kode === hantu);
-            if (!adaSebelumnya || tumbuhkan.includes(kode)) tumbuh(kode, info);
+            const sementara = kode === hantu || jejak.includes(kode);
+            info.el.classList.toggle('hantu', sementara);
+            info.el.classList.toggle('jejak', jejak.includes(kode));
+            info.garis.classList.toggle('garis-bayangan', sementara);
+            if (tahan.has(kode) && !adaSebelumnya) {
+                // muncul nanti, saat cahaya alur sampai di simpul ini
+                info.el.querySelector('.simpul-papan').style.opacity = '0';
+                info.garis.style.opacity = '0';
+                info.denyut.style.opacity = '0';
+            } else if (!adaSebelumnya || tumbuhkan.includes(kode)) tumbuh(kode, info);
         }
         sorot(dipilih);
     }
 
-    function nyalakanJalur(kode) {
-        const urutan = ['aku'];
+    /** urutan simpul dari aku ke kode, lewat perantara yang punya posisi di pohon */
+    function urutanJalur(kode) {
         const langkah = HUBUNGAN[kode].jalur.split(' > ');
+        const urutan = ['aku'];
         for (let i = 1; i < langkah.length; i++) {
             const k = JALUR_KE_KODE[langkah.slice(0, i).join(' > ')];
-            if (k && simpul.has(k)) urutan.push(k);
+            if (k && POS[k]) urutan.push(k);
         }
         urutan.push(kode);
-        urutan.forEach((k, i) => {
-            setTimeout(() => {
-                const info = simpul.get(k);
-                if (!info) return;
-                info.el.classList.add('menyala');
-                info.garis?.classList.add('garis-nyala');
-                setTimeout(() => {
-                    info.el.classList.remove('menyala');
-                    info.garis?.classList.remove('garis-nyala');
-                }, 1400);
-            }, i * 150);
+        return urutan;
+    }
+
+    /** bingkai kamera supaya semua simpul di daftar terlihat */
+    function bingkaiKe(daftar, sMaks = 1.9) {
+        const w = panggung.clientWidth;
+        const h = panggung.clientHeight;
+        const titikLayar = daftar.map((k) => {
+            const [x, y] = POS[k];
+            return [bingkai.offsetLeft + (bingkai.offsetWidth * x) / LEBAR - w / 2, bingkai.offsetTop + (bingkai.offsetHeight * y) / TINGGI + 16 - h / 2];
+        });
+        const xs = titikLayar.map((t) => t[0]);
+        const ys = titikLayar.map((t) => t[1]);
+        const bw = Math.max(...xs) - Math.min(...xs) + 220;
+        const bh = Math.max(...ys) - Math.min(...ys) + 160;
+        const s = batasS(Math.min(sMaks, w / bw, h / bh));
+        const cx = (Math.max(...xs) + Math.min(...xs)) / 2;
+        const cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+        Object.assign(tuju, { s, x: -s * cx, y: -s * cy });
+        batasGeser(tuju);
+        gerakKamera();
+    }
+
+    /** cahaya emas mengalir dari aku ke jawaban; tiap simpul muncul saat dilewati */
+    let idAlur = 0; // dinaikkan setiap pratinjau baru, supaya alur lama berhenti
+    function alirkan(urutan, { tahan }) {
+        const id = idAlur;
+        const ruas = 0.42; // detik per ruas
+        const kunang = document.createElementNS(ns, 'circle');
+        kunang.setAttribute('r', '9');
+        kunang.setAttribute('class', 'kunang-alur');
+        gGaris.appendChild(kunang);
+        const sisa = [];
+        const tiba = (k) => {
+            const info = simpul.get(k);
+            if (!info) return;
+            const papan = info.el.querySelector('.simpul-papan');
+            if (tahan.has(k)) {
+                if (info.garis) animate(info.garis, { opacity: [0, 1] }, { duration: 0.3 });
+                if (info.denyut) info.denyut.style.opacity = '';
+                animate(papan, { opacity: [0, 1], scale: [0.5, 1.08, 1], y: [-8, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+            } else {
+                animate(papan, { scale: [1, 1.12, 1] }, { duration: 0.4, ease: [0.22, 1, 0.36, 1] });
+            }
+            info.el.classList.add('menyala');
+            setTimeout(() => info.el.classList.remove('menyala'), 1500);
+        };
+        tiba('aku');
+        if (kurangiGerak()) {
+            urutan.slice(1).forEach(tiba);
+            kunang.remove();
+            return Promise.resolve();
+        }
+        return urutan.slice(1).reduce((janji, ke, i) => janji.then(() => {
+            if (id !== idAlur) return;
+            const dari = urutan[i];
+            const akhir = HUBUNGAN[ke].jalur.split(' > ').at(-1);
+            const d = jalurGaris(dari, ke, akhir === 'suami' || akhir === 'istri' ? 'nikah' : 'darah');
+            const jalur = document.createElementNS(ns, 'path');
+            jalur.setAttribute('d', d);
+            jalur.setAttribute('class', 'garis-alur');
+            gGaris.insertBefore(jalur, kunang);
+            sisa.push(jalur);
+            const len = jalur.getTotalLength();
+            jalur.style.strokeDasharray = `${len}`;
+            animate(jalur, { strokeDashoffset: [len, 0] }, { duration: ruas, ease: 'easeInOut' });
+            return new Promise((selesai) => {
+                const t0 = performance.now();
+                const langkah = (now) => {
+                    const u = Math.min(1, (now - t0) / (ruas * 1000));
+                    const e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+                    const pt = jalur.getPointAtLength(len * e);
+                    kunang.setAttribute('cx', pt.x.toFixed(1));
+                    kunang.setAttribute('cy', pt.y.toFixed(1));
+                    if (u < 1) requestAnimationFrame(langkah);
+                    else {
+                        tiba(ke);
+                        selesai();
+                    }
+                };
+                requestAnimationFrame(langkah);
+            });
+        }), Promise.resolve()).then(() => {
+            animate(kunang, { opacity: 0, r: 22 }, { duration: 0.5 }).then(() => kunang.remove());
+            setTimeout(() => sisa.forEach((j) => animate(j, { opacity: 0 }, { duration: 0.8 }).then(() => j.remove())), 900);
         });
     }
 
@@ -464,22 +547,35 @@ export function buatPohon(ref, { onPilih } = {}) {
         },
         /** tampilkan simpul hantu dan nyalakan jalurnya (pohon belum berubah) */
         pratinjau(kode) {
+            idAlur++;
+            const urutan = urutanJalur(kode);
+            const baru = urutan.filter((k) => k !== 'aku' && !anggota.includes(k) && !simpul.has(k));
             hantu = anggota.includes(kode) ? null : kode;
-            render();
-            fokus(kode);
-            setTimeout(() => nyalakanJalur(kode), hantu ? 900 : 200);
+            jejak = urutan.filter((k) => k !== 'aku' && k !== kode && !anggota.includes(k));
+            render({ tahan: new Set(baru) });
+            bingkaiKe(urutan);
+            const id = idAlur;
+            setTimeout(() => {
+                if (id !== idAlur) return;
+                alirkan(urutan, { tahan: new Set(baru) }).then(() => {
+                    if (id === idAlur) setTimeout(() => id === idAlur && fokus(kode, Math.max(tuju.s, 1.55)), 350);
+                });
+            }, 280);
         },
         fokus,
         zoom: (faktor) => zoomKe(tuju.s * faktor),
         aturUlangKamera,
         hapusPratinjau() {
-            if (!hantu) return;
+            if (!hantu && !jejak.length) return;
+            idAlur++;
             hantu = null;
+            jejak = [];
             render();
         },
         /** hantu menjadi padat + percikan emas */
         simpan(kode) {
             hantu = null;
+            jejak = [];
             if (!anggota.includes(kode)) anggota = [...anggota, kode];
             render();
             const info = simpul.get(kode);

@@ -4,7 +4,7 @@
     <aside class="panel-marun relative hidden overflow-hidden p-8 md:flex md:flex-col">
         <div class="tekstur-tenun pointer-events-none absolute inset-0 opacity-15" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-[radial-gradient(closest-side,rgba(255,213,106,.35),transparent)]" aria-hidden="true"></div>
-        <p class="relative merek font-display text-3xl font-semibold">Sapo<span class="text-emas">Minang</span></p>
+        <x-merek ukuran="lg" :gelap="true" class="relative" />
         <h2 class="relative mt-6 font-display text-4xl font-semibold leading-tight">{{ $judulKiri }}</h2>
         <ul class="relative mt-6 space-y-3 text-sm text-krem/85">
             @foreach ($poin as $p)

@@ -5,9 +5,9 @@ import { animate, inView, stagger } from 'motion';
 export const kurangiGerak = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const PEGAS = {
-    lembut: { type: 'spring', bounce: 0.15, visualDuration: 0.6 },
-    kenyal: { type: 'spring', bounce: 0.3, visualDuration: 0.6 },
-    cepat: { type: 'spring', bounce: 0.1, visualDuration: 0.35 },
+    lembut: { type: 'spring', bounce: 0.12, visualDuration: 0.4 },
+    kenyal: { type: 'spring', bounce: 0.25, visualDuration: 0.4 },
+    cepat: { type: 'spring', bounce: 0.1, visualDuration: 0.25 },
 };
 
 /** Jalankan animasi, atau langsung lompat ke akhir kalau gerak dikurangi. */
@@ -55,7 +55,7 @@ export function xpApung(teks, el) {
     t.style.top = `${r.top}px`;
     document.body.appendChild(t);
     percikEmas(r.left + r.width / 2, r.top + 6, 6);
-    animate(t, { x: ['-50%', '-50%'], y: [0, -56], opacity: [0, 1, 1, 0], scale: [0.7, 1.1, 1, 1] }, { duration: kurangiGerak() ? 0.6 : 1.6, ease: [0.22, 1, 0.36, 1] }).then(() => t.remove());
+    animate(t, { x: ['-50%', '-50%'], y: [0, -56], opacity: [0, 1, 1, 0], scale: [0.7, 1.1, 1, 1] }, { duration: kurangiGerak() ? 0.6 : 1.1, ease: [0.22, 1, 0.36, 1] }).then(() => t.remove());
 }
 
 /** Konfeti belah ketupat songket + kelopak bunga emas. */
@@ -106,17 +106,17 @@ function pasangUngkap() {
     document.querySelectorAll('[data-ungkap-grup]').forEach((grup) => {
         inView(grup, () => {
             const anak = grup.querySelectorAll('.ungkap');
-            gerak(anak, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: stagger(0.09) });
-        }, { amount: 0.2 });
+            gerak(anak, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: stagger(0.04) });
+        }, { amount: 0.05, margin: '0px 0px -8% 0px' });
     });
     document.querySelectorAll('.ungkap:not([data-ungkap-grup] .ungkap)').forEach((el) => {
-        inView(el, () => gerak(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: [0.22, 1, 0.36, 1] }), { amount: 0.2 });
+        inView(el, () => gerak(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] }), { amount: 0.05, margin: '0px 0px -8% 0px' });
     });
     document.querySelectorAll('.garis-ukir').forEach((svg) => {
         const jalur = svg.querySelectorAll('path');
         jalur.forEach((p) => p.style.setProperty('--panjang', Math.ceil(p.getTotalLength())));
         inView(svg, () => {
-            animate(jalur, { strokeDashoffset: 0 }, { duration: kurangiGerak() ? 0.01 : 1.6, ease: [0.22, 1, 0.36, 1], delay: stagger(0.15) });
+            animate(jalur, { strokeDashoffset: 0 }, { duration: kurangiGerak() ? 0.01 : 0.9, ease: [0.22, 1, 0.36, 1], delay: stagger(0.08) });
         }, { amount: 0.5 });
     });
 }

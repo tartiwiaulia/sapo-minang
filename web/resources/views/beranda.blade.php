@@ -113,8 +113,8 @@
         <svg class="sambung-ombak -mb-px text-[#fbf3e2]" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c240 40 480 40 720 0s480-40 720 0v40H0z" fill="currentColor"/></svg>
     </section>
 
-    {{-- ===== CARA KERJANYA ===== --}}
-    <section class="relative bg-[#fbf3e2]">
+    {{-- ===== CARA KERJANYA: demo yang berjalan sendiri ===== --}}
+    <section class="relative bg-[#fbf3e2]" x-data="caraKerja">
         <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
             <div class="mx-auto max-w-2xl text-center" data-ungkap-grup>
                 <p class="ungkap text-xs font-bold uppercase tracking-[0.2em] text-marun">Cara kerjanya</p>
@@ -122,53 +122,123 @@
                 <p class="ungkap mt-4 text-lg text-arang/70">Jawabannya tidak ditebak. AI memahami kalimatmu, lalu aturan adat yang menghitung sapaannya.</p>
             </div>
 
-            <div class="relative mt-14 grid gap-6 md:grid-cols-4" data-ungkap-grup>
-                {{-- garis alir penghubung langkah (desktop) --}}
-                <svg class="pointer-events-none absolute left-[12%] right-[12%] top-[46px] hidden h-4 md:block" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="langkah-garis" d="M0 2h100" stroke="#e5a823" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
-                </svg>
-                @foreach ([
-                    ['n' => 1, 'judul' => 'Ketik bebas', 'isi' => '“Suami etek aku panggil apa?” Boleh Indonesia, Minang, atau campur.', 'warna' => 'bg-marun'],
-                    ['n' => 2, 'judul' => 'Dihitung adat', 'isi' => 'AI mengenali jalurnya (ibu → saudara perempuan → suami), lalu mesin aturan menghitung sapaannya.', 'warna' => 'bg-emas-tua'],
-                    ['n' => 3, 'judul' => 'Kartu bisa dibalik', 'isi' => 'Depan: sapaannya. Balik kartu: alasan, posisi suku, peran adat, dan sumbernya.', 'warna' => 'bg-oranye'],
-                    ['n' => 4, 'judul' => 'Tumbuh di pohonmu', 'isi' => 'Orangnya muncul di pohon keluargamu, kamera mendekat, lalu tinggal tekan Simpan.', 'warna' => 'bg-suku'],
-                ] as $l)
-                    <article class="ungkap relative text-center">
-                        <span class="relative z-10 mx-auto grid size-[92px] place-items-center rounded-full bg-white shadow-[0_14px_30px_-18px_rgba(90,40,10,.6)] ring-8 ring-[#fbf3e2]">
-                            <span class="grid size-14 place-items-center rounded-full {{ $l['warna'] }} font-display text-2xl font-semibold text-white">{{ $l['n'] }}</span>
-                        </span>
-                        <h3 class="mt-5 font-display text-xl font-semibold">{{ $l['judul'] }}</h3>
-                        <p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-arang/70">{{ $l['isi'] }}</p>
-                    </article>
-                @endforeach
-            </div>
+            <div class="mt-12 grid items-stretch gap-6 lg:grid-cols-[22rem_1fr]" x-on:mouseenter="jeda = true" x-on:mouseleave="jeda = false" data-ungkap-grup>
+                {{-- daftar langkah --}}
+                <ol class="ungkap flex flex-col gap-2.5" role="tablist" aria-label="Langkah cara kerja">
+                    @foreach ([
+                        ['Ketik bebas', 'Indonesia, Minang, atau campur. Boleh singkat dan salah ketik.'],
+                        ['Jalurnya dihitung', 'AI mengenali jalurnya, lalu mesin aturan adat menghitung sapaannya.'],
+                        ['Kartu bisa dibalik', 'Depan: sapaannya. Belakang: alasan, posisi suku, dan sumbernya.'],
+                        ['Tumbuh di pohonmu', 'Cahaya mengalir dari Aku ke orangnya, lalu tinggal tekan Simpan.'],
+                    ] as $i => [$judul, $isi])
+                        <li>
+                            <button type="button" role="tab" :aria-selected="langkah === {{ $i }}" x-on:click="pilih({{ $i }})"
+                                    class="group relative w-full overflow-hidden rounded-2xl p-4 text-left transition duration-300"
+                                    :class="langkah === {{ $i }} ? 'bg-white shadow-[0_14px_30px_-18px_rgba(90,40,10,.55)] ring-1 ring-emas/40' : 'hover:bg-white/60'">
+                                <span class="flex items-start gap-3">
+                                    <span class="grid size-9 shrink-0 place-items-center rounded-full font-display text-lg font-semibold transition duration-300"
+                                          :class="langkah === {{ $i }} ? 'bg-marun text-krem' : langkah > {{ $i }} ? 'bg-suku text-white' : 'bg-arang/[.07] text-arang/50'">{{ $i + 1 }}</span>
+                                    <span>
+                                        <span class="block font-display text-lg font-semibold leading-tight">{{ $judul }}</span>
+                                        <span class="mt-0.5 block text-sm leading-snug text-arang/65">{{ $isi }}</span>
+                                    </span>
+                                </span>
+                                <span class="absolute inset-x-0 bottom-0 h-[3px] bg-arang/[.05]" x-show="langkah === {{ $i }}">
+                                    <span class="block h-full origin-left bg-gradient-to-r from-emas to-oranye" :style="`transform: scaleX(${progres})`"></span>
+                                </span>
+                            </button>
+                        </li>
+                    @endforeach
+                    <a href="{{ route('tanya', ['q' => 'suami etek dari pihak ibu aku panggil apa?']) }}" class="tombol tombol-utama mt-2 self-start">Coba sendiri</a>
+                </ol>
 
-            {{-- pratinjau hidup: kartu berputar sendiri + pohon kecil menyala --}}
-            <div class="mt-16 grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-white to-[#fff6e3] p-6 shadow-[0_30px_60px_-40px_rgba(90,40,10,.6)] ring-1 ring-emas/20 md:grid-cols-2 md:p-10" data-ungkap-grup>
-                <div class="ungkap">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-suku">Contoh jawaban</p>
-                    <h3 class="mt-2 font-display text-3xl font-semibold">Kartu yang bisa dibalik</h3>
-                    <p class="mt-3 text-arang/70">Setiap jawaban di Tanya berbentuk kartu. Ketuk kartunya atau tekan <b>Balik kartu</b> untuk melihat sisi belakang: jalur hubungannya langkah demi langkah dan sumber tertulisnya.</p>
-                    <a href="{{ route('tanya', ['q' => 'suami etek dari pihak ibu aku panggil apa?']) }}" class="tombol tombol-utama mt-6">Coba pertanyaan ini</a>
-                </div>
-                <div class="ungkap grid place-items-center py-4" style="perspective: 1000px">
-                    <div class="pratinjau-balik relative h-56 w-80 max-w-full" style="transform-style: preserve-3d">
-                        <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden">
-                            <div class="flex h-full flex-col justify-center rounded-[19px] bg-[#fffaf0] p-6">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-arang/45">Panggil dia</p>
-                                <p class="font-display text-5xl font-semibold text-marun">Pak Etek</p>
-                                <p class="mt-1 text-sm text-arang/70">Suami saudara perempuan ibu</p>
-                                <span class="mt-3 inline-flex w-fit rounded-full bg-lain-muda px-2.5 py-1 text-xs font-bold text-lain">Suku lain</span>
+                {{-- panggung demo --}}
+                <div class="ungkap relative min-h-[23rem] overflow-hidden rounded-[2rem] bg-gradient-to-br from-white to-[#fff3da] shadow-[0_30px_60px_-40px_rgba(90,40,10,.6)] ring-1 ring-emas/25" aria-live="polite">
+                    <div class="tekstur-tenun pointer-events-none absolute inset-0 opacity-[.05]" aria-hidden="true"></div>
+
+                    {{-- 1. ketik --}}
+                    <div x-show="langkah === 0" x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 flex flex-col justify-center gap-4 p-6 md:p-10">
+                        <div class="flex items-end gap-3">
+                            <x-kerbau class="w-16 shrink-0" />
+                            <p class="rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-sm shadow-sm ring-1 ring-arang/5">Mau manggil siapa hari ini?</p>
+                        </div>
+                        <div class="ml-auto max-w-sm rounded-2xl rounded-br-sm bg-marun px-4 py-3 text-krem shadow-md" x-show="ketikan.length" x-transition.opacity>
+                            <span x-text="ketikan"></span><span class="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-krem/80 align-middle"></span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 shadow-sm ring-1 ring-emas/30">
+                            <span class="flex-1 truncate text-sm text-arang/40" x-text="ketikan ? '' : 'Tanya apa saja soal keluarga Minang…'"></span>
+                            <span class="grid size-9 place-items-center rounded-full bg-marun text-krem"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                    </div>
+
+                    {{-- 2. jalur dihitung --}}
+                    <div x-show="langkah === 1" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-arang/45">Jalur yang dikenali</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            @foreach (['Aku', 'Ibu', 'Saudara perempuan', 'Suaminya'] as $k => $simpul)
+                                @if ($k > 0)
+                                    <svg viewBox="0 0 24 24" class="size-5 transition duration-300" :class="nyala >= {{ $k }} ? 'text-emas' : 'text-arang/15'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                @endif
+                                <span class="rounded-full px-4 py-2 text-sm font-semibold transition duration-300"
+                                      :class="nyala >= {{ $k }} ? 'bg-arang text-krem shadow-[0_0_0_3px_rgba(229,168,35,.5)]' : 'bg-white text-arang/40 ring-1 ring-arang/10'">{{ $simpul }}</span>
+                            @endforeach
+                        </div>
+                        <div class="grid w-full max-w-md grid-cols-3 gap-2 text-center text-xs" x-show="nyala >= 3" x-transition.opacity.duration.300ms>
+                            <div class="rounded-2xl bg-white p-3 ring-1 ring-arang/5"><p class="text-arang/50">Sapaan</p><p class="font-display text-lg font-semibold text-marun">Pak Etek</p></div>
+                            <div class="rounded-2xl bg-white p-3 ring-1 ring-arang/5"><p class="text-arang/50">Posisi</p><p class="font-display text-lg font-semibold text-lain">Suku lain</p></div>
+                            <div class="rounded-2xl bg-white p-3 ring-1 ring-arang/5"><p class="text-arang/50">Peran</p><p class="font-display text-lg font-semibold">Sumando</p></div>
+                        </div>
+                    </div>
+
+                    {{-- 3. kartu dibalik --}}
+                    <div x-show="langkah === 2" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 grid place-items-center p-6" style="perspective: 1100px">
+                        <div class="relative h-60 w-full max-w-sm cursor-pointer transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style="transform-style: preserve-3d"
+                             :style="`transform: rotateY(${dibalik ? 180 : 0}deg)`" x-on:click="dibalik = !dibalik">
+                            <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden">
+                                <div class="relative flex h-full flex-col rounded-[19px] bg-[#fffaf0] p-6">
+                                    <div class="flex items-start justify-between">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-arang/45">Panggil dia</p>
+                                        <span class="rounded-full bg-lain-muda px-2.5 py-1 text-xs font-bold text-lain">Suku lain</span>
+                                    </div>
+                                    <p class="mt-1 font-display text-5xl font-semibold leading-none text-marun">Pak Etek</p>
+                                    <p class="mt-2 text-sm text-arang/70">Suami saudara perempuan ibu</p>
+                                    <p class="mt-1 text-sm text-arang/60">Juga dipanggil: <b class="text-arang">Pak Tuo · Sumando</b></p>
+                                    <span class="tombol-balik mt-auto w-fit"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg> Balik kartu · Kenapa?</span>
+                                    <span class="sudut-lipat" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden; transform: rotateY(180deg)">
+                                <div class="flex h-full flex-col rounded-[19px] bg-arang p-6 text-sm text-krem">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-krem/50">Kenapa Pak Etek?</p>
+                                    <ol class="mt-3 space-y-1.5 border-l-2 border-emas/60 pl-3">
+                                        <li>Ibumu</li><li>saudara perempuannya</li><li class="font-semibold text-emas">suaminya → Pak Etek</li>
+                                    </ol>
+                                    <p class="mt-3 leading-relaxed text-krem/75">Urang sumando yang menikah masuk ke kaum ibu; dihormati di rumah istrinya meski bukan sesuku.</p>
+                                    <p class="mt-auto text-xs text-krem/50">Sumber: S01, S02 · belum dicek penutur asli</p>
+                                </div>
                             </div>
                         </div>
-                        <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden; transform: rotateY(180deg)">
-                            <div class="flex h-full flex-col justify-center rounded-[19px] bg-arang p-6 text-sm text-krem">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-krem/50">Kenapa Pak Etek?</p>
-                                <p class="mt-2 text-emas">Aku → Ibu → Etek → suaminya</p>
-                                <p class="mt-2 text-krem/75">Urang sumando yang menikah masuk ke kaum ibu; dihormati di rumah istrinya meski bukan sesuku.</p>
-                                <p class="mt-2 text-xs text-krem/50">Sumber: S01, S02</p>
-                            </div>
-                        </div>
+                    </div>
+
+                    {{-- 4. tumbuh di pohon --}}
+                    <div x-show="langkah === 3" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 grid place-items-center p-4">
+                        <svg viewBox="0 0 360 300" class="h-full max-h-[21rem] w-full" aria-label="Pohon keluarga: cahaya mengalir dari Aku ke Amak, Etek, lalu Pak Etek muncul">
+                            <image href="/img/pohon.webp" x="59" y="0" width="242" height="300" preserveAspectRatio="xMidYMid meet"/>
+                            <path d="M180 214 Q180 147 152 82" stroke="#e5a823" stroke-width="2.5" fill="none" opacity=".9"/>
+                            <path d="M152 82 Q152 96 112 108" stroke="#e5a823" stroke-width="2.5" fill="none" opacity=".9"/>
+                            <path d="M112 108 Q95 84 76 130" class="demo-garis-baru" :class="tumbuh && 'tumbuh'" stroke="#ffcf4d" stroke-width="3" stroke-dasharray="160" fill="none"/>
+                            <g font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+                                <rect x="160" y="204" width="40" height="20" rx="6" fill="#9b1c1c" stroke="#e5a823" stroke-width="1.5"/><text x="180" y="218" fill="#fbf6ec">Aku</text>
+                                <rect x="128" y="72" width="48" height="20" rx="6" fill="#fff" stroke="#2f6b3f" stroke-width="1.5"/><text x="152" y="86" fill="#1a1512">Amak</text>
+                                <rect x="90" y="98" width="44" height="20" rx="6" fill="#fff" stroke="#2f6b3f" stroke-width="1.5"/><text x="112" y="112" fill="#1a1512">Etek</text>
+                                <g class="demo-simpul-baru" :class="tumbuh && 'tumbuh'">
+                                    <rect x="46" y="120" width="60" height="20" rx="6" fill="#fffaf0" stroke="#e5a823" stroke-width="2" stroke-dasharray="4 3"/><text x="76" y="134" fill="#1a1512">Pak Etek</text>
+                                </g>
+                            </g>
+                            <path x-ref="jalurDemo" d="M180 214 Q180 147 152 82 Q152 96 112 108 Q95 84 76 130" fill="none" stroke="none"/>
+                            <circle x-ref="kunangDemo" r="5" cx="180" cy="214" fill="#fff6c9" opacity="0" style="filter: drop-shadow(0 0 5px #ffcf4d)"/>
+                        </svg>
+                        <span class="absolute bottom-5 right-5 rounded-full bg-marun px-4 py-2 text-xs font-semibold text-krem shadow-md transition duration-500" :class="tumbuh ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'">+ Simpan ke pohon</span>
                     </div>
                 </div>
             </div>

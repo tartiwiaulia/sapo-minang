@@ -161,10 +161,17 @@
                         </svg>
                         <x-atap-gonjong id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
                         <x-atap-gonjong id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
-                        <div x-ref="lapisSimpul" class="absolute inset-0"></div>
+                        <div x-ref="lapisSimpul" class="absolute inset-0 z-[3]"></div>
                     </div>
                     <div x-ref="lapisDaun" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true"></div>
                 </div>
+            </div>
+
+            {{-- pohon masih kosong (pengguna baru) --}}
+            <div x-show="!akun.pohon.length && !pesan.length && !memuat" x-cloak x-transition.opacity.duration.400ms
+                 class="pointer-events-none absolute inset-x-0 top-[18%] z-[5] mx-auto w-[min(20rem,85%)] rounded-3xl bg-white/90 p-4 text-center shadow-lg ring-1 ring-emas/30 backdrop-blur">
+                <p class="font-display text-lg font-semibold">Pohonmu masih kosong</p>
+                <p class="mt-1 text-sm text-arang/65">Tanyakan satu orang keluargamu. Jalurnya akan menyala di sini, lalu tekan <b>Simpan ke pohon</b>.</p>
             </div>
 
             {{-- kontrol zoom --}}

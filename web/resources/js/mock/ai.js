@@ -1,84 +1,120 @@
 // MOCK layanan AI untuk frontend (mode contoh).
-// Bukan AI asli: hanya aturan kata kunci sederhana supaya layar bisa dicoba sebelum
-// layanan FastAPI siap. Bentuk keluarannya mengikuti kontrak kartu JSON di
-// PANGGIL-APO-LENGKAP.md (Bagian B, nomor 6). Ganti fungsi di sini dengan fetch ke
-// Laravel (/api/tanya, /api/nada) saat API asli sudah ada.
+// Bukan AI asli: aturan kata kunci supaya layar bisa dicoba sebelum layanan FastAPI siap.
+// Bentuk keluarannya mengikuti kontrak kartu JSON di PANGGIL-APO-LENGKAP.md (Bagian B, nomor 6).
+// Ganti fungsi di sini dengan fetch ke Laravel (/api/tanya, /api/nada) saat API asli sudah ada.
 
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA } from '../data/hubungan.js';
+import { KARTU_ADAT } from './adat.js';
 
+// jeda singkat supaya animasi "sedang berpikir" sempat terlihat, tapi tidak terasa lambat
 const tunda = (ms) => new Promise((r) => setTimeout(r, ms));
+const JEDA = () => (globalThis.TANPA_JEDA ? 0 : 450 + Math.random() * 250);
 
-// ---------- normalisasi ----------
+// ---------- normalisasi: singkatan, bahasa gaul, typo umum, istilah Minang ----------
+const GANTI = [
+    [/\b(?:dr|dri)\b/g, 'dari'],
+    [/\b(?:sdr|sodara|sudara|saudra)\b/g, 'saudara'],
+    [/\b(?:pr|cewek|cewe|cw|wanita|padusi)\b/g, 'perempuan'],
+    [/\b(?:lk|cowok|cowo|pria|lakilaki|laki2|lelaki)\b/g, 'laki-laki'],
+    [/\b(?:kk|kak|kaka|kakk)\b/g, 'kakak'],
+    [/\b(?:adk|dek|adek|adiak|adiek)\b/g, 'adik'],
+    [/\b(?:ank|anaknya|anakny)\b/g, 'anak'],
+    [/\b(?:nyokap|mak ku|amak den|induak|mande|umak|mamah|mami|bunda|ummi)\b/g, 'ibu'],
+    [/\b(?:bokap|bapa|bapak|papah|abah|ayahanda)\b/g, 'ayah'],
+    [/\b(?:bini|binik)\b/g, 'istri'],
+    [/(?<!-)\b(?:laki|lakinyo|suami nyo)\b(?!-)/g, 'suami'], // "laki etek" = suami etek (Minang)
+    [/\b(?:ponakan|kemenakan|kamanakan|keponakan)\b/g, 'keponakan'],
+    [/\b(?:gmn|gimana|bagaimana|bgmn)\b/g, 'bagaimana'],
+    [/\b(?:apa|ap|apo)\b/g, 'apa'],
+    [/\b(?:manggilnya|memanggil|dipanggil|panggilnya|panggilan|imbau|imbaukan|baimbau)\b/g, 'panggil'],
+    [/\b(?:nyebutnya|disebut|sebutan|sebutnya)\b/g, 'sebut'],
+    [/\b(?:yg|nan)\b/g, 'yang'],
+    [/\b(?:sm|samo)\b/g, 'sama'],
+    [/\b(?:den|ambo|awak|gue|gw|aq|ak|sy|saya)\b/g, 'aku'],
+    [/\b(kakak|adik|abang|saudara|anak|suami|istri|etek|mamak|uni|uda|nenek|kakek|ibu|ayah)(?:nya|ny|ku|mu|nyo)\b/g, '$1'],
+    [/\b(?:sia|siapo)\b/g, 'siapa'],
+];
+
 function rapikan(teks) {
-    return ` ${teks.toLowerCase()} `
-        .replace(/[?!.,;:()"']/g, ' ')
-        .replace(/\bdr\b/g, 'dari')
-        .replace(/\bsdr\b/g, 'saudara')
-        .replace(/\bpr\b/g, 'perempuan')
-        .replace(/\blk\b/g, 'laki-laki')
-        .replace(/laki laki/g, 'laki-laki')
-        .replace(/\s+/g, ' ');
+    let t = ` ${teks.toLowerCase()} `.replace(/[?!.,;:()"'’]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ');
+    t = t.replace(/laki laki/g, 'laki-laki');
+    for (const [re, ke] of GANTI) t = t.replace(re, ke);
+    return t.replace(/\s+/g, ' ');
 }
 
-const IBU = String.raw`\b(?:ibu|amak|mama|mandeh|bunda|umi)(?:ku|nya|mu)?\b`;
-const AYAH = String.raw`\b(?:ayah|bapak|papa|abak|apak|abah|abi|papi)(?:ku|nya|mu)?\b`;
-const PR_TANTE = String.raw`\b(?:etek|tante|bibi|uwo|mak tuo)\b`;
-const PR_SAUDARA = String.raw`\b(?:kakak|adik|saudara) perempuan\b|\bsaudari\b`;
-const LK_SAUDARA = String.raw`\b(?:kakak|adik|saudara) laki-laki\b`;
-const OM = String.raw`\b(?:om|paman|pakde)\b`;
+const IBU = String.raw`\b(?:ibu|amak|mama|mandeh|umi)(?:ku|nya|mu)?\b`;
+const AYAH = String.raw`\b(?:ayah|papa|abak|apak|abi|papi|bapak)(?:ku|nya|mu)?\b`;
+const PR_TANTE = String.raw`\b(?:etek|tante|bibi|uwo|mak tuo|mak uwo|osu|uncu|budhe|bude)\b`;
+const PR_SAUDARA = String.raw`\b(?:kakak|adik|saudara) perempuan\b|\bsaudari\b|\buni\b`;
+const LK_SAUDARA = String.raw`\b(?:kakak|adik|saudara) laki-laki\b|\buda\b|\babang\b|\bbang\b|\bmas\b`;
+const OM = String.raw`\b(?:om|paman|pakde|pak etek|pak tuo|pak uwo|pak osu)\b`;
+const SAUDARA_ORTU_NETRAL = String.raw`\b(?:kakak|adik|saudara)\b`;
 
 const ada = (t, pola) => new RegExp(pola).test(t);
-const semua = (t, ...pola) => pola.every((p) => ada(t, p));
-
 const tb = (pertanyaan, chip) => ({ tanyaBalik: { pertanyaan, chip } });
 
 // Urutan penting: yang paling spesifik dulu.
 const ATURAN = [
-    [(t) => ada(t, String.raw`\bmertua\b`), { belumDidukung: 'mertua' }],
+    [(t) => ada(t, String.raw`\b(?:mertua|mintuo laki|besan|cucu|menantu|minantu)\b`), (t) => ({ belumDidukung: t.match(/mertua|besan|cucu|menantu|minantu/)?.[0] ?? 'itu' })],
+
+    // ipar (ambigu)
+    [(t) => ada(t, String.raw`\bipar\b`), tb('Ipar yang mana?', ['Istri saudara laki-lakiku', 'Suami saudara perempuanku', 'Istri mamak'])],
 
     // suami ...
-    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, IBU), 'suami_saudara_pr_ibu'],
-    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, AYAH), 'suami_saudara_pr_ayah'],
-    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, `${PR_SAUDARA}|\\buni\\b`), 'suami_saudara_pr'],
+    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, IBU), 'suami_saudara_pr_ibu'],
+    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, AYAH), 'suami_saudara_pr_ayah'],
+    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, String.raw`\b(?:induak bako|bako)\b`), 'suami_saudara_pr_ayah'],
+    [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, PR_SAUDARA), 'suami_saudara_pr'],
     [(t) => ada(t, String.raw`\bsuami\b`) && ada(t, PR_TANTE), tb('Etek yang mana: dari pihak ibu atau ayah?', ['Suami etek dari pihak ibu', 'Suami etek dari pihak ayah'])],
+    [(t) => ada(t, String.raw`\bsumando\b`) && !ada(t, String.raw`apa itu|arti|peran|tugas`), tb('Urang sumando yang mana yang kamu maksud?', ['Suami etek dari pihak ibu', 'Suami kakak perempuanku', 'Apa itu urang sumando?'])],
 
     // istri ...
     [(t) => ada(t, String.raw`\bistri\b`) && (ada(t, String.raw`\bmamak\b`) || (ada(t, `${OM}|${LK_SAUDARA}`) && ada(t, IBU))), 'istri_saudara_lk_ibu'],
     [(t) => ada(t, String.raw`\bistri\b`) && ada(t, `${OM}|${LK_SAUDARA}`) && ada(t, AYAH), { belumDidukung: 'istri saudara laki-laki ayah' }],
-    [(t) => ada(t, String.raw`\bistri\b`) && ada(t, `${LK_SAUDARA}|\\buda\\b|\\babang\\b`), 'istri_saudara_lk'],
+    [(t) => ada(t, String.raw`\bistri\b`) && ada(t, LK_SAUDARA), 'istri_saudara_lk'],
     [(t) => ada(t, String.raw`\bistri\b`) && ada(t, OM), tb('Om yang mana: dari pihak ibu atau ayah?', ['Istri mamak (saudara laki-laki ibu)', 'Istri om dari pihak ayah'])],
 
     // anak ... / sepupu / keponakan
     [(t) => ada(t, String.raw`\banak\b`) && ada(t, String.raw`\bmamak\b`), 'anak_saudara_lk_ibu'],
-    [(t) => ada(t, String.raw`\banak bako\b`), 'anak_saudara_pr_ayah'],
-    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, IBU), 'anak_saudara_pr_ibu'],
-    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, AYAH), 'anak_saudara_pr_ayah'],
-    [(t) => ada(t, String.raw`\bsepupu\b`) || (ada(t, String.raw`\banak\b`) && ada(t, PR_TANTE)), tb('Sepupu dari mana?', ['Anak mamak', 'Anak etek dari pihak ibu', 'Anak etek dari pihak ayah'])],
-    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${PR_SAUDARA}|\\buni\\b`), 'anak_saudara_pr'],
-    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${LK_SAUDARA}|\\buda\\b|\\babang\\b`), 'anak_saudara_lk'],
-    [(t) => ada(t, String.raw`\b(?:keponakan|ponakan|kamanakan)\b`), tb('Keponakan dari saudara yang mana?', ['Anak saudara perempuanku', 'Anak saudara laki-lakiku'])],
+    [(t) => ada(t, String.raw`\banak bako\b|\banak induak bako\b`), 'anak_saudara_pr_ayah'],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${OM}`) && ada(t, IBU), 'anak_saudara_lk_ibu'],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, IBU), 'anak_saudara_pr_ibu'],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, AYAH), 'anak_saudara_pr_ayah'],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, `${OM}|\\b(?:kakak|adik|saudara) laki-laki\\b`) && ada(t, AYAH), { belumDidukung: 'anak saudara laki-laki ayah' }],
+    [(t) => ada(t, String.raw`\bsepupu\b`) || (ada(t, String.raw`\banak\b`) && ada(t, `${PR_TANTE}|${OM}`)), tb('Sepupu dari mana?', ['Anak mamak', 'Anak etek dari pihak ibu', 'Anak etek dari pihak ayah'])],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, PR_SAUDARA), 'anak_saudara_pr'],
+    [(t) => ada(t, String.raw`\banak\b`) && ada(t, LK_SAUDARA), 'anak_saudara_lk'],
+    [(t) => ada(t, String.raw`\bkeponakan\b|\banak pisang\b`) && ada(t, String.raw`\bpisang\b`), 'anak_saudara_lk'],
+    [(t) => ada(t, String.raw`\bkeponakan\b`), tb('Keponakan dari saudara yang mana?', ['Anak saudara perempuanku', 'Anak saudara laki-lakiku'])],
 
     // nenek dan kakek
-    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik|nyiak)\b`) && ada(t, IBU), 'nenek_ibu'],
-    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik|nyiak)\b`) && ada(t, AYAH), 'nenek_ayah'],
-    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik)\b`), tb('Nenek dari pihak ibu atau ayah?', ['Nenek dari pihak ibu', 'Nenek dari pihak ayah'])],
-    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku)\b`) && ada(t, IBU), 'kakek_ibu'],
-    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku)\b`) && ada(t, AYAH), 'kakek_ayah'],
-    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku)\b`), tb('Kakek dari pihak ibu atau ayah?', ['Kakek dari pihak ibu', 'Kakek dari pihak ayah'])],
+    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik|uci|nek)\b`) && ada(t, IBU), 'nenek_ibu'],
+    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik|uci|nek)\b`) && ada(t, `${AYAH}|\\bbako\\b`), 'nenek_ayah'],
+    [(t) => ada(t, String.raw`\b(?:nenek|oma|anduang|anduik|uci|nek)\b`), tb('Nenek dari pihak ibu atau ayah?', ['Nenek dari pihak ibu', 'Nenek dari pihak ayah'])],
+    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku|atuk|kek)\b`) && ada(t, IBU), 'kakek_ibu'],
+    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku|atuk|kek)\b`) && ada(t, `${AYAH}|\\bbako\\b`), 'kakek_ayah'],
+    [(t) => ada(t, String.raw`\b(?:kakek|opa|inyiak|angku|atuk|kek)\b`), tb('Kakek dari pihak ibu atau ayah?', ['Kakek dari pihak ibu', 'Kakek dari pihak ayah'])],
 
-    // saudara orang tua
-    [(t) => ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, IBU), 'saudara_pr_ibu'],
-    [(t) => ada(t, `${PR_TANTE}|${PR_SAUDARA}`) && ada(t, AYAH), 'saudara_pr_ayah'],
+    // saudara orang tua (jenis kelamin boleh disebut di mana saja: "kakak ibu yang perempuan")
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, IBU) && ada(t, String.raw`\bperempuan\b`), 'saudara_pr_ibu'],
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, IBU) && ada(t, String.raw`\blaki-laki\b`), 'saudara_lk_ibu'],
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, AYAH) && ada(t, String.raw`\bperempuan\b`), 'saudara_pr_ayah'],
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, AYAH) && ada(t, String.raw`\blaki-laki\b`), 'saudara_lk_ayah'],
+    [(t) => ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, IBU), 'saudara_pr_ibu'],
+    [(t) => ada(t, `${PR_TANTE}|\\b(?:kakak|adik|saudara) perempuan\\b`) && ada(t, AYAH), 'saudara_pr_ayah'],
+    [(t) => ada(t, String.raw`\binduak bako\b`), 'saudara_pr_ayah'],
+    [(t) => ada(t, `${OM}|\\b(?:kakak|adik|saudara) laki-laki\\b`) && ada(t, IBU), 'saudara_lk_ibu'],
+    [(t) => ada(t, `${OM}|\\b(?:kakak|adik|saudara) laki-laki\\b`) && ada(t, AYAH), 'saudara_lk_ayah'],
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, IBU), tb('Saudara ibu itu laki-laki atau perempuan?', ['Saudara laki-laki ibu', 'Saudara perempuan ibu'])],
+    [(t) => ada(t, SAUDARA_ORTU_NETRAL) && ada(t, AYAH), tb('Saudara ayah itu laki-laki atau perempuan?', ['Saudara laki-laki ayah', 'Saudara perempuan ayah'])],
     [(t) => ada(t, String.raw`\buwo\b`), tb('Uwo yang mana? Sebutan uwo bisa untuk kakak perempuan ibu atau ayah, tergantung daerah.', ['Uwo kakak perempuan ibu', 'Uwo kakak perempuan ayah'])],
-    [(t) => ada(t, PR_TANTE), tb('Etek dari pihak ibu atau ayah?', ['Etek dari pihak ibu', 'Etek dari pihak ayah'])],
-    [(t) => ada(t, String.raw`\b(?:mamak|mak etek|mak dang|mak ngah|ongku|uwan)\b`), 'saudara_lk_ibu'],
-    [(t) => ada(t, `${OM}|${LK_SAUDARA}`) && ada(t, IBU), 'saudara_lk_ibu'],
-    [(t) => ada(t, `${OM}|${LK_SAUDARA}`) && ada(t, AYAH), 'saudara_lk_ayah'],
+    [(t) => ada(t, PR_TANTE), tb('Etek atau tante dari pihak ibu atau ayah?', ['Etek dari pihak ibu', 'Etek dari pihak ayah'])],
+    [(t) => ada(t, String.raw`\b(?:mamak|mak etek|mak dang|mak ngah|mok su|ongku|uwan)\b`), 'saudara_lk_ibu'],
     [(t) => ada(t, OM), tb('Om dari pihak ibu atau ayah?', ['Om dari pihak ibu', 'Om dari pihak ayah'])],
 
     // saudara kandung
-    [(t) => ada(t, `${LK_SAUDARA}|\\buda\\b|\\babang\\b`), 'saudara_lk'],
-    [(t) => ada(t, `${PR_SAUDARA}|\\buni\\b`), 'saudara_pr'],
+    [(t) => ada(t, LK_SAUDARA), 'saudara_lk'],
+    [(t) => ada(t, PR_SAUDARA), 'saudara_pr'],
     [(t) => ada(t, String.raw`\b(?:kakak|adik)(?:ku)?\b`), tb('Laki-laki atau perempuan?', ['Kakak laki-laki', 'Kakak perempuan'])],
 
     // orang tua
@@ -86,54 +122,43 @@ const ATURAN = [
     [(t) => ada(t, AYAH), 'ayah'],
 ];
 
-// ---------- kartu adat contoh (ringkasan dari isi Sheet, belum dicek penutur asli) ----------
-const KARTU_ADAT = [
-    {
-        pola: String.raw`\bbako\b|anak pisang`,
-        judul: 'Bako dan anak pisang',
-        ringkas: 'Bako adalah keluarga pihak ayah. Kamu adalah anak pisang bagi mereka.',
-        isi: 'Dalam adat Minangkabau, anak masuk ke suku ibunya. Keluarga ayah disebut bako, sedangkan anak disebut anak pisang oleh keluarga ayahnya. Walau berbeda suku, bako sangat menyayangi anak pisang dan ikut hadir pada momen penting kehidupannya.',
-        sumber: ['S04', 'S10'],
-    },
-    {
-        pola: String.raw`sumando`,
-        judul: 'Urang sumando',
-        ringkas: 'Laki-laki yang menikah masuk ke kaum istrinya.',
-        isi: 'Urang sumando adalah laki-laki yang menikah dengan perempuan sebuah kaum. Ia tetap bersuku sendiri, tapi dihormati di rumah istrinya. Karena posisinya yang disegani, ia biasanya disapa dengan bahasa halus (kato malereang).',
-        sumber: ['S01', 'S02', 'S06'],
-    },
-    {
-        pola: String.raw`\bmamak\b|kamanakan`,
-        judul: 'Mamak dan kamanakan',
-        ringkas: 'Mamak (saudara laki-laki ibu) membimbing kamanakannya.',
-        isi: 'Mamak adalah saudara laki-laki ibu, satu suku dengan kita. Dalam adat, mamak menjadi pembimbing dan pelindung kamanakan, serta ikut mengurus urusan adat dan harta pusaka tinggi kaum.',
-        sumber: ['S01', 'S03'],
-    },
-    {
-        pola: String.raw`kato nan ampek|mandaki|manurun|mandata|malereang`,
-        judul: 'Kato nan ampek',
-        ringkas: 'Empat cara bertutur menurut lawan bicara.',
-        isi: 'Mandaki: kepada yang lebih tua atau dihormati. Manurun: kepada yang lebih muda, lembut dan membimbing. Mandata: kepada yang sebaya, santai dan akrab. Malereang: halus dan tidak langsung, kepada orang yang disegani seperti sumando, mertua, atau ipar.',
-        sumber: ['S05', 'S06', 'S07'],
-    },
-    {
-        pola: String.raw`matrilineal|garis ibu|\bsuku\b`,
-        judul: 'Matrilineal',
-        ringkas: 'Garis keturunan Minangkabau mengikuti ibu.',
-        isi: 'Masyarakat Minangkabau menarik garis keturunan dari pihak ibu. Anak otomatis masuk suku ibunya, dan saudara perempuan meneruskan garis keturunan di dalam kaum.',
-        sumber: ['S01', 'S02'],
-    },
-    {
-        pola: String.raw`kawin sasuku|pulang ka mamak|pulang ka bako`,
-        judul: 'Kawin sasuku, pulang ka mamak, pulang ka bako',
-        ringkas: 'Aturan adat tentang menikah dengan sepupu.',
-        isi: 'Menikah dengan orang satu suku (kawin sasuku) dilarang adat, termasuk dengan anak etek dari pihak ibu. Menikahi anak mamak disebut pulang ka mamak dan dulu dianggap ideal. Menikahi anak bako disebut pulang ka bako.',
-        sumber: ['S58', 'S04', 'S64'],
-    },
-];
+// ---------- kamus kebalikan: sapaan -> hubungan ("uwo itu siapa?") ----------
+const SAPAAN_KE_KODE = {};
+for (const [kode, h] of Object.entries(HUBUNGAN)) {
+    for (const s of h.sapaan) {
+        const k = s.toLowerCase();
+        if (k === 'sebut nama' || k.length < 3) continue;
+        (SAPAAN_KE_KODE[k] ??= []).push(kode);
+    }
+}
+const DAFTAR_SAPAAN = Object.keys(SAPAAN_KE_KODE).sort((a, b) => b.length - a.length);
 
-const POLA_ADAT = String.raw`apa itu|apa arti|artinya|maksudnya|jelaskan|ceritakan|kenapa|mengapa|tradisi|\badat\b`;
-const POLA_SAPA = String.raw`panggil|manggil|sapa|sebut|apa ya|siapa`;
+function cariSapaan(t) {
+    for (const s of DAFTAR_SAPAAN) if (new RegExp(`\\b${s}\\b`).test(t)) return s;
+    return null;
+}
+
+const POLA_ADAT = String.raw`apa itu|apaan|apa arti|arti|artinya|maksudnya|maksud|jelaskan|ceritakan|cerita|kenapa|mengapa|tradisi|\badat\b|peran|tugas|fungsi|sejarah|bagaimana|beda|perbedaan|aturan|boleh|dilarang|larangan|makna|asal`;
+const POLA_SAPA = String.raw`panggil|sapa|\bsebut\b|siapa`;
+
+// ---------- pencarian kartu adat: skor dari sebutan yang cocok ----------
+function cariAdat(t) {
+    // pertanyaan soal menikah dengan kerabat diarahkan ke kartu pernikahan, bukan kartu orangnya
+    if (ada(t, String.raw`nikah|kawin|jodoh|pacaran`)) {
+        const id = ada(t, String.raw`sasuku|satu suku|sesuku|anak etek`) ? 'A38' : ada(t, String.raw`anak mamak|anak bako|sepupu|pulang ka`) ? 'A39' : null;
+        if (id) return KARTU_ADAT.find((k) => k.id === id);
+    }
+    let terbaik = null;
+    let skor = 0;
+    for (const k of KARTU_ADAT) {
+        let s = 0;
+        for (const kata of k.sebutan) {
+            if (t.includes(` ${kata} `) || (kata.length > 6 && t.includes(kata))) s = Math.max(s, kata.length + (kata === k.judul.toLowerCase() ? 4 : 0));
+        }
+        if (s > skor) [terbaik, skor] = [k, s];
+    }
+    return skor >= 4 ? terbaik : null;
+}
 
 // ---------- pembentuk kartu ----------
 const PERTAMA = { ibu: 'Ibumu', ayah: 'Ayahmu', saudara_lk: 'Saudara laki-lakimu', saudara_pr: 'Saudara perempuanmu' };
@@ -155,11 +180,7 @@ function kartuJalur(kode, pohon) {
         kode_hubungan: kode,
         jalur: langkah,
         kartu: {
-            depan: {
-                sapaan: h.sapaan[0],
-                ringkas: h.nama,
-                variasi: h.sapaan.slice(1),
-            },
+            depan: { sapaan: h.sapaan[0], ringkas: h.nama, variasi: h.sapaan.slice(1) },
             belakang: {
                 langkah: langkah.map((s, i) => (i === 0 ? PERTAMA[s] : LANJUT[s])),
                 posisi_suku: h.posisi,
@@ -177,35 +198,32 @@ function kartuJalur(kode, pohon) {
     };
 }
 
-function kartuTolak(ringkas) {
-    return {
-        jenis_kartu: 'tolak',
-        kartu: { depan: { ringkas }, belakang: {} },
-        chip: ['Suami etek aku panggil apa?', 'Apa itu bako?', 'Anak mamak itu satu suku denganku?'],
-        boleh_simpan: false,
-    };
+const CHIP_CONTOH = ['Suami etek aku panggil apa?', 'Apa itu bako?', 'Uwo itu siapa?', 'Peran mamak apa?'];
+
+function kartuTolak(ringkas, chip = CHIP_CONTOH) {
+    return { jenis_kartu: 'tolak', kartu: { depan: { ringkas }, belakang: {} }, chip, boleh_simpan: false };
 }
 
-function kartuAdat(t) {
-    const k = KARTU_ADAT.find((k) => ada(t, k.pola));
-    if (!k) {
-        return {
-            jenis_kartu: 'adat',
-            kartu: { depan: { judul: 'Belum ada sumbernya', ringkas: 'Pertanyaan ini belum ada di kartu adat kami. Lebih baik jujur daripada menebak.' }, belakang: null },
-            ditemukan: false,
-            boleh_simpan: false,
-        };
-    }
+function kartuAdatDari(k) {
     return {
         jenis_kartu: 'adat',
         ditemukan: true,
         kartu: {
-            depan: { judul: k.judul, ringkas: k.ringkas },
-            belakang: { isi: k.isi, sumber: k.sumber },
+            depan: { judul: k.judul, ringkas: k.isi[0] },
+            belakang: { paragraf: k.isi.slice(1), sumber: k.sumber, perlu_revisi: k.revisi },
         },
         boleh_simpan: false,
     };
 }
+
+const kartuAdatKosong = () => ({
+    jenis_kartu: 'adat',
+    ditemukan: false,
+    kartu: { depan: { judul: 'Belum ada sumbernya', ringkas: 'Topik ini belum ada di 50 kartu adat kami. Lebih baik jujur daripada menebak.' }, belakang: null },
+    boleh_simpan: false,
+});
+
+const kartuTanyaBalik = (pertanyaan, chip) => ({ jenis_kartu: 'tanya_balik', jalur: [], kartu: { depan: { pertanyaan }, belakang: {} }, chip, boleh_simpan: false });
 
 /**
  * Tiruan POST /api/tanya.
@@ -214,29 +232,41 @@ function kartuAdat(t) {
  */
 export async function tanya(teks, pohon = []) {
     const mulai = performance.now();
-    await tunda(2200 + Math.random() * 400);
+    await tunda(JEDA());
     const t = rapikan(teks);
 
+    const niatAdat = ada(t, POLA_ADAT) && !ada(t, String.raw`panggil|sapa`);
+    const cocok = ATURAN.find(([uji]) => uji(t));
+    const adat = cariAdat(t);
+    const sapaan = cariSapaan(t);
+
+    // "pak tuo itu siapa?": sapaan disebut tanpa kata hubungan lain -> cari dari kamus kebalikan dulu
+    const tanpaKataHubungan = !ada(t, String.raw`\b(?:ibu|ayah|suami|istri|anak|kakak|adik|saudara|dari)\b`);
+    const tanyaSapaan = sapaan && tanpaKataHubungan && ada(t, String.raw`\bsiapa\b|itu apa|artinya|maksudnya|\bitu\b`);
+
     let hasil;
-    if (ada(t, POLA_ADAT) && !ada(t, POLA_SAPA)) {
-        hasil = kartuAdat(t);
+    if (tanyaSapaan && !(niatAdat && adat && ada(t, String.raw`peran|tugas|fungsi|sejarah`))) {
+        const kode = SAPAAN_KE_KODE[sapaan];
+        hasil = kode.length === 1 ? kartuJalur(kode[0], pohon) : kartuTanyaBalik(`"${sapaan[0].toUpperCase() + sapaan.slice(1)}" dipakai untuk beberapa orang. Yang mana maksudmu?`, kode.slice(0, 4).map((k) => HUBUNGAN[k].nama));
+    } else if (niatAdat && adat && !(cocok && ada(t, String.raw`\bsiapa\b`))) {
+        hasil = kartuAdatDari(adat);
+    } else if (cocok) {
+        let [, aksi] = cocok;
+        if (typeof aksi === 'function') aksi = aksi(t);
+        if (typeof aksi === 'string') hasil = kartuJalur(aksi, pohon);
+        else if (aksi.tanyaBalik) hasil = kartuTanyaBalik(aksi.tanyaBalik.pertanyaan, aksi.tanyaBalik.chip);
+        else hasil = kartuTolak(`Hubungan "${aksi.belumDidukung}" belum ada di daftar kami (baru 22 hubungan). Kami sedang menambahkannya.`);
+    } else if (sapaan) {
+        // pertanyaan kebalikan: "uwo itu siapa?", "pak tuo tu sia?"
+        const kode = SAPAAN_KE_KODE[sapaan];
+        if (kode.length === 1) hasil = kartuJalur(kode[0], pohon);
+        else hasil = kartuTanyaBalik(`"${sapaan[0].toUpperCase() + sapaan.slice(1)}" dipakai untuk beberapa orang. Yang mana maksudmu?`, kode.slice(0, 4).map((k) => HUBUNGAN[k].nama));
+    } else if (adat) {
+        hasil = kartuAdatDari(adat);
+    } else if (niatAdat) {
+        hasil = kartuAdatKosong();
     } else {
-        const cocok = ATURAN.find(([uji]) => uji(t));
-        if (!cocok) {
-            hasil = ada(t, POLA_ADAT) ? kartuAdat(t) : kartuTolak('Aku cuma bisa bantu soal sapaan, nada, dan adat keluarga Minang.');
-        } else {
-            const [, aksi] = cocok;
-            if (typeof aksi === 'string') hasil = kartuJalur(aksi, pohon);
-            else if (aksi.tanyaBalik)
-                hasil = {
-                    jenis_kartu: 'tanya_balik',
-                    jalur: [],
-                    kartu: { depan: { pertanyaan: aksi.tanyaBalik.pertanyaan }, belakang: {} },
-                    chip: aksi.tanyaBalik.chip,
-                    boleh_simpan: false,
-                };
-            else hasil = kartuTolak(`Hubungan "${aksi.belumDidukung}" belum ada di daftar kami. Kami sedang menambahkannya.`);
-        }
+        hasil = kartuTolak('Aku cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:');
     }
     hasil.meta = { waktu_ms: Math.round(performance.now() - mulai), mode: 'contoh' };
     return hasil;
@@ -273,7 +303,7 @@ const GANTI_DIRI = ['den', 'aden', 'aku', 'gue', 'gw'];
 const GANTI_KAMU = ['ang', 'waang', 'kau', 'lu', 'kamu'];
 
 export async function nilaiNada(teks, penerimaKode) {
-    await tunda(2000 + Math.random() * 400);
+    await tunda(JEDA());
     const t = rapikan(teks);
     const skor = {};
     for (const [label, ciri] of Object.entries(CIRI)) {

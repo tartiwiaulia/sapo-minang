@@ -66,7 +66,7 @@ export function tanya() {
                 );
                 pohon.setAnggota(this.akun.pohon);
                 const q = new URLSearchParams(location.search).get('q');
-                if (q) setTimeout(() => this.kirim(q), 600);
+                if (q) setTimeout(() => this.kirim(q), 250);
             });
             this.$watch('dipilih', (k) => pohon?.sorot(k));
         },
@@ -160,7 +160,7 @@ export function tanya() {
                 Object.assign(klon.style, { position: 'fixed', left: `${a.left}px`, top: `${a.top}px`, margin: 0, zIndex: 70, pointerEvents: 'none' });
                 document.body.appendChild(klon);
                 el.style.visibility = 'hidden';
-                await animate(klon, { x: [0, b.left + 16 - a.left], y: [0, b.top + 8 - a.top], scale: [1, 0.85], opacity: [1, 0.2] }, { type: 'spring', bounce: 0.2, visualDuration: 0.42 });
+                await animate(klon, { x: [0, b.left + 16 - a.left], y: [0, b.top + 8 - a.top], scale: [1, 0.85], opacity: [1, 0.2] }, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
                 klon.remove();
                 el.style.visibility = '';
             }
@@ -199,7 +199,7 @@ export function tanya() {
         },
 
         aturUlangPohon() {
-            this.akun.pohon = ['ibu', 'ayah', 'saudara_pr_ibu', 'saudara_lk_ibu'];
+            this.akun.pohon = [];
             this.akun.simpan();
             this.dipilih = null;
             pohon?.setAnggota(this.akun.pohon);
@@ -242,7 +242,7 @@ export function tanya() {
             this.memuat = true;
             this.langkahTeks = langkah;
             this.langkah = 0;
-            const t = setInterval(() => (this.langkah = Math.min(this.langkah + 1, langkah.length - 1)), 800);
+            const t = setInterval(() => (this.langkah = Math.min(this.langkah + 1, langkah.length - 1)), 260);
             try {
                 return await kerja();
             } catch (e) {
@@ -279,13 +279,13 @@ export function kartu() {
             const el = this.$el;
             const jenis = el.dataset.jenis;
             if (jenis === 'adat') setTimeout(() => el.querySelector('.halaman-kipas')?.classList.add('terbuka'), 350);
-            gerak(el, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { type: 'spring', bounce: 0.18, visualDuration: 0.55 });
+            gerak(el, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { duration: 0.35, ease: [0.22, 1, 0.36, 1] });
             // "mengintip": kartu sedikit berputar lalu kembali, tanda bisa dibalik
             if ((jenis === 'jalur' || jenis === 'adat') && !kurangiGerak()) {
                 setTimeout(() => {
                     const putar = this.$refs.putar;
-                    if (putar && !this.terbalik) animate(putar, { rotateY: [0, -22, 0] }, { duration: 1.1, ease: [0.45, 0, 0.25, 1] });
-                }, 1100);
+                    if (putar && !this.terbalik) animate(putar, { rotateY: [0, -18, 0] }, { duration: 0.7, ease: [0.45, 0, 0.25, 1] });
+                }, 1500);
             }
         },
         /** ketuk di mana saja pada kartu (selain tombol/tautan) untuk membalik */
@@ -302,7 +302,7 @@ export function kartu() {
             if (kurangiGerak()) {
                 putar.style.transform = `rotateY(${sudut}deg)`;
             } else {
-                animate(putar, { rotateY: sudut }, { type: 'spring', bounce: 0.16, visualDuration: 0.65 });
+                animate(putar, { rotateY: sudut }, { type: 'spring', bounce: 0.12, visualDuration: 0.42 });
                 setTimeout(() => percikDari(putar, 7), 260);
             }
             this.$nextTick(() => (this.terbalik ? this.$refs.belakang : this.$refs.depan)?.focus({ preventScroll: true }));
