@@ -193,7 +193,13 @@
                 <button type="button" x-on:click="modeSapa = !modeSapa; $nextTick(() => $refs.kolom.focus())"
                         class="min-h-9 rounded-full border px-3.5 text-xs font-semibold transition duration-300"
                         :class="modeSapa ? 'border-marun bg-marun text-krem' : 'border-marun/25 text-marun hover:bg-marun/10'">Coba sapa dia</button>
-                <span class="text-[11px] text-arang/45">Enter untuk kirim · Shift+Enter baris baru</span>
+                <span class="hidden text-[11px] text-arang/45 sm:inline">Enter untuk kirim · Shift+Enter baris baru</span>
+                <button type="button" x-show="pesan.length && !memuat" x-cloak x-on:click="obrolanBaru()"
+                        class="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-arang/60 transition hover:bg-arang/5 hover:text-marun"
+                        title="Kosongkan chat dan mulai dari awal. Pohonmu tidak berubah." aria-label="Obrolan baru">
+                    <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Obrolan baru
+                </button>
             </div>
         </form>
     </section>

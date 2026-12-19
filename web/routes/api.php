@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AiController;
 use App\Http\Controllers\PohonController;
+use App\Http\Controllers\RiwayatController;
 use Illuminate\Support\Facades\Route;
 
 // API untuk frontend (resources/js/tanya.js).
@@ -17,4 +18,9 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/pohon', [PohonController::class, 'index']);
     Route::post('/pohon', [PohonController::class, 'store']);
     Route::delete('/pohon/{kode}', [PohonController::class, 'destroy']);
+
+    // riwayat chat Batanyo (satu obrolan aktif)
+    Route::get('/riwayat', [RiwayatController::class, 'index']);
+    Route::put('/riwayat', [RiwayatController::class, 'simpan'])->middleware('throttle:120,1');
+    Route::delete('/riwayat', [RiwayatController::class, 'hapus']);
 });

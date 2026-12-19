@@ -83,6 +83,20 @@ const api = {
 let nomor = 0;
 const idBaru = () => ++nomor;
 
+// ---------- riwayat chat (versi sederhana: satu obrolan aktif) ----------
+// Tamu: localStorage. Login: juga disimpan di server (/api/riwayat), jadi muncul lagi di perangkat lain.
+const MAKS_RIWAYAT = 40;
+const KUNCI_CHAT = `sapominang:chat:${document.querySelector('meta[name="pengguna"]')?.content || 'tamu'}`;
+const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+function bacaChatLokal() {
+    try {
+        const d = JSON.parse(localStorage.getItem(KUNCI_CHAT) || '[]');
+        return Array.isArray(d) ? d : [];
+    } catch {
+        return [];
+    }
+}
+
 // ---------- panel komik: mimik Etek, balon kata, dan tokoh tamu ----------
 // Kalimat Minang di balon sengaja pendek; belum dicek penutur asli.
 const IMG = (n) => `/img/komik/${n}.webp`;
@@ -270,6 +284,7 @@ export function tanya() {
                 }
                 // user login: pohon disimpan di server (tabel pohon/anggota_pohon)
                 if (this.akun.masuk) this.muatPohonServer().then(() => this.pohonTeman && pohon?.setAnggota(this.pohonTeman));
+                this.muatRiwayat();
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);
             });
@@ -300,6 +315,79 @@ export function tanya() {
             muat.forEach((k) => this.kirimPohonServer('simpan', k));
             this.lihatPohonku();
             this.tampilkan(muat.length ? `${muat.length} orang ditambahkan ke pohonmu.` : 'Semua orang di pohon itu sudah ada di pohonmu.');
+        },
+
+        // ---------- riwayat chat ----------
+        /** Pasang pesan tersimpan; status "sudah di pohon" dihitung ulang dari pohon sekarang. */
+        pasangRiwayat(daftar) {
+            if (!Array.isArray(daftar) || !daftar.length || this.pesan.length) return;
+            const pohonKu = this.akun.pohon;
+            this.pesan = daftar.slice(-MAKS_RIWAYAT).map((m) => {
+                const p = { ...m, id: idBaru() };
+                if (p.peran === 'ai' && p.jenis_kartu === 'jalur' && p.kode_hubungan) {
+                    const ada = pohonKu.includes(p.kode_hubungan);
+                    p.tersimpan = ada;
+                    p.boleh_simpan = !ada && pohonKu.length < MAKS_ANGGOTA && !!HUBUNGAN[p.kode_hubungan];
+                }
+                return p;
+            });
+            this.$nextTick(() => {
+                const el = this.$refs.riwayat;
+                if (el) el.scrollTop = el.scrollHeight;
+            });
+        },
+
+        async muatRiwayat() {
+            this.pasangRiwayat(bacaChatLokal());
+            if (!this.akun.masuk) return;
+            try {
+                const r = await fetch('/api/riwayat', { headers: { Accept: 'application/json' } });
+                if (!r.ok) return;
+                const server = await r.json();
+                // server jadi acuan (bisa berasal dari perangkat lain), kecuali user sudah mulai mengetik di sini
+                if (Array.isArray(server) && server.length && !this.memuat) {
+                    const lokalSama = JSON.stringify(bacaChatLokal().map((m) => m.teks)) === JSON.stringify(server.map((m) => m.teks));
+                    if (!lokalSama) {
+                        this.pesan = [];
+                        this.pasangRiwayat(server);
+                    }
+                }
+            } catch {
+                /* offline: tetap pakai salinan lokal */
+            }
+        },
+
+        /** Simpan obrolan (ditunda sebentar supaya tidak mengirim terlalu sering). */
+        simpanRiwayat() {
+            clearTimeout(this._tundaRiwayat);
+            this._tundaRiwayat = setTimeout(() => {
+                const isi = JSON.parse(JSON.stringify(this.pesan.slice(-MAKS_RIWAYAT))).map(({ id, ...m }) => m);
+                try {
+                    localStorage.setItem(KUNCI_CHAT, JSON.stringify(isi));
+                } catch {
+                    /* penyimpanan penuh: abaikan */
+                }
+                if (!this.akun.masuk) return;
+                fetch('/api/riwayat', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf() },
+                    body: JSON.stringify({ pesan: isi }),
+                }).catch(() => {});
+            }, 400);
+        },
+
+        obrolanBaru() {
+            if (this.memuat) return;
+            clearTimeout(this._tundaRiwayat);
+            this.pesan = [];
+            this.modeSapa = false;
+            this.dipilih = null;
+            this.adaHantu = false;
+            pohon?.hapusPratinjau();
+            localStorage.removeItem(KUNCI_CHAT);
+            if (this.akun.masuk) {
+                fetch('/api/riwayat', { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrf() } }).catch(() => {});
+            }
         },
 
         /** Ambil pohon milik user dari server (kalau login); gagal -> tetap pakai localStorage. */
@@ -373,6 +461,7 @@ export function tanya() {
             const hasil = await this.denganMuat(LANGKAH, () => api.tanya(teks, this.akun.pohon), teks);
             const p = this.tambahPesan({ peran: 'ai', tersimpan: false, ...hasil });
 
+            this.simpanRiwayat();
             if (p.jenis_kartu === 'adat' && p.ditemukan) this.akun.catat('adat');
             const kodeAdat = p.jenis_kartu === 'adat' && p.ditemukan ? hubunganDariAdat(p) : null;
             if (kodeAdat) {
@@ -410,6 +499,7 @@ export function tanya() {
             this.modeSapa = false;
             const hasil = await this.denganMuat(LANGKAH_NADA, () => api.nada(teks, this.penerima));
             this.tambahPesan({ peran: 'ai', ...hasil });
+            this.simpanRiwayat();
             this.akun.catat('sapa');
         },
 
@@ -454,6 +544,7 @@ export function tanya() {
             this.akun.beriLencana('pohon_pertama');
             if (this.akun.pohon.length >= 10) this.akun.beriLencana('keluarga_lengkap');
             this.tampilkan(`${p.kartu.depan.sapaan} sudah masuk pohonmu.`);
+            this.simpanRiwayat();
         },
 
         hapusAnggota(kode) {
