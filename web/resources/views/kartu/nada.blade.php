@@ -106,7 +106,17 @@
                         <div class="mt-3 rounded-lg border-2 border-dashed border-suku/40 bg-suku/5 p-3">
                             <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-suku">Coba begini</p>
                             <p class="mt-1 text-[15px] font-medium leading-relaxed" x-text="p.kesopanan.perbaikan"></p>
-                            <button type="button" x-on:click="pakaiKalimat(p.kesopanan.perbaikan, p.penerima_kode)" class="tombol tombol-utama mt-2 text-sm">Pakai kalimat ini</button>
+                            <div class="mt-2 flex flex-wrap gap-2">
+                                <button type="button" x-on:click="pakaiKalimat(p.kesopanan.perbaikan, p.penerima_kode)" class="tombol tombol-utama text-sm">Pakai kalimat ini</button>
+                                <button type="button" x-show="bisaSuara" x-on:click="bacakan('saran-' + p.id, p.kesopanan.perbaikan)"
+                                        class="tombol tombol-garis text-sm"
+                                        :class="suaraAktifId === 'saran-' + p.id && '!border-marun !bg-marun !text-krem'">
+                                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/>
+                                    </svg>
+                                    <span x-text="suaraAktifId === 'saran-' + p.id ? 'Berhenti' : 'Dengarkan'"></span>
+                                </button>
+                            </div>
                         </div>
                     </template>
                 </div>

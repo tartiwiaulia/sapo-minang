@@ -4,6 +4,7 @@ import { tanya as tanyaMock, nilaiNada as nadaMock, LABEL_NADA } from './mock/ai
 import { buatPohon } from './pohon.js';
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
 import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
+import { buatPengenalSuara, dukungRekam, dukungSuara, genderUntukPenerima, hentikanSuara, ucapkan } from './suara.js';
 
 const BATAS = 200;
 const BATAS_WAKTU = 9000;
@@ -136,6 +137,10 @@ export function tanya() {
         penerima: '',
         teksSapa: '',
         notifikasi: '',
+        merekam: false,
+        suaraAktifId: null,
+        bisaRekam: dukungRekam(),
+        bisaSuara: dukungSuara(),
         lebarTanya: Math.min(72, Math.max(28, Number(localStorage.getItem('sapominang:lebarTanya')) || 45)),
         get akun() {
             return this.$store.akun;
@@ -389,6 +394,53 @@ export function tanya() {
             this.notifikasi = teks;
             clearTimeout(this._tNotif);
             this._tNotif = setTimeout(() => (this.notifikasi = ''), 2600);
+        },
+
+        toggleRekam() {
+            if (!this.bisaRekam) return this.tampilkan('Browser ini belum mendukung rekam suara. Pakai Chrome atau Edge.');
+            if (this.merekam) {
+                this._pengenal?.stop();
+                this.merekam = false;
+                return;
+            }
+            hentikanSuara();
+            this.suaraAktifId = null;
+            const targetSapa = this.modeSapa;
+            this._pengenal = buatPengenalSuara({
+                onHasil: (hasil) => {
+                    if (targetSapa) this.teksSapa = hasil;
+                    else this.teks = hasil;
+                },
+                onSelesai: () => {
+                    this.merekam = false;
+                    this.$nextTick(() => this.$refs.kolom?.focus());
+                },
+                onGalat: (pesan) => this.tampilkan(pesan),
+            });
+            if (!this._pengenal) return;
+            this.merekam = true;
+            try {
+                this._pengenal.start();
+            } catch {
+                this.merekam = false;
+            }
+        },
+
+        bacakan(id, teks, kodePenerima = null) {
+            if (!this.bisaSuara) return this.tampilkan('Browser ini belum mendukung suara.');
+            if (this.suaraAktifId === id) {
+                hentikanSuara();
+                this.suaraAktifId = null;
+                return;
+            }
+            this.suaraAktifId = id;
+            const gender = kodePenerima ? genderUntukPenerima(kodePenerima) : 'p';
+            ucapkan(teks, {
+                gender,
+                onSelesai: () => {
+                    if (this.suaraAktifId === id) this.suaraAktifId = null;
+                },
+            });
         },
     };
 }

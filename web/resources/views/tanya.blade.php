@@ -92,12 +92,34 @@
                                         <div class="sosok-komik -ml-1 w-24 shrink-0 self-end sm:w-28">
                                             <img :src="a.mimik" :alt="a.penerima ? 'Reaksi ' + p.penerima_sapaan : ''" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
                                         </div>
-                                        <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
+                                        <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium">
+                                            <span x-text="a.ucapan"></span>
+                                            <button type="button" x-show="bisaSuara" x-on:click="bacakan('ucapan-' + p.id, a.ucapan, a.penerima ? p.penerima_kode : null)"
+                                                    class="ml-1.5 inline-flex size-7 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
+                                                    :class="suaraAktifId === 'ucapan-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
+                                                    :aria-label="suaraAktifId === 'ucapan-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan'"
+                                                    title="Dengarkan">
+                                                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+                                                </svg>
+                                            </button>
+                                        </p>
                                     </div>
                                 </template>
                                 <template x-if="a.tamu">
                                     <div class="adegan-dua">
-                                        <p class="balon-komik balon-etek-atas text-[15px] font-medium" x-text="a.ucapan"></p>
+                                        <p class="balon-komik balon-etek-atas text-[15px] font-medium">
+                                            <span x-text="a.ucapan"></span>
+                                            <button type="button" x-show="bisaSuara" x-on:click="bacakan('ucapan-' + p.id, a.ucapan)"
+                                                    class="ml-1.5 inline-flex size-7 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
+                                                    :class="suaraAktifId === 'ucapan-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
+                                                    :aria-label="suaraAktifId === 'ucapan-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan Etek'"
+                                                    title="Dengarkan">
+                                                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+                                                </svg>
+                                            </button>
+                                        </p>
                                         <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
                                         <div class="sosok-komik sosok-depan">
                                             <img :src="a.mimik" alt="" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
@@ -148,6 +170,15 @@
                     <span x-show="panjang > 150" x-cloak class="absolute bottom-3.5 right-4 text-xs tabular-nums"
                           :class="panjang > BATAS ? 'font-bold text-merah' : 'text-arang/45'" x-text="BATAS - panjang"></span>
                 </div>
+                <button type="button" x-on:click="toggleRekam()" :disabled="memuat"
+                        class="grid size-[3.25rem] shrink-0 place-items-center rounded-full border-2 transition duration-300 disabled:opacity-40"
+                        :class="merekam ? 'animate-pulse border-merah bg-merah text-krem shadow-[0_0_0_4px_rgba(200,40,30,0.22)]' : 'border-marun/20 bg-white text-marun hover:border-marun/40 hover:bg-marun/5'"
+                        :aria-label="merekam ? 'Hentikan rekam suara' : 'Ucapkan lewat mikrofon'"
+                        :title="merekam ? 'Sedang mendengarkan… klik untuk berhenti' : 'Bicara lewat mikrofon (Speech-to-Text)'">
+                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>
+                    </svg>
+                </button>
                 <button type="submit" :disabled="memuat" class="tombol tombol-utama size-[3.25rem] shrink-0 !p-0 disabled:opacity-40" aria-label="Kirim">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
