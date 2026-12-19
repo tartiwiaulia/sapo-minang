@@ -52,6 +52,12 @@ export function profil() {
         punya(l) {
             return this.$store.akun.lencana.includes(l.kode);
         },
+        /** lencana yang sudah didapat di depan, sisanya diurutkan dari yang paling dekat selesai */
+        get lencanaUrut() {
+            const a = this.$store.akun;
+            const sisa = (l) => (this.punya(l) ? -1 : 1 - a.progresLencana(l) / l.target);
+            return [...a.LENCANA].sort((x, y) => sisa(x) - sisa(y));
+        },
         gantiAvatar(a) {
             this.$store.akun.avatar = a;
             this.$store.akun.simpan();

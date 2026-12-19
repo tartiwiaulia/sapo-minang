@@ -102,7 +102,10 @@
 
             {{-- riwayat main --}}
         <div class="panel flex min-h-0 flex-1 flex-col p-5 md:p-6">
-            <h2 class="font-display text-2xl font-semibold">Riwayat main</h2>
+            <div class="flex items-center justify-between gap-3">
+                    <h2 class="font-display text-2xl font-semibold">Riwayat main</h2>
+                    <a href="{{ route('main') }}" class="tombol tombol-garis !min-h-10 text-sm">Main lagi</a>
+                </div>
             <p x-show="!$store.akun.riwayat.length" class="mt-3 text-sm text-arang/55">Belum ada. <a href="{{ route('main') }}" class="font-semibold text-marun hover:underline">Main dulu yuk</a>.</p>
             <ul class="tanpa-gulir mt-3 max-h-72 divide-y divide-arang/5 overflow-y-auto">
                 <template x-for="r in $store.akun.riwayat" :key="r.waktu">
@@ -117,17 +120,13 @@
                     </li>
                 </template>
             </ul>
-                {{-- ajakan main di dasar kartu, supaya kartu tidak kosong saat riwayat masih sedikit --}}
-                <div class="mt-auto grid gap-2 pt-4 sm:grid-cols-2">
-                    <a href="{{ route('main') }}" class="flex items-center gap-3 rounded-2xl bg-suku-muda/60 p-3 text-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-suku-muda text-xs font-bold text-suku">TS</span>
-                        <span class="min-w-0 flex-1"><b class="block">Tebak Sapaan</b><span class="text-xs text-arang/55">Main lagi →</span></span>
-                    </a>
-                    <a href="{{ route('main') }}" class="flex items-center gap-3 rounded-2xl bg-bako-muda/60 p-3 text-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                        <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-bako-muda text-xs font-bold text-bako">ST</span>
-                        <span class="min-w-0 flex-1"><b class="block">Sopan atau Tidak?</b><span class="text-xs text-arang/55">Main lagi →</span></span>
-                    </a>
+                {{-- ringkasan di dasar kartu --}}
+                <div class="mt-auto grid grid-cols-3 gap-2 pt-4 text-center text-sm">
+                    <div class="rounded-2xl bg-krem p-3"><b class="block font-display text-xl" x-text="$store.akun.riwayat.length"></b><span class="text-xs text-arang/55">kali main</span></div>
+                    <div class="rounded-2xl bg-krem p-3"><b class="block font-display text-xl" x-text="$store.akun.riwayat.reduce((n, r) => n + (r.bintang ?? 0), 0)"></b><span class="text-xs text-arang/55">bintang</span></div>
+                    <div class="rounded-2xl bg-krem p-3"><b class="block font-display text-xl" x-text="$store.akun.riwayat.reduce((n, r) => n + (r.benar ?? 0), 0)"></b><span class="text-xs text-arang/55">jawaban benar</span></div>
                 </div>
+
         </div>
         </div>
 
@@ -164,27 +163,32 @@
     </section>
 
     {{-- ===== LENCANA ===== --}}
-    <section class="mt-8">
-        <div class="flex items-end justify-between">
-            <h2 class="font-display text-2xl font-semibold">Lencana</h2>
-            <p class="text-sm text-arang/55"><span x-text="$store.akun.lencana.length"></span> dari <span x-text="$store.akun.LENCANA.length"></span> terkumpul</p>
+    <section class="panel mt-6 p-5 md:p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <h2 class="font-display text-2xl font-semibold">Lencana</h2>
+                <p class="text-xs text-arang/55"><span x-text="$store.akun.lencana.length"></span> dari <span x-text="$store.akun.LENCANA.length"></span> terkumpul</p>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-arang/[.07] sm:w-56">
+                <div class="h-full rounded-full bg-gradient-to-r from-emas to-oranye transition-[width] duration-1000" :style="`width:${$store.akun.lencana.length / $store.akun.LENCANA.length * 100}%`"></div>
+            </div>
         </div>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-ungkap-grup>
-            <template x-for="l in $store.akun.LENCANA" :key="l.kode">
-                <div class="ungkap relative flex items-center gap-4 overflow-hidden rounded-3xl p-4 ring-1 transition duration-500"
-                     :class="punya(l) ? 'kilat-petunjuk bg-white shadow-sm ring-emas/50' : 'bg-white/50 ring-arang/10'">
-                    <div class="relative z-[3] grid size-14 shrink-0 place-items-center rounded-full transition duration-500"
-                         :class="punya(l) ? 'bg-gradient-to-br from-emas to-oranye text-white shadow-[0_8px_18px_-8px_rgba(232,115,26,.9)]' : 'bg-arang/[.07] text-arang/30'">
-                        <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="IKON[l.ikon]"/></svg>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <template x-for="l in lencanaUrut" :key="l.kode">
+                <div class="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-arang/[.06]">
+                    <div class="grid size-11 shrink-0 place-items-center rounded-full"
+                         :class="punya(l) ? 'bg-gradient-to-br from-emas to-oranye text-white' : 'bg-arang/[.06] text-arang/30'">
+                        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="IKON[l.ikon]"/></svg>
                     </div>
-                    <div class="relative z-[3] min-w-0 flex-1">
+                    <div class="min-w-0 flex-1">
                         <div class="flex items-baseline justify-between gap-2">
-                            <p class="truncate text-sm font-bold" :class="!punya(l) && 'text-arang/55'" x-text="l.nama"></p>
-                            <p class="shrink-0 text-[11px] font-semibold" :class="punya(l) ? 'text-suku' : 'text-arang/45'" x-text="punya(l) ? 'Didapat' : `${$store.akun.progresLencana(l)}/${l.target}`"></p>
+                            <p class="truncate text-sm font-bold" :class="!punya(l) && 'text-arang/60'" x-text="l.nama"></p>
+                            <template x-if="punya(l)"><span class="shrink-0 text-xs font-bold text-suku">✓</span></template>
+                            <template x-if="!punya(l)"><span class="shrink-0 text-[11px] tabular-nums text-arang/45" x-text="`${$store.akun.progresLencana(l)}/${l.target}`"></span></template>
                         </div>
-                        <p class="mt-0.5 text-xs leading-snug text-arang/55" x-text="l.syarat"></p>
-                        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-arang/[.07]">
-                            <div class="h-full rounded-full transition-[width] duration-1000" :class="punya(l) ? 'bg-suku' : 'bg-emas'" :style="`width:${punya(l) ? 100 : $store.akun.progresLencana(l) / l.target * 100}%`"></div>
+                        <p class="truncate text-xs text-arang/55" x-text="l.syarat" :title="l.syarat"></p>
+                        <div x-show="!punya(l)" class="mt-1.5 h-1 overflow-hidden rounded-full bg-arang/[.07]">
+                            <div class="h-full rounded-full bg-emas" :style="`width:${$store.akun.progresLencana(l) / l.target * 100}%`"></div>
                         </div>
                     </div>
                 </div>
@@ -193,17 +197,17 @@
     </section>
 
     {{-- ===== PENGATURAN ===== --}}
-    <section class="panel-gelap mt-8 flex flex-col gap-5 p-5 md:flex-row md:items-center md:p-6">
+    <section class="panel mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center md:p-6">
         <div class="min-w-0 flex-1">
-            <h2 class="font-display text-2xl font-semibold">Pengaturan</h2>
-            <p class="mt-1 text-sm text-krem/65">Pohon keluargamu tersimpan di akun <b class="text-krem">{{ $u->email }}</b>, jadi tetap ada walau kamu ganti perangkat. XP dan lencana masih tersimpan di perangkat ini.</p>
+            <h2 class="font-display text-xl font-semibold">Pengaturan</h2>
+            <p class="mt-1 text-sm text-arang/60">Pohon dan riwayat obrolan tersimpan di akunmu. XP dan lencana masih tersimpan di perangkat ini.</p>
         </div>
-        <div class="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <div class="flex shrink-0 gap-2">
             <button type="button" x-on:click="if (yakinUlang) { $store.akun.aturUlang(); yakinUlang = false } else { yakinUlang = true; setTimeout(() => yakinUlang = false, 4000) }"
-                    class="rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold transition hover:bg-white/15"
-                    x-text="yakinUlang ? 'Yakin? Klik sekali lagi' : 'Atur ulang progres'"></button>
+                    class="tombol tombol-garis !min-h-10 text-sm" :class="yakinUlang && '!border-merah !text-merah'"
+                    x-text="yakinUlang ? 'Yakin? Klik lagi' : 'Atur ulang progres'"></button>
             <form method="POST" action="{{ route('keluar') }}">@csrf
-                <button type="submit" class="w-full rounded-2xl bg-merah/90 px-5 py-3 text-sm font-semibold text-white transition hover:bg-merah">Keluar dari akun</button>
+                <button type="submit" class="tombol !min-h-10 bg-merah text-sm text-white hover:bg-marun">Keluar</button>
             </form>
         </div>
     </section>
