@@ -1216,6 +1216,14 @@ html.jeda *::after {
 }
 .demo-simpul-baru.tumbuh { opacity: 1; transform: none; }
 
+.tanpa-gulir {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.tanpa-gulir::-webkit-scrollbar {
+    display: none;
+}
+
 /* ================= panel komik di Tanya ================= */
 .panel-komik {
     position: relative;

@@ -4,7 +4,7 @@
 {{-- tinggi dikunci ke layar: hanya riwayat chat yang bergulir, kolom ketik selalu terlihat --}}
 <div x-data="tanya" x-ref="wadah"
      :style="`--lebar-tanya: ${lebarTanya}%`"
-     class="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1600px] min-h-0 md:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(320px,var(--lebar-tanya,48%))_10px_minmax(320px,1fr)]">
+     class="mx-auto grid h-[calc(100dvh-8.5rem)] w-full max-w-[1600px] min-h-0 md:h-[calc(100dvh-4.5rem)] lg:grid-cols-[minmax(320px,var(--lebar-tanya,45%))_10px_minmax(320px,1fr)]">
 
     {{-- ================= CHAT ================= --}}
     <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
@@ -14,7 +14,7 @@
             <a href="{{ route('kesehatan') }}" class="ml-auto shrink-0 font-semibold text-marun hover:underline">Mode demo</a>
         </div>
 
-        <div x-ref="riwayat" class="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain scroll-smooth px-4 py-6" aria-live="polite">
+        <div x-ref="riwayat" class="tanpa-gulir min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain scroll-smooth px-4 py-4" aria-live="polite">
 
             {{-- sambutan: hilang begitu user mengetik atau memilih saran --}}
             <div x-show="tampilSambutan"

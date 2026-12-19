@@ -136,7 +136,7 @@ export function tanya() {
         penerima: '',
         teksSapa: '',
         notifikasi: '',
-        lebarTanya: Math.min(72, Math.max(28, Number(localStorage.getItem('sapominang:lebarTanya')) || 48)),
+        lebarTanya: Math.min(72, Math.max(28, Number(localStorage.getItem('sapominang:lebarTanya')) || 45)),
         get akun() {
             return this.$store.akun;
         },
@@ -347,7 +347,7 @@ export function tanya() {
         },
 
         resetPembagi() {
-            this.lebarTanya = 48;
+            this.lebarTanya = 45;
             localStorage.removeItem('sapominang:lebarTanya');
         },
 
