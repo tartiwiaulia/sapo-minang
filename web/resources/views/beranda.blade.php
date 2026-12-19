@@ -74,18 +74,22 @@
             </div>
 
             <div class="relative h-[24rem] sm:h-[30rem] md:h-[35rem]">
-                {{-- latar belakang kiri: Jam Gadang bertumpu di balik bukit depan --}}
-                <img data-kedalaman="0.6" src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="absolute bottom-[14%] left-[0%] z-0 w-[16%] opacity-85 drop-shadow-[0_12px_16px_rgba(40,50,20,.18)]">
+                {{-- latar belakang kiri: Jam Gadang menempel di bukit dengan bayangan dasar --}}
+                <div data-kedalaman="0.6" class="absolute bottom-[13%] left-[0%] z-0 w-[16%]">
+                    <span class="absolute -bottom-1 left-1/2 h-3.5 w-[90%] -translate-x-1/2 rounded-[50%] bg-[#2a4524]/40 blur-[4px]" aria-hidden="true"></span>
+                    <img src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="relative w-full opacity-90 drop-shadow-[0_6px_8px_rgba(30,45,20,.18)]">
+                </div>
                 {{-- tengah-kanan: Rumah Gadang --}}
                 <div data-kedalaman="1" class="absolute bottom-2 right-[-4%] z-[1] w-[62%] md:right-[-6%]">
                     <div class="relative">
+                        <span class="absolute bottom-[1.5%] left-1/2 h-5 w-[74%] -translate-x-1/2 rounded-[50%] bg-[#2a4524]/35 blur-[6px]" aria-hidden="true"></span>
                         <span class="gonjong-nyala absolute left-[8%] top-[0%] size-[18%] rounded-full" aria-hidden="true"></span>
                         <span class="gonjong-nyala absolute left-[33%] top-[5%] size-[16%] rounded-full" style="animation-delay: -1.6s" aria-hidden="true"></span>
-                        <img src="/img/rumah-gadang.webp" alt="Rumah gadang" class="relative w-full drop-shadow-[0_18px_22px_rgba(40,50,20,.3)]">
+                        <img src="/img/rumah-gadang.webp" alt="Rumah gadang" class="relative w-full drop-shadow-[0_14px_18px_rgba(40,50,20,.26)]">
                     </div>
                 </div>
-                {{-- depan kiri: Etek menempel ke tepi bawah (ombak menutup potongan bawahnya) --}}
-                <div class="absolute -bottom-10 left-[12%] z-10 w-[40%] sm:-bottom-12 md:left-[10%]">
+                {{-- depan kiri: Etek menempel ke ombak bawah (tepi bawahnya tertutup ombak) --}}
+                <div class="absolute -bottom-16 left-[12%] z-10 w-[40%] sm:-bottom-20 md:left-[10%]">
                     <x-etek teks="Mau manggil siapa hari ini?" :bayang="false" />
                 </div>
             </div>
