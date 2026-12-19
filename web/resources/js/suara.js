@@ -166,6 +166,14 @@ function putar(src, onSelesai) {
     });
 }
 
+let _petaTokoh = null;
+function petaTokoh() {
+    _petaTokoh ??= fetch('/audio/tokoh/peta.json')
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    return _petaTokoh;
+}
+
 async function ambilSuaraModel(isi) {
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
     const r = await fetch('/api/suara', {
@@ -189,6 +197,16 @@ export async function ucapkanEtek(teks, opsi = {}) {
     if (!bersih) return false;
     const tokoh = opsi.tokoh || 'etek';
     const kode = kodeRekaman(bersih);
+    // klip tokoh yang sudah dibuat sebelumnya (suara Etek diubah per tokoh), tanpa perlu layanan AI
+    const klip = (await petaTokoh())[`${tokoh}|${bersih}`];
+    if (klip && !(kode && tokoh === 'etek')) {
+        try {
+            await putar(`/audio/tokoh/${klip}.mp3`, opsi.onSelesai);
+            return true;
+        } catch {
+            berhentiAudio();
+        }
+    }
     try {
         if (kode && tokoh === 'etek') {
             await putar(`/audio/etek/${kode}.mp3`, opsi.onSelesai);

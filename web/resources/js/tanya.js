@@ -3,7 +3,7 @@
 // Kalau layanan AI gagal, jatuh ke mock (./mock/ai.js) supaya halaman tetap bisa dipakai.
 import { tanya as tanyaMock, nilaiNada as nadaMock, basaBasi, LABEL_NADA } from './mock/ai.js';
 import { buatPohon } from './pohon.js';
-import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
+import { HUBUNGAN, POSISI, MAKS_ANGGOTA, BUKAN_SAPAAN, sapaanUtama } from './data/hubungan.js';
 import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
 import { bagikanPohon, pohonDariUrl } from './bagikan.js';
 import { buatPengenalSuara, dukungRekam, dukungSuara, genderUntukPenerima, hentikanSuara, ucapkanEtek } from './suara.js';
@@ -180,11 +180,15 @@ export function adeganKomik(p) {
     switch (p.jenis_kartu) {
         case 'jalur': {
             const sendiri = p.kode_hubungan === 'saudara_pr_ibu';
+            const namaSaja = !k.sapaan || BUKAN_SAPAAN.includes(String(k.sapaan).toLowerCase());
+            // sepupu: tokoh laki-laki atau perempuan mengikuti sapaannya (Uda / Uni)
+            let tokohTamu = TOKOH_TAMU[p.kode_hubungan];
+            if (tokohTamu?.startsWith('sepupu')) tokohTamu = k.sapaan === 'Uni' ? 'sepupupr' : 'sepupulk';
             return {
                 mimik: IMG('etek-tunjuk'),
                 bunyi: 'Ndeh!',
-                ucapan: sendiri ? 'Itu ambo! Saudara padusi ibumu dipanggil Etek.' : `Itu ${k.sapaan} namonyo!`,
-                tamu: TOKOH_TAMU[p.kode_hubungan] ? { img: IMG(`tokoh-${TOKOH_TAMU[p.kode_hubungan]}`), ucapan: `Iyo, ambo ${k.sapaan}-mu!` } : null,
+                ucapan: sendiri ? 'Itu ambo! Saudara padusi ibumu dipanggil Etek.' : namaSaja ? 'Ka inyo, cukuik sabuik namonyo se.' : `Itu ${k.sapaan} namonyo!`,
+                tamu: tokohTamu ? { img: IMG(`tokoh-${tokohTamu}`), tokoh: tokohTamu, ucapan: namaSaja ? 'Panggia namo ambo se, yo!' : `Iyo, ambo ${k.sapaan}-mu!` } : null,
             };
         }
         case 'tanya_balik':
@@ -588,7 +592,7 @@ export function tanya() {
         },
 
         // kodePenerima: kode hubungan tokoh yang berbicara (null = Etek). Suara Etek diubah sesuai tokoh.
-        bacakan(id, teks, kodePenerima = null) {
+        bacakan(id, teks, kodePenerima = null, tokohPaksa = null) {
             if (!this.bisaSuara) return this.tampilkan('Browser ini belum mendukung suara.');
             if (this.suaraAktifId === id) {
                 hentikanSuara();
@@ -597,7 +601,7 @@ export function tanya() {
             }
             this.suaraAktifId = id;
             const gender = kodePenerima ? genderUntukPenerima(kodePenerima) : 'p';
-            const tokoh = kodePenerima && kodePenerima !== 'teman' ? (TOKOH_TAMU[kodePenerima] ?? 'etek') : 'etek';
+            const tokoh = tokohPaksa || (kodePenerima && kodePenerima !== 'teman' ? (TOKOH_TAMU[kodePenerima] ?? 'etek') : 'etek');
             ucapkanEtek(teks, {
                 tokoh,
                 gender,

@@ -117,7 +117,7 @@
                                         </p>
                                         <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug">
                                             <span x-text="a.tamu.ucapan"></span>
-                                            <button type="button" x-show="bisaSuara" x-on:click="bacakan('tamu-' + p.id, a.tamu.ucapan, p.kode_hubungan)"
+                                            <button type="button" x-show="bisaSuara" x-on:click="bacakan('tamu-' + p.id, a.tamu.ucapan, p.kode_hubungan, a.tamu.tokoh)"
                                                     class="ml-0.5 inline-flex size-5 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
                                                     :class="suaraAktifId === 'tamu-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
                                                     :aria-label="suaraAktifId === 'tamu-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan tokoh'"
