@@ -16,6 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#FBF6EC">
     <meta name="pengguna" content="{{ $pengguna?->id ?? 'tamu' }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $judul ?? 'SapoMinang' }} · SapoMinang</title>
     <meta name="description" content="SapoMinang: tanya sapaan keluarga Minangkabau. Jawabannya dihitung dengan aturan adat lalu ditunjukkan di pohon keluargamu.">
     <link rel="icon" href="/img/kerbau.webp">
@@ -78,7 +79,7 @@
         </div>
     </header>
 
-    <div x-show="!online" x-cloak x-transition class="bg-arang px-4 py-2 text-center text-sm text-krem">Kamu sedang luring. Jawaban mode contoh tetap bisa dicoba.</div>
+    <div x-show="!online" x-cloak x-transition class="bg-arang px-4 py-2 text-center text-sm text-krem">Kamu sedang luring. Jawaban contoh tetap bisa dicoba.</div>
 
     <main id="isi-halaman" class="flex min-h-0 flex-1 flex-col {{ $polos ? '' : 'pb-20 md:pb-0' }}">
         @yield('isi')

@@ -10,7 +10,7 @@
     <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
         <div class="flex shrink-0 items-center gap-2 bg-emas/10 px-4 py-2 text-xs text-arang/75">
             <span class="relative flex size-2 shrink-0"><span class="absolute inset-0 animate-ping rounded-full bg-emas/70"></span><span class="relative size-2 rounded-full bg-emas"></span></span>
-            <span><b>Mode contoh:</b> jawaban dari data contoh, belum dari AI.</span>
+            <span><b>AI aktif:</b> jawaban dari model AI 1, AI 3, AI 4 dan data adat.</span>
             <a href="{{ route('kesehatan') }}" class="ml-auto shrink-0 font-semibold text-marun hover:underline">Mode demo</a>
         </div>
 

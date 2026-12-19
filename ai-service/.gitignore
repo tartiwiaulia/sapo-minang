@@ -1,0 +1,8 @@
+# Model AI besar (±500 MB per folder) — jangan masuk git.
+models/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

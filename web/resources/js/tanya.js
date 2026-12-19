@@ -1,5 +1,6 @@
 // Halaman Tanya: chat + kartu + pohon hidup + Coba sapa dia.
-// Sumber jawaban sekarang: mock (./mock/ai.js). Ganti `api` ke fetch Laravel saat API asli ada.
+// Jawaban datang dari API Laravel (/api/tanya, /api/nada) yang meneruskan ke layanan AI (ai-service).
+// Kalau layanan AI gagal, jatuh ke mock (./mock/ai.js) supaya halaman tetap bisa dipakai.
 import { tanya as tanyaMock, nilaiNada as nadaMock, LABEL_NADA } from './mock/ai.js';
 import { buatPohon } from './pohon.js';
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
@@ -13,9 +14,35 @@ const LANGKAH_NADA = ['Membaca pesanmu…', 'Menimbang kato nan ampek…', 'Meny
 const denganBatasWaktu = (janji) =>
     Promise.race([janji, new Promise((_, gagal) => setTimeout(() => gagal(new Error('waktu_habis')), BATAS_WAKTU))]);
 
+const panggilApi = async (jalur, data) => {
+    const r = await fetch(`/api/${jalur}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+    });
+    if (!r.ok) throw new Error(`api ${jalur}: HTTP ${r.status}`);
+    const j = await r.json();
+    if (j.galat) throw new Error('layanan AI gagal');
+    return j;
+};
+
 const api = {
-    tanya: (teks, pohon) => denganBatasWaktu(tanyaMock(teks, pohon)),
-    nada: (teks, penerima) => denganBatasWaktu(nadaMock(teks, penerima)),
+    tanya: async (teks, pohon) => {
+        try {
+            return await denganBatasWaktu(panggilApi('tanya', { teks, pohon }));
+        } catch (e) {
+            console.warn('API tanya gagal, pakai mock:', e.message);
+            return denganBatasWaktu(tanyaMock(teks, pohon));
+        }
+    },
+    nada: async (teks, penerima) => {
+        try {
+            return await denganBatasWaktu(panggilApi('nada', { teks, penerima }));
+        } catch (e) {
+            console.warn('API nada gagal, pakai mock:', e.message);
+            return denganBatasWaktu(nadaMock(teks, penerima));
+        }
+    },
 };
 
 let nomor = 0;
@@ -166,10 +193,40 @@ export function tanya() {
                 if (typeof ResizeObserver !== 'undefined' && this.$refs.panggung) {
                     new ResizeObserver(() => pohon?.ukurUlang(false)).observe(this.$refs.panggung);
                 }
+                // user login: pohon disimpan di server (tabel pohon/anggota_pohon)
+                if (this.akun.masuk) this.muatPohonServer();
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);
             });
             this.$watch('dipilih', (k) => pohon?.sorot(k));
+        },
+
+        /** Ambil pohon milik user dari server (kalau login); gagal -> tetap pakai localStorage. */
+        async muatPohonServer() {
+            try {
+                const r = await fetch('/api/pohon', { headers: { Accept: 'application/json' } });
+                if (!r.ok) return;
+                const kode = await r.json();
+                if (Array.isArray(kode) && kode.length) {
+                    this.akun.pohon = kode;
+                    this.akun.simpan();
+                    pohon?.setAnggota(kode);
+                    if (!this.penerima || this.penerima === 'teman') this.penerima = kode[0];
+                }
+            } catch {
+                /* offline: pakai yang di localStorage */
+            }
+        },
+
+        /** Simpan/hapus anggota pohon di server (kalau login). */
+        kirimPohonServer(metode, kode) {
+            if (!this.akun.masuk) return;
+            const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+            fetch(metode === 'hapus' ? `/api/pohon/${encodeURIComponent(kode)}` : '/api/pohon', {
+                method: metode === 'hapus' ? 'DELETE' : 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf },
+                body: metode === 'hapus' ? undefined : JSON.stringify({ kode }),
+            }).catch(() => {});
         },
 
         // ---------- turunan ----------
@@ -274,6 +331,7 @@ export function tanya() {
             if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan('Pohonmu sudah penuh (maks 15 orang).');
             this.akun.pohon = [...this.akun.pohon, p.kode_hubungan];
             this.akun.simpan();
+            this.kirimPohonServer('simpan', p.kode_hubungan);
             p.tersimpan = true;
             this.pesan.forEach((q) => {
                 if (q.kode_hubungan === p.kode_hubungan) q.boleh_simpan = false;
@@ -291,6 +349,7 @@ export function tanya() {
         hapusAnggota(kode) {
             this.akun.pohon = this.akun.pohon.filter((k) => k !== kode);
             this.akun.simpan();
+            this.kirimPohonServer('hapus', kode);
             this.dipilih = null;
             this.pesan.forEach((q) => {
                 if (q.kode_hubungan === kode) Object.assign(q, { tersimpan: false, boleh_simpan: true, alasan_tidak_simpan: null });
@@ -300,8 +359,10 @@ export function tanya() {
         },
 
         aturUlangPohon() {
+            const lama = [...this.akun.pohon];
             this.akun.pohon = [];
             this.akun.simpan();
+            lama.forEach((k) => this.kirimPohonServer('hapus', k));
             this.dipilih = null;
             pohon?.setAnggota(this.akun.pohon);
         },
