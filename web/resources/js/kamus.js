@@ -1,7 +1,7 @@
 // Halaman Kamus: dua cara baca.
 //  - Per sapaan: satu kartu untuk tiap kata sapaan (tanpa kembar), berisi siapa saja yang dipanggil begitu.
 //  - Per hubungan: satu kartu untuk tiap hubungan, judulnya nama hubungan.
-import { HUBUNGAN, POSISI } from './data/hubungan.js';
+import { HUBUNGAN, POSISI, BUKAN_SAPAAN } from './data/hubungan.js';
 import { kurangiGerak } from './gerak.js';
 
 // Keterangan pemakaian tiap sapaan, diringkas dari kolom catatan tab AI 2. Belum dicek penutur asli.
@@ -31,7 +31,7 @@ const PER_SAPAAN = (() => {
     const peta = new Map();
     for (const h of SEMUA_HUBUNGAN) {
         for (const s of h.sapaan) {
-            if (s.toLowerCase() === 'sebut nama') continue;
+            if (BUKAN_SAPAAN.includes(s.toLowerCase())) continue;
             if (!peta.has(s)) peta.set(s, { sapaan: s, pakai: [], sumber: new Set(), revisi: false });
             const e = peta.get(s);
             e.pakai.push({ kode: h.kode, nama: h.nama, posisi: h.posisi, ket: KET[h.kode]?.[s] ?? null });
@@ -48,6 +48,7 @@ export function kamus() {
     const sudahDibalik = new Set();
     return {
         POSISI,
+        jumlahHubungan: SEMUA_HUBUNGAN.length,
         mode: 'sapaan',
         cari: '',
         saring: 'semua',

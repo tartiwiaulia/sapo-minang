@@ -97,9 +97,9 @@ class TanyaService
         $hasil = match ($ai1['hasil'] ?? '') {
             'ok' => $this->dariLabel($ai1['label'] ?? '', $pohon),
             'tanya_balik' => $this->kartuTanyaBalik($ai1['pilihan'] ?? []),
-            'di_luar_topik' => $this->kartuTolak('Aku cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:'),
+            'di_luar_topik' => $this->kartuTolak('Etek cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:'),
             'di_luar_daftar' => $this->kartuTolak('Hubungan itu belum ada di daftar kami (baru 28 hubungan). Kami sedang menambahkannya.'),
-            default => $this->kartuTolak('Maaf, aku belum bisa membaca pertanyaan itu. Coba tulis dengan kalimat lain, ya.'),
+            default => $this->kartuTolak('Maaf, Etek belum bisa membaca pertanyaan itu. Coba tulis dengan kalimat lain, ya.'),
         };
 
         $hasil['meta'] = [

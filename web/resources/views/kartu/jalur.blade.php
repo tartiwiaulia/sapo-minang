@@ -74,7 +74,7 @@
                     <span class="absolute bottom-3 left-[9px] top-3 w-0.5 origin-top bg-emas/60 transition-transform duration-700 ease-out"
                           :class="terbalik ? 'scale-y-100' : 'scale-y-0'" aria-hidden="true"></span>
                     <li class="relative text-sm transition duration-500" :class="terbalik ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'">
-                        <span class="absolute -left-6 top-0.5 size-[18px] rounded-full border-2 border-emas bg-marun"></span>Aku
+                        <span class="absolute -left-6 top-0.5 size-[18px] rounded-full border-2 border-emas bg-marun"></span>Kamu
                     </li>
                     <template x-for="(l, i) in p.kartu.belakang.langkah" :key="i">
                         <li class="relative text-sm transition duration-500"

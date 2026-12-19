@@ -73,16 +73,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-011",
-  "teks": "Permisi Uda, izin lewat sabanta di muko.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-012",
   "teks": "Maaf yo Ni, tadi ambo lupo mangabari kalau alah sampai.",
   "untuk": "Uni",
@@ -91,16 +81,6 @@ export const KALIMAT_SOPAN = [
   "seharusnya": "mandaki",
   "sopan": true,
   "tingkat": "mudah"
- },
- {
-  "id": "KNA-013",
-  "teks": "Pak, maaf ganggu. Ambo mau bicara sebentar soal rencana pulang kampung.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
-  "sopan": true,
-  "tingkat": "sedang"
  },
  {
   "id": "KNA-014",
@@ -563,16 +543,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-070",
-  "teks": "Permisi Bu, izin batanyo apokah ruangannyo alah bisa dipakai?",
-  "untuk": "Ibu",
-  "ket": "orang tua, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-071",
   "teks": "Maaf Pak, tadi pesan ambo takirim duo kali, ndak sangajo.",
   "untuk": "Ayah",
@@ -597,16 +567,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Assalamualaikum Mamak, baa kabanyo di kampuang?",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-075",
-  "teks": "Pak, untuk ke rumah besan bisuak, kito parlu bawa apo-apo lai?",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
   "label": "mandaki",
   "seharusnya": "mandaki",
   "sopan": true,
@@ -883,16 +843,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-107",
-  "teks": "Da, maaf ganggu, kamar di ateh kosong? Ambo nio istirahat sabanta.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-109",
   "teks": "Ma, foto-foto lama keluarga ini boleh aku bawa pulang buat discan?",
   "untuk": "Ibu",
@@ -1083,16 +1033,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sedang"
  },
  {
-  "id": "KNA-134",
-  "teks": "Bagian ko alah oke, tingga rapikan saketek di bagian akhia.",
-  "untuk": "Adik",
-  "ket": "lebih muda",
-  "label": "manurun",
-  "seharusnya": "manurun",
-  "sopan": true,
-  "tingkat": "sedang"
- },
- {
   "id": "KNA-135",
   "teks": "Dik, taruah sapatu di raknyo yo bia indak tasanduong.",
   "untuk": "Adik",
@@ -1105,16 +1045,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-136",
   "teks": "Jan sagan mangecek kalau butuh bantuan, yo.",
-  "untuk": "Adik",
-  "ket": "lebih muda",
-  "label": "manurun",
-  "seharusnya": "manurun",
-  "sopan": true,
-  "tingkat": "sedang"
- },
- {
-  "id": "KNA-137",
-  "teks": "Yuk, kito cek samo-samo ma nan masih kurang pas.",
   "untuk": "Adik",
   "ket": "lebih muda",
   "label": "manurun",
@@ -1923,16 +1853,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-230",
-  "teks": "Kopi yuk, mato den alah agak sapek dari tadi.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-231",
   "teks": "Baa motor waang, lah elok atau masih mogok?",
   "untuk": "Teman sebaya",
@@ -1945,16 +1865,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-232",
   "teks": "Santai sajo dulu, kito masih punyo wakatu buek mangecek baliak.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-233",
-  "teks": "Eh, bagi link file-nyo dong, punyo den alun ka-update.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2033,38 +1943,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-241",
-  "teks": "Waang nak ikuik jalan bareng indak abih acara ko?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-242",
   "teks": "Eh, pulpen den dipinjam sia yo tadi?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-243",
-  "teks": "Cubo deh waang cek lai bagian tu, sarupo ado typo.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-244",
-  "teks": "Sip, kalau baitu den nan bagian manyiapkan slide-nyo.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2085,16 +1965,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-246",
   "teks": "Den agak bingun di bagian ko, waang alah mangarati alun?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-247",
-  "teks": "Oke, kito batamu di titiak kumpua nan samo sajo yo.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2125,16 +1995,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-251",
   "teks": "Eh, fotonyo alah dikiriman ka grup alun?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-252",
-  "teks": "Den satuju samo ide waang, labiah simpel jo jaleh.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2213,16 +2073,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-262",
-  "teks": "Eh, waang alah mandaftr lombanyo alun?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-263",
   "teks": "Santai bro, pasti bisa kok kalau kito latihan bareng.",
   "untuk": "Teman sebaya",
@@ -2263,28 +2113,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-267",
-  "teks": "Oke deal, kito pakai opsi partamo sajo yo.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-269",
   "teks": "Den masih mancari referensi tambahan ko, waang alah manamukan?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-270",
-  "teks": "Yuk garak kini bia indak tajebak macet.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2333,16 +2163,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-278",
-  "teks": "Cubo kito tes sakali lai skenario nan paliang acok error.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-279",
   "teks": "Eh, ado camilan indak di tas waang?",
   "untuk": "Teman sebaya",
@@ -2375,26 +2195,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-282",
   "teks": "Eh, panginok alarm waang alah dipasang buek bisuak?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-283",
-  "teks": "Sip, aman bararti bagian ko alah baransik.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-284",
-  "teks": "Lah siap waang ka pai baralek? Den tunggu di simpang.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2473,26 +2273,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-292",
-  "teks": "Oke sip, nanti kabari sajo kalau alah mulai.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-294",
-  "teks": "Samo sajo sih manuruik den, duo-duonyo oke kok.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-295",
   "teks": "Jam bara kito barangkek ka Padang?",
   "untuk": "Teman sebaya",
@@ -2533,26 +2313,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-299",
-  "teks": "Eh, di lua paneh bana indak sih ari ko?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-300",
-  "teks": "Den ambiak minum dulu yo, waang nak nitip?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-301",
   "teks": "Eh, versi tabaru alah waang push ka GitHub alun?",
   "untuk": "Teman sebaya",
@@ -2575,16 +2335,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-303",
   "teks": "Eh, waang alah panah mancubo fitur nan ko alun?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-304",
-  "teks": "Den agak talambek ko, tunggu sabanta yo.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2693,36 +2443,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-318",
-  "teks": "Oke, kito lanjuikkan lai abih istirahat yo.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-321",
-  "teks": "Eh, waang alah mancubo tes kasus uji nan gagal tadi?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-322",
-  "teks": "Sip, aman bana kalau alurnyo dibuek sesimpel ko.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-323",
   "teks": "Eh, di ruang sabalah masih ado urang indak yo?",
   "untuk": "Teman sebaya",
@@ -2773,16 +2493,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-329",
-  "teks": "Den singgah mambali kopi dulu yo, waang nak nitip?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-330",
   "teks": "Jadi kumpua di rumah Etek jam bara ko?",
   "untuk": "Sepupu sebaya",
@@ -2823,28 +2533,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-336",
-  "teks": "Sip, nanti den kabari lai kalau alah baransik.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-337",
   "teks": "Eh, waang pulang jam bara ari ko?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-338",
-  "teks": "Yuk makan dulu sabalun lanjuik mangarajoan lai.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -2867,16 +2557,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Kalau buliah bapandapek sacaro haluih, mungkin caro ko ka labiah ditarimo kalau disampaikan lewat parantaro.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-341",
-  "teks": "Mintuo, niaik ambo elok, tapi mungkin kini alun wakatunyo ambo bicarokan.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -2923,36 +2603,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-346",
-  "teks": "Kalau diliek dari sisi adat satampek, mungkin ado tata caro nan parlu kito hormati basamo.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-347",
-  "teks": "Da, Amak sadang sakik. Mungkin elok Uda indak mambahas soal tu kini.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-348",
-  "teks": "Pak besan, mukasuik keluarga kami elok, mungkin caro kami manyampaikan nan kurang pas.",
-  "untuk": "Besan",
-  "ket": "orang tua menantu, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-350",
   "teks": "Mintuo, ambo danga dulu yo, sudah tu baru ambo manjawab.",
   "untuk": "Mertua",
@@ -2967,16 +2617,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Uni, kalau bisa sawah tu dibagi rato, bia indak ado nan maraso kurang.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-352",
-  "teks": "Mungkin ka labiah pas kalau pasan ko disampaikan malalui urang nan labiah dituokan.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3023,26 +2663,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-358",
-  "teks": "Mungkin bukan bamukasuik manolak, hanyo sajo kondisinyo sadang kurang mamungkinkan.",
-  "untuk": "Besan",
-  "ket": "orang tua menantu, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-359",
-  "teks": "Kak, biar ndak salah paham, kita samakan dulu ya rencana buat acara Mama.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-360",
   "teks": "Dalam urusan kaluarga, manjago parasaan acok kali labiah utamo daripado sakadar bana atau salah.",
   "untuk": "Urang Sumando",
@@ -3073,16 +2693,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-364",
-  "teks": "Kalau memang ado nan kurang barakanan, mungkin labiah tapek dibicarokan sacaro ampek mato jo tanang.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-365",
   "teks": "Ma, kito istirahat dulu yo, bisuak kito sambuang mangecek.",
   "untuk": "Mertua",
@@ -3097,16 +2707,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Kak, aku ikut aja gimana kebiasaan di keluarga Kakak, biar sama-sama enak.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-367",
-  "teks": "Mungkin ado patimbangan lain nan alun kito katahui dari suduik pandang baliau.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3173,30 +2773,10 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-374",
-  "teks": "Mungkin eloknyo kito manunggu momen nan labiah tapek untuak manyampaikan usulan ko.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-375",
   "teks": "Pak, kalau kita saling menghargai, urusan warisan ini pasti ada jalannya.",
   "untuk": "Mertua",
   "ket": "orang tua pasangan, sangat disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-377",
-  "teks": "Barangkali parlu ditanyakan dulu sacaro haluih apokah rencana ko alah sasuai harapan.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3313,16 +2893,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-391",
-  "teks": "Barangkali kalau disampaikan lewat pihak katigo nan netral, mukasuiknyo ka labiah jaleh.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-392",
   "teks": "Da, ambo harap kito tatap dakek, walau ambo alah tingga di rumah urang.",
   "untuk": "Ipar",
@@ -3337,16 +2907,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Kadang pilihan kato nan haluih mambuek kritik taraso sarupo ajakan babenah.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-394",
-  "teks": "Mungkin ado eloknyo kito mangecek baliak sabalun manyebarkan kaba ko ka banyak urang.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3407,16 +2967,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Eloknyo kito indak tagageh-gageh manarik kasimpulan sabalun situasinyo bana-bana janiah.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-401",
-  "teks": "Mungkin ka labiah lambuik kalau disampaikan jo nada batanyo daripado mamastikan.",
-  "untuk": "Besan",
-  "ket": "orang tua menantu, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3493,16 +3043,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-411",
-  "teks": "Mungkin ka labiah pas kalau dibicarokan wakatu suasana sadang bana-bana santai.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-412",
   "teks": "Kito jago sajo dulu kahangatan silaturahmi sambil mancari wakatu nan tapek.",
   "untuk": "Mertua",
@@ -3533,16 +3073,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-415",
-  "teks": "Mungkin ado eloknyo kito mananyakan dulu kasiapan masiang-masiang pihak sabalun malangkah.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-416",
   "teks": "Kito utamakan katanangan basamo bia kaputusan nan diambiak pun labiah matang.",
   "untuk": "Mertua",
@@ -3567,16 +3097,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Eloknyo kito baati-ati mamiliah kato bia indak mamicu salah paham baru.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-419",
-  "teks": "Mungkin labiah elok kito mamaklumi dulu kondisi nan sadang diadapi kini.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3673,16 +3193,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-430",
-  "teks": "Barangkali ado hal ketek nan talampau sahinggo mambuek rencana ko taraso kurang pas.",
-  "untuk": "Besan",
-  "ket": "orang tua menantu, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-433",
   "teks": "Kito jago sajo dulu katanangan jo kaakraban bia sadonyo bajalan rukun.",
   "untuk": "Mertua",
@@ -3713,16 +3223,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-436",
-  "teks": "Mungkin ka labiah elok kalau hal ko disampaikan jo panuah kaati-hatian.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-437",
   "teks": "Kito jago sajo dulu kasalarasan hubungan bia tatap tajago jo elok.",
   "untuk": "Mertua",
@@ -3747,26 +3247,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Barangkali ado eloknyo kito bahas dulu palan-palan bia sadonyo maraso nyaman.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-440",
-  "teks": "Mungkin ka labiah pas kalau disampaikan lewat parantaro nan labiah dituokan.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-441",
-  "teks": "Ma, kalau Mama berkenan, minggu depan kami mau mampir. Tapi kalau Mama lagi repot, lain kali juga ndak apa-apa.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -3837,16 +3317,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Eloknyo kito manghargai prosesnyo dulu sabalun manarik kasimpulan.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-449",
-  "teks": "Mungkin labiah elok disampaikan sabagai masukan bia indak takasan mamaso.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -4056,16 +3526,6 @@ export const KALIMAT_SOPAN = [
   "id": "KNA-536",
   "teks": "Sayang, tidur ya, udah malam. Besok kan sekolah.",
   "untuk": "Anak",
-  "ket": "lebih muda",
-  "label": "manurun",
-  "seharusnya": "manurun",
-  "sopan": true,
-  "tingkat": "sedang"
- },
- {
-  "id": "KNA-538",
-  "teks": "Dek, baju kotornya taruh di keranjang ya.",
-  "untuk": "Adik",
   "ket": "lebih muda",
   "label": "manurun",
   "seharusnya": "manurun",
@@ -4503,16 +3963,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-641",
-  "teks": "Angku, Amak sadang sakik. Mungkin nan rapek tu bisa diundua dulu.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-642",
   "teks": "Ma, kami pamit dulu. Terima kasih banyak untuk jamuannya.",
   "untuk": "Mertua",
@@ -4583,8 +4033,808 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-650",
-  "teks": "Uda, Uni tadi panek bana. Mungkin elok Uda nan maanta anak-anak.",
+  "id": "KNA-652",
+  "teks": "Bu, aku izin pulang agak telat ya, masih ngerjain tugas kelompok.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-653",
+  "teks": "Pak, nanti kalau sudah sampai stasiun kabari ya biar aku jemput.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-654",
+  "teks": "Mak, uang kuliahnya sudah ambo terima, tarimo kasih banyak yo.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-655",
+  "teks": "Mamak, besok jadi kumpul keluarga jam berapa di rumah gadang?",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-656",
+  "teks": "Etek, kue bawang buatan Etek kemarin enak banget, boleh minta resepnya?",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-660",
+  "teks": "Uda, tolong bantu lihatin motor aku dong, akinya kayaknya soak.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-661",
+  "teks": "Uni, baju kurung yang buat acara besok sudah jadi atau masih di penjahit?",
+  "untuk": "Uni",
+  "ket": "kakak perempuan, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-662",
+  "teks": "Amak, ambo lah di jalan pulang ko, kiro-kiro satangah jam lai sampai.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-663",
+  "teks": "Apak, izin bawa mobil sebentar ya, mau antar berkas ke kampus.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-668",
+  "teks": "Ibu, saya izin tidak ikut makan malam dulu ya, masih ada rapat.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-669",
+  "teks": "Ayah, kunci gudang tadi Ayah taruh di meja atau di laci?",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-670",
+  "teks": "Da, maaf ganggu malam-malam, berkas yang kemarin jadi dikirim sekarang?",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-671",
+  "teks": "Ni, besok pagi jadi berangkat bareng ke rumah Amak?",
+  "untuk": "Uni",
+  "ket": "kakak perempuan, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-672",
+  "teks": "Mamak, ambo indak bisa ikut rapat malam ko, soalnya ada lembur.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-673",
+  "teks": "Bu, jangan lupa bawa payung ya, di luar langitnya sudah mendung.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-675",
+  "teks": "Etek, tarimo kasih banyak sudah dimasakin rendang buat bekal ke rantau.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-678",
+  "teks": "Kak, aku izin pakai ruang tamu sebentar ya buat zoom meeting.",
+  "untuk": "Kakak",
+  "ket": "lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-679",
+  "teks": "Amak, sambal lado hijau tadi lamak bana, ambo nambah nasi dua kali.",
+  "untuk": "Ibu",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-680",
+  "teks": "Pak, besok pagi saya antar ke klinik jam delapan ya Pak.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-681",
+  "teks": "Mamak, mohon maaf kalau jawaban ambo tadi kurang pas.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandaki",
+  "seharusnya": "mandaki",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-682",
+  "teks": "Dik, jangan lupa minum air putih dulu habis lari-lari.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-683",
+  "teks": "Nak, sini sebentar, Mamak mau cerita soal keluarga kita di kampung.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-684",
+  "teks": "Pelan-pelan aja ngerjainnya, kalau ada yang bingung tanya ke Uni ya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-685",
+  "teks": "Dik, sandalnya dirapikan di rak biar tidak kesandung orang lewat.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-686",
+  "teks": "Nak, nanti habis maghrib langsung belajar ya, jangan main HP terus.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-687",
+  "teks": "Adiak, tolong ambilkan piring di dapur dua buah ya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-688",
+  "teks": "Bagus tuh hasilnya, kelihatan kamu sudah latihan serius dari kemarin.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-689",
+  "teks": "Dik, jaketnya dipakai ya, di luar lagi gerimis dan dingin.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-690",
+  "teks": "Nak, kalau sudah selesai main, mainannya masukkan lagi ke kotak ya.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-691",
+  "teks": "Jangan buru-buru makan, dikunyah pelan-pelan biar tidak tersedak.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-692",
+  "teks": "Dik, nanti sore temani Ibu ke warung sebentar ya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-693",
+  "teks": "Nak, ingat pesan Etek tadi, kalau bertamu harus salam dan senyum.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-694",
+  "teks": "Coba cek lagi tugasmu, kayaknya nomor tiga masih ada yang kelewat.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-695",
+  "teks": "Dik, lampu kamarnya dimatikan kalau sudah mau tidur ya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-696",
+  "teks": "Nak, makan buahnya dulu biar badan kamu tetap segar.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-697",
+  "teks": "Tidak apa-apa salah sekali dua kali, namanya juga masih belajar.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-698",
+  "teks": "Dik, buku tulisnya jangan ditinggal di ruang tamu, nanti ketumpahan air.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-699",
+  "teks": "Nak, nanti kalau ditanya Inyiak, jawabnya yang sopan dan jelas ya.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-700",
+  "teks": "Ayo beresin meja belajar dulu, baru lanjut main game sebentar.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-701",
+  "teks": "Dik, titip kunci pagar ya, Kakak mau keluar sebentar beli makan.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-702",
+  "teks": "Nak, jangan lari di tangga, nanti kepeleset.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-703",
+  "teks": "Bagian ini sudah rapi, tinggal perbaiki sedikit tulisan di bawahnya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-704",
+  "teks": "Dik, kalau sudah sampai sekolah langsung kabari Kakak ya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-705",
+  "teks": "Nak, baju seragamnya disiapkan malam ini biar besok tidak telat.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-706",
+  "teks": "Sini duduk sebelah Uni, kita baca bareng-bareng ceritanya.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-707",
+  "teks": "Dik, suaranya agak dikecilin ya, Nenek lagi tidur di kamar sebelah.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-708",
+  "teks": "Nak, bawa botol minum sendiri ya pas berangkat latihan.",
+  "untuk": "Kamanakan",
+  "ket": "anak saudara perempuan, lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-709",
+  "teks": "Jan lupo cuci tangan dulu ya Dik sebelum makan.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-710",
+  "teks": "Kalau capek istirahat dulu sebentar, nanti kita lanjutkan lagi.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-711",
+  "teks": "Dik, tolong tutupkan jendela depan, anginnya mulai kencang.",
+  "untuk": "Adik",
+  "ket": "lebih muda",
+  "label": "manurun",
+  "seharusnya": "manurun",
+  "sopan": true,
+  "tingkat": "sedang"
+ },
+ {
+  "id": "KNA-712",
+  "teks": "Woi bro, lu jadi ikut nongkrong malam ini gak?",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-713",
+  "teks": "Eh kirim foto yang tadi dong, di HP gue blur semua.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-714",
+  "teks": "Lu udah makan belom? Bareng yuk ke warteg depan.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-715",
+  "teks": "Pinjem charger bentar dong, baterai HP aku tinggal lima persen nih.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-716",
+  "teks": "Gas aja lah kalau udah siap, gak usah kelamaan mikir.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-717",
+  "teks": "Bro, tugas yang kemarin udah lu kumpulin belom?",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-718",
+  "teks": "Eh nanti sore jadi ketemu di rumah Etek jam berapa?",
+  "untuk": "Sepupu sebaya",
+  "ket": "seumuran, keluarga",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-719",
+  "teks": "Gue lagi di jalan nih, paling sepuluh menit lagi nyampe.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-720",
+  "teks": "Cuy, wifi di tempat lu lancar gak? Di sini putus-putus terus.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-721",
+  "teks": "Santai aja kali, masih ada waktu sampai besok siang.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-722",
+  "teks": "Eh liat pulpen gue gak? Perasaan tadi gue taruh di meja.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-723",
+  "teks": "Woi buruan keluar, gue udah nunggu di depan gang nih.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-724",
+  "teks": "Menurut lu bagusan desain yang pertama atau yang kedua?",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-725",
+  "teks": "Gue nitip es teh manis satu ya kalau lu ke kantin.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-726",
+  "teks": "Ang udah tau belom jadwal acara keluarga minggu depan?",
+  "untuk": "Sepupu sebaya",
+  "ket": "seumuran, keluarga",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-727",
+  "teks": "Eh besok barengan aja naiknya biar gak ribet cari parkir.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-728",
+  "teks": "Lah kok bisa gitu? Coba kirim screenshot-nya ke gue.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-729",
+  "teks": "Den duluan ya, masih ada urusan di rumah sebelah.",
+  "untuk": "Sepupu sebaya",
+  "ket": "seumuran, keluarga",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-730",
+  "teks": "Bro, minta link dokumennya dong, punyaku belum ke-update.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-731",
+  "teks": "Lu bawa laptop gak hari ini? Pinjem bentar buat cek file.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-732",
+  "teks": "Oke sip, nanti kabari aja kalau udah mulai acaranya.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-733",
+  "teks": "Eh di luar macet banget gak sih jam segini?",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-734",
+  "teks": "Gue setuju sih sama ide lu, lebih simpel dan gak ribet.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-736",
+  "teks": "Aduh kepala gue pusing nih, istirahat bentar yuk.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-737",
+  "teks": "Eh tadi dosennya bilang apa aja? Gue telat masuk.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-738",
+  "teks": "Kopi dulu yuk biar melek, ngantuk banget dari tadi.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-739",
+  "teks": "Nanti malam kita video call aja ya, gak usah keluar rumah.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-740",
+  "teks": "Mantap, akhirnya beres juga kerjaan kita hari ini.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-741",
+  "teks": "Heh jangan lupa balikin jaket gue yang lu pinjem kemarin.",
+  "untuk": "Teman sebaya",
+  "ket": "seumuran, akrab",
+  "label": "mandata",
+  "seharusnya": "mandata",
+  "sopan": true,
+  "tingkat": "mudah"
+ },
+ {
+  "id": "KNA-742",
+  "teks": "Maaf, Mintuo, barangkali ambo izin pamit agak awal sore ko karena ada urusan di kantor.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-743",
+  "teks": "Kok buliah, Kak, acara minggu depan barangkali bisa kita geser ke hari Minggu biar semua sempat hadir.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "malereang",
@@ -4593,14 +4843,164 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-002",
-  "teks": "Pak, nanti sore jadi ke rumah Inyiak? Biar ambo siapkan motornya.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandaki",
-  "seharusnya": "mandaki",
+  "id": "KNA-744",
+  "teks": "Maaf mengganggu waktunya, Pak Besan, sekadar menanyakan kabar keluarga di kampung.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
   "sopan": true,
-  "tingkat": "mudah"
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-749",
+  "teks": "Bu Besan, terima kasih banyak atas kirimannya, rasanya kami jadi merepotkan keluarga di sana.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-751",
+  "teks": "Kak, kalau sekiranya tidak merepotkan, bolehkah kami titip barang ini sebentar?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-752",
+  "teks": "Barangkali lebih elok kalau hal itu kita bicarakan pelan-pelan setelah suasana agak santai.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-754",
+  "teks": "Uda, sekadar mengingatkan dengan halus, surat undangannya barangkali perlu dicek lagi sebelum dicetak.",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-755",
+  "teks": "Pak Besan, kami ikut saja bagaimana baiknya menurut keluarga di pihak Bapak.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-756",
+  "teks": "Maaf sebelumnya, mungkin cara penyampaian kami kemarin kurang pas di hati keluarga.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-757",
+  "teks": "Uni, kalau tidak berhalangan, besok barangkali kita bisa mampir sebentar ke rumah Amak?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-759",
+  "teks": "Barangkali keputusan ini tidak perlu kita ambil terburu-buru biar semua pihak merasa nyaman.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-761",
+  "teks": "Maaf, Uda, sepertinya bagian itu akan lebih baik kalau dibahas langsung bersama Mamak rumah.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-762",
+  "teks": "Bu Besan, mohon dimaafkan bila sambutan kami kemarin masih banyak kekurangannya.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-763",
+  "teks": "Mintuo, kalau Mintuo berkenan, minggu depan kami berniat mengajak Mintuo jalan-jalan sebentar.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-764",
+  "teks": "Barangkali ada pertimbangan lain dari pihak Uda yang belum sempat kami ketahui.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-766",
+  "teks": "Pak Besan, semoga silaturahmi kedua keluarga tetap baik apa pun hasil musyawarahnya nanti.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-768",
+  "teks": "Barangkali eloknya kita samakan dulu rencana acaranya sebelum dikabarkan ke dunsanak lain.",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
+ },
+ {
+  "id": "KNA-771",
+  "teks": "Kalau sekiranya belum waktunya, tidak perlu kita paksakan agar semuanya tetap berjalan baik.",
+  "untuk": "Besan",
+  "ket": "orang tua menantu, disegani",
+  "label": "malereang",
+  "seharusnya": "malereang",
+  "sopan": true,
+  "tingkat": "sulit"
  },
  {
   "id": "KNA-008",
@@ -4953,38 +5353,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sedang"
  },
  {
-  "id": "KNA-226",
-  "teks": "Alah oke idenyo, cubo kembangkan saketek lai yo.",
-  "untuk": "Adik",
-  "ket": "lebih muda",
-  "label": "manurun",
-  "seharusnya": "manurun",
-  "sopan": true,
-  "tingkat": "sedang"
- },
- {
   "id": "KNA-249",
   "teks": "Jan lupo istirahat sabanta, kapalo den alah mulai paniang.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-255",
-  "teks": "Alah jam sagini, makan dulu yuk sabalun lanjuik.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-261",
-  "teks": "Rancak sih konsepnyo, tingga kito sasuaiakan sajo wakatunyo.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -5043,16 +5413,6 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-306",
-  "teks": "Sip, kalau waang alah oke den tingga maikuikkan alurnyo.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-308",
   "teks": "Den nak marapikan slide dulu sabalun lalok.",
   "untuk": "Teman sebaya",
@@ -5073,38 +5433,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "mudah"
  },
  {
-  "id": "KNA-319",
-  "teks": "Eh, waang ado rencana ka ma abih ko?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
   "id": "KNA-320",
   "teks": "Den masih mambungkuih kado, sabanta lai den kalua.",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-328",
-  "teks": "Bro, manuruik waang bagian ko alah aman alun?",
-  "untuk": "Teman sebaya",
-  "ket": "seumuran, akrab",
-  "label": "mandata",
-  "seharusnya": "mandata",
-  "sopan": true,
-  "tingkat": "mudah"
- },
- {
-  "id": "KNA-331",
-  "teks": "Santai sajo dulu, kito cek baliak bareng-bareng.",
   "untuk": "Teman sebaya",
   "ket": "seumuran, akrab",
   "label": "mandata",
@@ -5173,38 +5503,8 @@ export const KALIMAT_SOPAN = [
   "tingkat": "sulit"
  },
  {
-  "id": "KNA-388",
-  "teks": "Mungkin ka labiah elok kalau hal sensitif sarupo iko dibahas jo sangaik baati-ati.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
   "id": "KNA-404",
   "teks": "Barangkali indak sadonyo hal harus dibahas sacaro tabuka di muko banyak urang.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-407",
-  "teks": "Mungkin eloknyo kito manyusun kato-katonyo dulu bia indak manyingguang sia pun.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-428",
-  "teks": "Mungkin ka labiah elok kalau kito manunggu sampai suasananyo bana-bana kondusif.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "malereang",
@@ -5217,16 +5517,6 @@ export const KALIMAT_SOPAN = [
   "teks": "Labiah elok kito manyampaikan catatan jo bahaso nan basahabat jo tabuka.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "malereang",
-  "seharusnya": "malereang",
-  "sopan": true,
-  "tingkat": "sulit"
- },
- {
-  "id": "KNA-432",
-  "teks": "Mungkin eloknyo kito mambari ruang dulu sabalun mambahas hal nan cukuik sensitif ko.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
   "label": "malereang",
   "seharusnya": "malereang",
   "sopan": true,
@@ -5436,21 +5726,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-011-x",
-  "teks": "Permisi Uda, izin lewat sabanta di muko.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandaki",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
   "id": "KNA-012-x",
   "teks": "Maaf yo Ni, tadi ambo lupo mangabari kalau alah sampai.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5460,8 +5739,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-019-x",
   "teks": "Nek, suaro ambo tadanga? Ambo dari rantau ko, sinyalnyo kurang elok.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5471,8 +5750,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-026-x",
   "teks": "Maaf Ni, apokah Uni sadang sibuak kini?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5493,17 +5772,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-039-x",
   "teks": "Maaf Ni, ambo baru sampaik mambaleh pasan Uni patang ko.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "mandaki",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-051-x",
-  "teks": "Permisi Uda, buliah tanyo arah stasiun tadakek dari siko?",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
   "label": "mandaki",
@@ -5513,8 +5781,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-058-x",
-  "teks": "Maaf Bu, ambo kurang mandanga jaleh bagian akhianyo.",
+  "id": "KNA-051-x",
+  "teks": "Permisi Uda, buliah tanyo arah stasiun tadakek dari siko?",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "mandaki",
@@ -5524,10 +5792,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-070-x",
-  "teks": "Permisi Bu, izin batanyo apokah ruangannyo alah bisa dipakai?",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "id": "KNA-058-x",
+  "teks": "Maaf Bu, ambo kurang mandanga jaleh bagian akhianyo.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5548,8 +5816,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-081-x",
   "teks": "Permisi Pak, ambo nak mangonfirmasi jam kabarangkatan bisuak.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5559,8 +5827,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-089-x",
   "teks": "Maaf Ni, ambo baru maliek pasan Uni barusan.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5581,8 +5849,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-095-x",
   "teks": "Maaf Bu, apokah bagian ko parlu ambo tulih baliak saluruhnyo?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5603,8 +5871,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-116-x",
   "teks": "Palan-palan sajo mangarajoannyo, nanti juo salasai kok.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5614,94 +5882,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-117-x",
   "teks": "Kalau alun paham bagian tu, tanyo sajo ka Kakak yo.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-118-x",
-  "teks": "Jan balari-lari di lantai licin, nanti jatuah.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-121-x",
-  "teks": "Rancak bana hasilnyo, nampak waang alah bausaho kareh.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-124-x",
-  "teks": "Jan lupo pakai jaket yo, di lua sadang angin kancang.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-126-x",
-  "teks": "Buliah kok mulai dari nan paliang mudah dulu.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-127-x",
-  "teks": "Ingat yo, PR-nyo dikarajoan patang ko bia malam bisa istirahat.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-129-x",
-  "teks": "Kalau panek istirahat sabanta, jan dipaksakan taruih.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-130-x",
-  "teks": "Nah, baitu caronyo, kini cubo ulangi surang yo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-133-x",
-  "teks": "Cubo baco baliak soalnyo sakali lai bia labiah jaleh.",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
@@ -5711,10 +5891,32 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-134-x",
-  "teks": "Bagian ko alah oke, tingga rapikan saketek di bagian akhia.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "id": "KNA-118-x",
+  "teks": "Jan balari-lari di lantai licin, nanti jatuah.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-121-x",
+  "teks": "Rancak bana hasilnyo, nampak waang alah bausaho kareh.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-124-x",
+  "teks": "Jan lupo pakai jaket yo, di lua sadang angin kancang.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "manurun",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5722,8 +5924,30 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-136-x",
-  "teks": "Jan sagan mangecek kalau butuh bantuan, yo.",
+  "id": "KNA-126-x",
+  "teks": "Buliah kok mulai dari nan paliang mudah dulu.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-127-x",
+  "teks": "Ingat yo, PR-nyo dikarajoan patang ko bia malam bisa istirahat.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-129-x",
+  "teks": "Kalau panek istirahat sabanta, jan dipaksakan taruih.",
   "untuk": "Nenek",
   "ket": "tetua keluarga",
   "label": "manurun",
@@ -5733,10 +5957,32 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-137-x",
-  "teks": "Yuk, kito cek samo-samo ma nan masih kurang pas.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "id": "KNA-130-x",
+  "teks": "Nah, baitu caronyo, kini cubo ulangi surang yo.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "manurun",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-133-x",
+  "teks": "Cubo baco baliak soalnyo sakali lai bia labiah jaleh.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-136-x",
+  "teks": "Jan sagan mangecek kalau butuh bantuan, yo.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5768,8 +6014,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-142-x",
   "teks": "Rancak, kamajuan waang jauah labiah elok dari minggu patang.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5790,8 +6036,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-144-x",
   "teks": "Kalau taraso bingun, kecekkan sajo, nanti kito bahas baliak.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5801,39 +6047,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-147-x",
   "teks": "Saba yo, proses baraja memang butuh wakatu.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-148-x",
-  "teks": "Cubo bandingkan duo caro ko, manuruik waang ma nan labiah rapi?",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-149-x",
-  "teks": "Jan main HP taruih sampai lupo wakatu makan.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-150-x",
-  "teks": "Rancak idenyo, kini cubo buek sketsa kasanyo.",
   "untuk": "Uda",
   "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
@@ -5843,10 +6056,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-152-x",
-  "teks": "Parhatikan tando baconyo supayo kalimatnyo lamak dibaco.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "id": "KNA-148-x",
+  "teks": "Cubo bandingkan duo caro ko, manuruik waang ma nan labiah rapi?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "manurun",
   "seharusnya": "malereang",
   "sopan": false,
@@ -5854,14 +6067,47 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-153-x",
-  "teks": "Kalau alah siap, baru kito lanjuik ka tahap barikuiknyo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "id": "KNA-149-x",
+  "teks": "Jan main HP taruih sampai lupo wakatu makan.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
   "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-150-x",
+  "teks": "Rancak idenyo, kini cubo buek sketsa kasanyo.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-152-x",
+  "teks": "Parhatikan tando baconyo supayo kalimatnyo lamak dibaco.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-153-x",
+  "teks": "Kalau alah siap, baru kito lanjuik ka tahap barikuiknyo.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "manurun",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
@@ -5878,19 +6124,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-156-x",
   "teks": "Alah tapek langkah partamonyo, lanjuikkan ka langkah kaduo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "manurun",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "sedang",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-158-x",
   "teks": "Kito bagi tuganyo sasuai kamampuan masiang-masiang yo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5900,8 +6146,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-159-x",
   "teks": "Kalau ado kato nan sulik, cubo cari artinyo dulu.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5922,8 +6168,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-162-x",
   "teks": "Coba latihan sekali lagi pantunnya, Nak, sebelum tampil di depan keluarga besan.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5933,8 +6179,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-163-x",
   "teks": "Jan takuik mancubo, salah tu bagian dari baraja.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5944,8 +6190,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-168-x",
   "teks": "Cubo susun urutannyo dari nan paliang pantiang dulu.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5955,8 +6201,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-170-x",
   "teks": "Palan-palan dipajaleh, pasti kawan-kawan waang ka paham.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -5966,8 +6212,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-173-x",
   "teks": "Nanti kita bahas pelan-pelan ya, Dik, habis makan malam.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6010,12 +6256,12 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-180-x",
   "teks": "Alah jauah labiah rapi dari pacobaan partamo tadi.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
@@ -6054,8 +6300,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-187-x",
   "teks": "Kito mulai dari awal baliak yo bia fondasinyo kuek.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6065,8 +6311,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-188-x",
   "teks": "Jan lupo badoa dulu sabalun mulai baraja atau lalok yo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6076,19 +6322,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-190-x",
   "teks": "Rancak bana caro waang manyusun alasannyo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "manurun",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "sedang",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-191-x",
   "teks": "Kalau panek, duduak sabanta jo minum aia yo, Dik.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6098,23 +6344,23 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-192-x",
   "teks": "Cubo parhatikan contoh kaduo, polanyo ampiang samo.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
   "id": "KNA-195-x",
   "teks": "Indak baa-baa palan, nan pantiang konsisten tiok ari.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
@@ -6142,19 +6388,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-201-x",
   "teks": "Cubo susun baliak kalimatnyo supayo labiah singkek jo jaleh.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "manurun",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "sedang",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-202-x",
   "teks": "Jan lupo baok baka nan alah disiapkan di meja yo, Dik.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6164,12 +6410,12 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-203-x",
   "teks": "Rancak, kini cubo praktekan langkah demi langkah.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "manurun",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "sedang",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
@@ -6186,8 +6432,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-208-x",
   "teks": "Alah cukuik jaleh panjelasannyo, tingga dibari contoh nyata.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6197,8 +6443,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-209-x",
   "teks": "Jan lupo istirahat malam nan cukuik yo, Dik.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6208,8 +6454,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-210-x",
   "teks": "Cubo ulangi bagian nan tadi sampaik tasandaik.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6219,8 +6465,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-212-x",
   "teks": "Palan-palan sajo, nanti juo tabiaso jo alurnyo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6230,19 +6476,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-215-x",
   "teks": "Cubo cek baliak bagian akhianyo, barangkali ado nan kurang.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
   "id": "KNA-219-x",
   "teks": "Rancak usahonyo, kini cubo parbaiki bagian nan tadi.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6252,6 +6498,17 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-220-x",
   "teks": "Jan lupo makan siang dulu yo, Dik, bia indak lamah.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-221-x",
+  "teks": "Cubo baco lai palan-palan supayo indak salah tangkok.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "manurun",
@@ -6261,21 +6518,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-221-x",
-  "teks": "Cubo baco lai palan-palan supayo indak salah tangkok.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
   "id": "KNA-224-x",
   "teks": "Indak parlu tagageh-gageh, karajoan sasuai urutan sajo.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6285,41 +6531,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-227-x",
   "teks": "Woi sanak, sadang apo? Lah sampai di kampuang alun?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-228-x",
-  "teks": "Jadi kito ka rumah Nenek jam bara? Den jampuik yo.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-229-x",
-  "teks": "waang lah tau alun, Uni Rina ka baralek bulan muko?",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-230-x",
-  "teks": "Kopi yuk, mato den alah agak sapek dari tadi.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6327,8 +6540,19 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-231-x",
-  "teks": "Baa motor waang, lah elok atau masih mogok?",
+  "id": "KNA-228-x",
+  "teks": "Jadi kito ka rumah Nenek jam bara? Den jampuik yo.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-229-x",
+  "teks": "waang lah tau alun, Uni Rina ka baralek bulan muko?",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
@@ -6338,8 +6562,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-232-x",
-  "teks": "Santai sajo dulu, kito masih punyo wakatu buek mangecek baliak.",
+  "id": "KNA-231-x",
+  "teks": "Baa motor waang, lah elok atau masih mogok?",
   "untuk": "Uda",
   "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
@@ -6349,10 +6573,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-233-x",
-  "teks": "Eh, bagi link file-nyo dong, punyo den alun ka-update.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "id": "KNA-232-x",
+  "teks": "Santai sajo dulu, kito masih punyo wakatu buek mangecek baliak.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6373,8 +6597,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-235-x",
   "teks": "Den dulu yo, nak singgah mambali makan siang sabanta.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6384,23 +6608,23 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-236-x",
   "teks": "lah makan alun? den lapa bana ko",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
   "id": "KNA-237-x",
   "teks": "jan lupo bawa charger den baliak yo, ang pakai patang",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
@@ -6417,8 +6641,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-239-x",
   "teks": "Ari ko kito jadi pai ka pasa atau indak?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6437,54 +6661,21 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-241-x",
-  "teks": "Waang nak ikuik jalan bareng indak abih acara ko?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
   "id": "KNA-242-x",
   "teks": "Eh, pulpen den dipinjam sia yo tadi?",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-243-x",
-  "teks": "Cubo deh waang cek lai bagian tu, sarupo ado typo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-244-x",
-  "teks": "Sip, kalau baitu den nan bagian manyiapkan slide-nyo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-245-x",
   "teks": "Eh, di kantin masih ado goreang indak yo?",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6494,28 +6685,28 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-246-x",
   "teks": "Den agak bingun di bagian ko, waang alah mangarati alun?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
   "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-247-x",
-  "teks": "Oke, kito batamu di titiak kumpua nan samo sajo yo.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-248-x",
   "teks": "Eh, ujan ko, waang baok payuang atau jas ujan?",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-250-x",
+  "teks": "Manuruik waang, wakatu demo kito cukuik indak buek manjalehkan sadonyo?",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
@@ -6525,30 +6716,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-250-x",
-  "teks": "Manuruik waang, wakatu demo kito cukuik indak buek manjalehkan sadonyo?",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
   "id": "KNA-251-x",
   "teks": "Eh, fotonyo alah dikiriman ka grup alun?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-252-x",
-  "teks": "Den satuju samo ide waang, labiah simpel jo jaleh.",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
@@ -6560,30 +6729,30 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-253-x",
   "teks": "Eh, waang pulang naiak apo ari ko?",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
   "id": "KNA-254-x",
   "teks": "Cuboan deh kopi di sabalah, lumayan lamak buek bagadang.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
   "id": "KNA-256-x",
   "teks": "Foto-foto baralek patang ado di waang indak? Kirim lah ka den.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6604,8 +6773,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-258-x",
   "teks": "Baa kaba? Lamo bana indak nampak di rumah Nenek.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6615,30 +6784,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-259-x",
   "teks": "Eh, wifi di siko sadang lancar indak manuruik waang?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-260-x",
   "teks": "Nanti malam kita video call aja ya, ga usah ke rumah.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-262-x",
-  "teks": "Eh, waang alah mandaftr lombanyo alun?",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6648,8 +6806,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-263-x",
   "teks": "Santai bro, pasti bisa kok kalau kito latihan bareng.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6659,8 +6817,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-264-x",
   "teks": "Eh, colokan di meja waang kosong indak? Baterai den tingga saketek.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6681,39 +6839,17 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-266-x",
   "teks": "Eh, waang nak mamasan apo? Sakalian den pasankan.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-267-x",
-  "teks": "Oke deal, kito pakai opsi partamo sajo yo.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-269-x",
   "teks": "Den masih mancari referensi tambahan ko, waang alah manamukan?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-270-x",
-  "teks": "Yuk garak kini bia indak tajebak macet.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "mandata",
@@ -6725,19 +6861,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-272-x",
   "teks": "Sarupo labiah lamak kalau kito buek ringkasannyo dulu.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
-  "seharusnya": "malereang",
+  "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "sulit",
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
   "id": "KNA-274-x",
   "teks": "Den indak kaberatan kok kalau harus maubah alurnyo.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6747,19 +6883,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-275-x",
   "teks": "Eh, jam istirahatnyo bara lamo yo?",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-276-x",
-  "teks": "Mantap, akhianyo jalan juo satalah diutak-atik.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6767,10 +6892,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-278-x",
-  "teks": "Cubo kito tes sakali lai skenario nan paliang acok error.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "id": "KNA-276-x",
+  "teks": "Mantap, akhianyo jalan juo satalah diutak-atik.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6780,6 +6905,17 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-279-x",
   "teks": "Eh, ado camilan indak di tas waang?",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-280-x",
+  "teks": "Manuruik waang, warna temanyo alah cukuik kontras alun?",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "mandata",
@@ -6789,21 +6925,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-280-x",
-  "teks": "Manuruik waang, warna temanyo alah cukuik kontras alun?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
   "id": "KNA-281-x",
   "teks": "Den tingga sabanta yo, nak ka toilet dulu.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6813,116 +6938,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-282-x",
   "teks": "Eh, panginok alarm waang alah dipasang buek bisuak?",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-283-x",
-  "teks": "Sip, aman bararti bagian ko alah baransik.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-284-x",
-  "teks": "Lah siap waang ka pai baralek? Den tunggu di simpang.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-285-x",
-  "teks": "Kito bagi duo sajo bia karajonyo labiah capek salasai.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-286-x",
-  "teks": "Eh, di ruangan ko AC-nyo dingin bana yo?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-287-x",
-  "teks": "Eh, waang jadi datang ka acara kaluarga akhia pekan ko?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-289-x",
-  "teks": "Eh, manuruik waang bagian ma nan paliang mudah mambuek bingun?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-290-x",
-  "teks": "Den baru sampai ko, waang alah di ma?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-291-x",
-  "teks": "Eh, kito makan di tampek biaso sajo atau mancari nan lain?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-292-x",
-  "teks": "Oke sip, nanti kabari sajo kalau alah mulai.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-294-x",
-  "teks": "Samo sajo sih manuruik den, duo-duonyo oke kok.",
   "untuk": "Ayah",
   "ket": "orang tua, lebih tua",
   "label": "mandata",
@@ -6932,10 +6947,76 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-295-x",
-  "teks": "Jam bara kito barangkek ka Padang?",
+  "id": "KNA-285-x",
+  "teks": "Kito bagi duo sajo bia karajonyo labiah capek salasai.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-286-x",
+  "teks": "Eh, di ruangan ko AC-nyo dingin bana yo?",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-287-x",
+  "teks": "Eh, waang jadi datang ka acara kaluarga akhia pekan ko?",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-289-x",
+  "teks": "Eh, manuruik waang bagian ma nan paliang mudah mambuek bingun?",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-290-x",
+  "teks": "Den baru sampai ko, waang alah di ma?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-291-x",
+  "teks": "Eh, kito makan di tampek biaso sajo atau mancari nan lain?",
   "untuk": "Mertua",
   "ket": "orang tua pasangan, sangat disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-295-x",
+  "teks": "Jam bara kito barangkek ka Padang?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -6956,8 +7037,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-297-x",
   "teks": "Eh, waang alah maisi form pandaftrannyo alun?",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -6967,39 +7048,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-298-x",
   "teks": "Buliah juo tuh idenyo, cubo kito bahas sabanta.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-299-x",
-  "teks": "Eh, di lua paneh bana indak sih ari ko?",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-300-x",
-  "teks": "Den ambiak minum dulu yo, waang nak nitip?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-301-x",
-  "teks": "Eh, versi tabaru alah waang push ka GitHub alun?",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
@@ -7009,14 +7057,25 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-302-x",
-  "teks": "Santai sajo, kito salasaiakan palan-palan tapi pasti.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "id": "KNA-301-x",
+  "teks": "Eh, versi tabaru alah waang push ka GitHub alun?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
   "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-302-x",
+  "teks": "Santai sajo, kito salasaiakan palan-palan tapi pasti.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
@@ -7031,8 +7090,19 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-304-x",
-  "teks": "Den agak talambek ko, tunggu sabanta yo.",
+  "id": "KNA-305-x",
+  "teks": "Eh, manuruik waang durasi limo minik cukuik indak?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-307-x",
+  "teks": "Eh, di siko sinyalnya agak naiak turun yo?",
   "untuk": "Mertua",
   "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
@@ -7042,8 +7112,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-305-x",
-  "teks": "Eh, manuruik waang durasi limo minik cukuik indak?",
+  "id": "KNA-309-x",
+  "teks": "Eh, waang bilo baliak ka kampuang halaman?",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
@@ -7053,32 +7123,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-307-x",
-  "teks": "Eh, di siko sinyalnya agak naiak turun yo?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-309-x",
-  "teks": "Eh, waang bilo baliak ka kampuang halaman?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
   "id": "KNA-311-x",
   "teks": "Eh, waang baok kabel HDMI atau adapter indak?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7088,17 +7136,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-312-x",
   "teks": "Den satuju sih, mending kito uji cubo dulu sadonyo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-313-x",
-  "teks": "Lah ado kaba dari Mak Datuak alun soal acara tu?",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
@@ -7108,14 +7145,25 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-314-x",
-  "teks": "Santai bro, indak usah panik dulu.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "id": "KNA-313-x",
+  "teks": "Lah ado kaba dari Mak Datuak alun soal acara tu?",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
   "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-314-x",
+  "teks": "Santai bro, indak usah panik dulu.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
   "dipasangkan": true
  },
  {
@@ -7132,52 +7180,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-316-x",
   "teks": "Den alah mangiriman drafnyo ka email waang yo.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-318-x",
-  "teks": "Oke, kito lanjuikkan lai abih istirahat yo.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
   "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-321-x",
-  "teks": "Eh, waang alah mancubo tes kasus uji nan gagal tadi?",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-322-x",
-  "teks": "Sip, aman bana kalau alurnyo dibuek sesimpel ko.",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-323-x",
   "teks": "Eh, di ruang sabalah masih ado urang indak yo?",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7187,8 +7202,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-324-x",
   "teks": "Den dulu baliak yo, ati-ati di jalan!",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7198,8 +7213,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-325-x",
   "teks": "Eh, waang alah manyiapkan cadangan data buek jago-jago?",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7209,30 +7224,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-326-x",
   "teks": "Yuk, kito cek bareng-bareng sabalun dikumpuakan.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-327-x",
   "teks": "Eh, waang alah salasai manyiapkan bahan buek bisuak alun?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-329-x",
-  "teks": "Den singgah mambali kopi dulu yo, waang nak nitip?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7242,8 +7246,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-330-x",
   "teks": "Jadi kumpua di rumah Etek jam bara ko?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7264,8 +7268,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-333-x",
   "teks": "Den bantu bagian ko sajo yo bia capek salasai.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7275,19 +7279,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-334-x",
   "teks": "Eh, di siko ado colokan kosong indak yo?",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-336-x",
-  "teks": "Sip, nanti den kabari lai kalau alah baransik.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7297,39 +7290,17 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-337-x",
   "teks": "Eh, waang pulang jam bara ari ko?",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-338-x",
-  "teks": "Yuk makan dulu sabalun lanjuik mangarajoan lai.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-536-x",
   "teks": "Sayang, tidur ya, udah malam. Besok kan sekolah.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-538-x",
-  "teks": "Dek, baju kotornya taruh di keranjang ya.",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
@@ -7341,19 +7312,19 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-546-x",
   "teks": "Ayo dik, kita berangkat. Pakai jaketnya.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "manurun",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "sedang",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-552-x",
   "teks": "Fadil, sini dulu, Uni mau tanya.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7374,105 +7345,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-577-x",
   "teks": "ok siap",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-578-x",
-  "teks": "Nanti lu yang bawa kue ya, gue yang bawa minuman.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-579-x",
-  "teks": "Waang lah makan? Kalau alun, ayo ka lapau ujuang.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-580-x",
-  "teks": "Kau jadi pulang kampuang? Barangkek basamo sajo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-582-x",
-  "teks": "Cepetan dong, udah ditungguin dari tadi.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-583-x",
-  "teks": "Den indak bisa ikuik, ado urusan jo Amak.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-584-x",
-  "teks": "Wkwk santai aja, nanti gue yang bilang ke Etek.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-585-x",
-  "teks": "Ang caliak di grup, Uni Rina alah lahiran.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-586-x",
-  "teks": "Oi, bisuak jadi ka pantai?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-594-x",
-  "teks": "Nek, ulang lah, den indak danga.",
   "untuk": "Nenek",
   "ket": "tetua keluarga",
   "label": "mandata",
@@ -7482,10 +7354,516 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-008-x",
-  "teks": "Tarimo kasih banyak ateh nasihatnyo, Pak, sangaik mambantu kami.",
+  "id": "KNA-578-x",
+  "teks": "Nanti lu yang bawa kue ya, gue yang bawa minuman.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-579-x",
+  "teks": "Waang lah makan? Kalau alun, ayo ka lapau ujuang.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-580-x",
+  "teks": "Kau jadi pulang kampuang? Barangkek basamo sajo.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-582-x",
+  "teks": "Cepetan dong, udah ditungguin dari tadi.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-583-x",
+  "teks": "Den indak bisa ikuik, ado urusan jo Amak.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-584-x",
+  "teks": "Wkwk santai aja, nanti gue yang bilang ke Etek.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-585-x",
+  "teks": "Ang caliak di grup, Uni Rina alah lahiran.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-586-x",
+  "teks": "Oi, bisuak jadi ka pantai?",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-594-x",
+  "teks": "Nek, ulang lah, den indak danga.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-684-x",
+  "teks": "Pelan-pelan aja ngerjainnya, kalau ada yang bingung tanya ke Uni ya.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-688-x",
+  "teks": "Bagus tuh hasilnya, kelihatan kamu sudah latihan serius dari kemarin.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-691-x",
+  "teks": "Jangan buru-buru makan, dikunyah pelan-pelan biar tidak tersedak.",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
+  "label": "manurun",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-694-x",
+  "teks": "Coba cek lagi tugasmu, kayaknya nomor tiga masih ada yang kelewat.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-697-x",
+  "teks": "Tidak apa-apa salah sekali dua kali, namanya juga masih belajar.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-700-x",
+  "teks": "Ayo beresin meja belajar dulu, baru lanjut main game sebentar.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-703-x",
+  "teks": "Bagian ini sudah rapi, tinggal perbaiki sedikit tulisan di bawahnya.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-706-x",
+  "teks": "Sini duduk sebelah Uni, kita baca bareng-bareng ceritanya.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "manurun",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-709-x",
+  "teks": "Jan lupo cuci tangan dulu ya Dik sebelum makan.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "manurun",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-710-x",
+  "teks": "Kalau capek istirahat dulu sebentar, nanti kita lanjutkan lagi.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-712-x",
+  "teks": "Woi bro, lu jadi ikut nongkrong malam ini gak?",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-713-x",
+  "teks": "Eh kirim foto yang tadi dong, di HP gue blur semua.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-714-x",
+  "teks": "Lu udah makan belom? Bareng yuk ke warteg depan.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-715-x",
+  "teks": "Pinjem charger bentar dong, baterai HP aku tinggal lima persen nih.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-716-x",
+  "teks": "Gas aja lah kalau udah siap, gak usah kelamaan mikir.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-718-x",
+  "teks": "Eh nanti sore jadi ketemu di rumah Etek jam berapa?",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-719-x",
+  "teks": "Gue lagi di jalan nih, paling sepuluh menit lagi nyampe.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-720-x",
+  "teks": "Cuy, wifi di tempat lu lancar gak? Di sini putus-putus terus.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-721-x",
+  "teks": "Santai aja kali, masih ada waktu sampai besok siang.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-722-x",
+  "teks": "Eh liat pulpen gue gak? Perasaan tadi gue taruh di meja.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-723-x",
+  "teks": "Woi buruan keluar, gue udah nunggu di depan gang nih.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-724-x",
+  "teks": "Menurut lu bagusan desain yang pertama atau yang kedua?",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-725-x",
+  "teks": "Gue nitip es teh manis satu ya kalau lu ke kantin.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-726-x",
+  "teks": "Ang udah tau belom jadwal acara keluarga minggu depan?",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-727-x",
+  "teks": "Eh besok barengan aja naiknya biar gak ribet cari parkir.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-728-x",
+  "teks": "Lah kok bisa gitu? Coba kirim screenshot-nya ke gue.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-729-x",
+  "teks": "Den duluan ya, masih ada urusan di rumah sebelah.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-731-x",
+  "teks": "Lu bawa laptop gak hari ini? Pinjem bentar buat cek file.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-732-x",
+  "teks": "Oke sip, nanti kabari aja kalau udah mulai acaranya.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-733-x",
+  "teks": "Eh di luar macet banget gak sih jam segini?",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-734-x",
+  "teks": "Gue setuju sih sama ide lu, lebih simpel dan gak ribet.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-736-x",
+  "teks": "Aduh kepala gue pusing nih, istirahat bentar yuk.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-737-x",
+  "teks": "Eh tadi dosennya bilang apa aja? Gue telat masuk.",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-738-x",
+  "teks": "Kopi dulu yuk biar melek, ngantuk banget dari tadi.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-739-x",
+  "teks": "Nanti malam kita video call aja ya, gak usah keluar rumah.",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-740-x",
+  "teks": "Mantap, akhirnya beres juga kerjaan kita hari ini.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
+  "label": "mandata",
+  "seharusnya": "malereang",
+  "sopan": false,
+  "tingkat": "sulit",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-741-x",
+  "teks": "Heh jangan lupa balikin jaket gue yang lu pinjem kemarin.",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-008-x",
+  "teks": "Tarimo kasih banyak ateh nasihatnyo, Pak, sangaik mambantu kami.",
+  "untuk": "Urang Sumando",
+  "ket": "menikah masuk ke kaum, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7495,8 +7873,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-031-x",
   "teks": "Permisi Pak, mohon maaf mangganggu wakatu istirahatnyo.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7506,8 +7884,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-032-x",
   "teks": "Maaf Bu, ambo talambek datang karano macet di jalan.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7528,8 +7906,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-088-x",
   "teks": "Permisi Uda, buliahkah ambo ikuik bagabuang di meja ko?",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7539,8 +7917,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-108-x",
   "teks": "Maaf Ni, ambo lupo mambari tahu kalau jadwalnyo dimajukan.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandaki",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7550,94 +7928,6 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-119-x",
   "teks": "Alah rapi alun kama jo buku-bukunyo sabalun lalok?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-120-x",
-  "teks": "Cubo pariso baliak itungannyo, sarupo ado nan talampau.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-123-x",
-  "teks": "Indak baa-baa salah kini, nan pantiang kito parbaiki samo-samo.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-125-x",
-  "teks": "Cubo caritokan palan-palan, apo nan mambuek waang berang ari ko?",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-131-x",
-  "teks": "Jan bagadang taruih, bisuak pagi harus bangun awal.",
-  "untuk": "Urang Sumando",
-  "ket": "menikah masuk ke kaum, disegani",
-  "label": "manurun",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-132-x",
-  "teks": "Siko Kakak bantu rapikan bagian nan baserak ko.",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-138-x",
-  "teks": "Minum aia putiah dulu yo, bia rakungan lega.",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-145-x",
-  "teks": "Simpan barang-barang pantiang waang di tas nan samo bia indak lupo.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
-  "label": "manurun",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "sedang",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-165-x",
-  "teks": "Alah cukuik rancak drafnyo, tingga poles saketek lai.",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "manurun",
@@ -7647,8 +7937,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-166-x",
-  "teks": "Kalau aus, ambiak sajo minum di kulkas yo, Dik.",
+  "id": "KNA-120-x",
+  "teks": "Cubo pariso baliak itungannyo, sarupo ado nan talampau.",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
   "label": "manurun",
@@ -7658,8 +7948,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-167-x",
-  "teks": "Ingat wakatu istirahatnyo yo, jan lupo makan siang.",
+  "id": "KNA-123-x",
+  "teks": "Indak baa-baa salah kini, nan pantiang kito parbaiki samo-samo.",
   "untuk": "Mertua",
   "ket": "orang tua pasangan, sangat disegani",
   "label": "manurun",
@@ -7669,8 +7959,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-171-x",
-  "teks": "Nampak bana sumangaik waang ari ko, partahankan yo.",
+  "id": "KNA-125-x",
+  "teks": "Cubo caritokan palan-palan, apo nan mambuek waang berang ari ko?",
   "untuk": "Uda",
   "ket": "kakak laki-laki, lebih tua",
   "label": "manurun",
@@ -7680,8 +7970,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-217-x",
-  "teks": "Palan-palan sajo, nan pantiang waang paham alurnyo.",
+  "id": "KNA-131-x",
+  "teks": "Jan bagadang taruih, bisuak pagi harus bangun awal.",
   "untuk": "Ayah",
   "ket": "orang tua, lebih tua",
   "label": "manurun",
@@ -7691,8 +7981,8 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-226-x",
-  "teks": "Alah oke idenyo, cubo kembangkan saketek lai yo.",
+  "id": "KNA-132-x",
+  "teks": "Siko Kakak bantu rapikan bagian nan baserak ko.",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "manurun",
@@ -7702,52 +7992,85 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-249-x",
-  "teks": "Jan lupo istirahat sabanta, kapalo den alah mulai paniang.",
+  "id": "KNA-138-x",
+  "teks": "Minum aia putiah dulu yo, bia rakungan lega.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
+  "label": "manurun",
   "seharusnya": "malereang",
   "sopan": false,
   "tingkat": "sulit",
   "dipasangkan": true
  },
  {
-  "id": "KNA-255-x",
-  "teks": "Alah jam sagini, makan dulu yuk sabalun lanjuik.",
+  "id": "KNA-145-x",
+  "teks": "Simpan barang-barang pantiang waang di tas nan samo bia indak lupo.",
   "untuk": "Mamak",
   "ket": "saudara laki-laki ibu, lebih tua",
-  "label": "mandata",
+  "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
-  "id": "KNA-261-x",
-  "teks": "Rancak sih konsepnyo, tingga kito sasuaiakan sajo wakatunyo.",
+  "id": "KNA-165-x",
+  "teks": "Alah cukuik rancak drafnyo, tingga poles saketek lai.",
   "untuk": "Urang Sumando",
   "ket": "menikah masuk ke kaum, disegani",
-  "label": "mandata",
+  "label": "manurun",
   "seharusnya": "malereang",
   "sopan": false,
   "tingkat": "sulit",
   "dipasangkan": true
  },
  {
-  "id": "KNA-268-x",
-  "teks": "Eh, suaro mic di sinan tadanga jaleh indak?",
+  "id": "KNA-166-x",
+  "teks": "Kalau aus, ambiak sajo minum di kulkas yo, Dik.",
   "untuk": "Uda",
   "ket": "kakak laki-laki, lebih tua",
-  "label": "mandata",
+  "label": "manurun",
   "seharusnya": "mandaki",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sedang",
   "dipasangkan": true
  },
  {
-  "id": "KNA-271-x",
-  "teks": "Kue nan disuruah Etek patang lah ang bali?",
+  "id": "KNA-167-x",
+  "teks": "Ingat wakatu istirahatnyo yo, jan lupo makan siang.",
+  "untuk": "Etek",
+  "ket": "saudara perempuan ibu, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-171-x",
+  "teks": "Nampak bana sumangaik waang ari ko, partahankan yo.",
+  "untuk": "Nenek",
+  "ket": "tetua keluarga",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-217-x",
+  "teks": "Palan-palan sajo, nan pantiang waang paham alurnyo.",
+  "untuk": "Uda",
+  "ket": "kakak laki-laki, lebih tua",
+  "label": "manurun",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "sedang",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-249-x",
+  "teks": "Jan lupo istirahat sabanta, kapalo den alah mulai paniang.",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
@@ -7757,8 +8080,19 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-277-x",
-  "teks": "Eh, waang ka siko naiak motor atau bajalan kaki?",
+  "id": "KNA-268-x",
+  "teks": "Eh, suaro mic di sinan tadanga jaleh indak?",
+  "untuk": "Mamak",
+  "ket": "saudara laki-laki ibu, lebih tua",
+  "label": "mandata",
+  "seharusnya": "mandaki",
+  "sopan": false,
+  "tingkat": "mudah",
+  "dipasangkan": true
+ },
+ {
+  "id": "KNA-271-x",
+  "teks": "Kue nan disuruah Etek patang lah ang bali?",
   "untuk": "Nenek",
   "ket": "tetua keluarga",
   "label": "mandata",
@@ -7768,19 +8102,19 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-293-x",
-  "teks": "Ado nomor Mak Uncu di waang? Den lupo simpan.",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "id": "KNA-277-x",
+  "teks": "Eh, waang ka siko naiak motor atau bajalan kaki?",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
-  "id": "KNA-306-x",
-  "teks": "Sip, kalau waang alah oke den tingga maikuikkan alurnyo.",
+  "id": "KNA-293-x",
+  "teks": "Ado nomor Mak Uncu di waang? Den lupo simpan.",
   "untuk": "Etek",
   "ket": "saudara perempuan ibu, lebih tua",
   "label": "mandata",
@@ -7792,28 +8126,17 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-308-x",
   "teks": "Den nak marapikan slide dulu sabalun lalok.",
-  "untuk": "Mamak",
-  "ket": "saudara laki-laki ibu, lebih tua",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-317-x",
   "teks": "Eh, manuruik waang bagian kasimpulannyo alah jaleh alun?",
-  "untuk": "Nenek",
-  "ket": "tetua keluarga",
-  "label": "mandata",
-  "seharusnya": "mandaki",
-  "sopan": false,
-  "tingkat": "mudah",
-  "dipasangkan": true
- },
- {
-  "id": "KNA-319-x",
-  "teks": "Eh, waang ado rencana ka ma abih ko?",
   "untuk": "Ipar",
   "ket": "saudara pasangan, disegani",
   "label": "mandata",
@@ -7825,8 +8148,8 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-320-x",
   "teks": "Den masih mambungkuih kado, sabanta lai den kalua.",
-  "untuk": "Etek",
-  "ket": "saudara perempuan ibu, lebih tua",
+  "untuk": "Ayah",
+  "ket": "orang tua, lebih tua",
   "label": "mandata",
   "seharusnya": "mandaki",
   "sopan": false,
@@ -7834,21 +8157,10 @@ export const KALIMAT_SOPAN = [
   "dipasangkan": true
  },
  {
-  "id": "KNA-331-x",
-  "teks": "Santai sajo dulu, kito cek baliak bareng-bareng.",
-  "untuk": "Mertua",
-  "ket": "orang tua pasangan, sangat disegani",
-  "label": "mandata",
-  "seharusnya": "malereang",
-  "sopan": false,
-  "tingkat": "sulit",
-  "dipasangkan": true
- },
- {
   "id": "KNA-335-x",
   "teks": "Manuruik waang, alur nan ko labiah lamak dibaco indak?",
-  "untuk": "Ipar",
-  "ket": "saudara pasangan, disegani",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
   "seharusnya": "malereang",
   "sopan": false,
@@ -7869,23 +8181,23 @@ export const KALIMAT_SOPAN = [
  {
   "id": "KNA-572-x",
   "teks": "Hahaha iyo bana, den pun baitu juo",
-  "untuk": "Uda",
-  "ket": "kakak laki-laki, lebih tua",
+  "untuk": "Mertua",
+  "ket": "orang tua pasangan, sangat disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {
   "id": "KNA-573-x",
   "teks": "jadi kito makan di ma? den lah lapa bana",
-  "untuk": "Ayah",
-  "ket": "orang tua, lebih tua",
+  "untuk": "Ipar",
+  "ket": "saudara pasangan, disegani",
   "label": "mandata",
-  "seharusnya": "mandaki",
+  "seharusnya": "malereang",
   "sopan": false,
-  "tingkat": "mudah",
+  "tingkat": "sulit",
   "dipasangkan": true
  },
  {

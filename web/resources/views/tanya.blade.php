@@ -9,7 +9,7 @@
     {{-- ================= CHAT ================= --}}
     <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
 
-        <div x-ref="riwayat" class="tanpa-gulir min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain scroll-smooth px-4 py-4" aria-live="polite">
+        <div x-ref="riwayat" class="tanpa-gulir min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain scroll-smooth px-4 py-6 sm:px-6" aria-live="polite">
 
             {{-- sambutan: hilang setelah pesan pertama dikirim --}}
             <div x-show="tampilSambutan"
@@ -136,7 +136,7 @@
                                     </div>
                                 </template>
                             </div>
-                            <div class="relative flex max-w-full pt-3">
+                            <div class="relative flex max-w-full pt-5">
                                 <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
                                 <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
                                 <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>

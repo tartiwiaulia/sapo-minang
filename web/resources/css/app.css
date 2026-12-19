@@ -2061,3 +2061,22 @@ html.jeda *::after {
 .halaman-kipas.terbuka::after {
     transform: rotate(-2deg) translateX(-4px);
 }
+
+/* kartu adat: sisi belakang mengikuti tinggi sisi depan (isi panjang digulir), jadi depan tidak menyisakan ruang kosong */
+.kartu-putar > .sisi-belakang.belakang-ikut-depan {
+    position: absolute;
+    inset: 0;
+}
+
+/* panel komik lebih lega */
+.panel-komik {
+    padding: 1.25rem 1.25rem 1.4rem;
+}
+
+/* tirai pembuka: transisi CSS (GPU), pelan di awal dan di akhir */
+.tirai {
+    transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1);
+    contain: paint;
+}
+.tirai.left-0.tirai-buka { transform: translate3d(-102%, 0, 0); }
+.tirai.right-0.tirai-buka { transform: translate3d(102%, 0, 0); }

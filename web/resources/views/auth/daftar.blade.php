@@ -4,7 +4,6 @@
 <x-bingkai-akun judul-kiri="Mulai menyusun pohon keluargamu." sapa="Salamaik datang!"
     :poin="['Tanya sapaan apa saja, jawabannya bersumber', 'Pohon keluarga yang tumbuh dari pertanyaanmu', 'Mini game dengan level, kombo, dan lencana']">
     <h1 class="font-display text-3xl font-semibold">Buat akun</h1>
-    <p class="mt-1 text-sm text-arang/60">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-marun hover:underline">Masuk</a></p>
 
     <form method="POST" action="{{ url('/daftar') }}" class="relative mt-6 space-y-4" novalidate
           x-data="{ lihat: false, kirim: false, sandi: '', ulang: '',
@@ -48,7 +47,7 @@
         <x-captcha />
         <label class="flex items-start gap-2 text-sm text-arang/75">
             <input type="checkbox" name="setuju" value="1" class="mt-0.5 size-4 accent-marun" @checked(old('setuju'))>
-            <span>Saya paham isi SapoMinang masih tahap uji dan datanya belum dicek penutur asli.</span>
+            <span>Saya mengerti SapoMinang masih terus disempurnakan, dan isinya sedang dicek bersama penutur asli Minang.</span>
         </label>
         @error('setuju')<p class="-mt-2 text-sm font-medium text-merah">{{ $message }}</p>@enderror
         <button type="submit" class="tombol tombol-utama w-full text-base" :disabled="kirim">
@@ -56,5 +55,6 @@
             <span x-show="kirim" x-cloak>Menyiapkan akunmu…</span>
         </button>
     </form>
+    <p class="mt-6 border-t border-arang/10 pt-5 text-center text-sm text-arang/60">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-marun hover:underline">Masuk di sini</a></p>
 </x-bingkai-akun>
 @endsection

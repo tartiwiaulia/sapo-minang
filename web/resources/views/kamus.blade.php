@@ -5,17 +5,17 @@
     <section class="grid items-end gap-6 md:grid-cols-[1fr_auto]" data-ungkap-grup>
         <div>
             <p class="ungkap text-xs font-bold uppercase tracking-[0.2em] text-marun">Kamus sapaan</p>
-            <h1 class="ungkap mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">Satu kata sapaan, siapa saja yang dipanggil begitu</h1>
+            <h1 class="ungkap mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">Satu sapaan, bisa untuk banyak orang</h1>
             <p class="ungkap mt-3 max-w-2xl text-arang/70">Banyak sapaan Minang dipakai untuk lebih dari satu orang. <b>Uda</b> misalnya bisa untuk kakak laki-laki, suami kakak perempuan, atau sepupu yang lebih tua. Ketuk kartu untuk melihat semuanya.</p>
         </div>
-        <x-kerbau class="ungkap hidden w-28 md:block" />
+        <x-kerbau class="ungkap hidden w-24 shrink-0 md:block" />
     </section>
 
     <div class="sticky top-16 z-20 -mx-4 mt-6 bg-krem/85 px-4 py-3 backdrop-blur-xl">
         <div class="flex flex-wrap items-center gap-2">
             <div class="flex rounded-full bg-white p-1 ring-1 ring-arang/10" role="tablist" aria-label="Cara baca kamus">
                 <button type="button" role="tab" :aria-selected="mode === 'sapaan'" x-on:click="gantiMode('sapaan')" class="min-h-10 rounded-full px-4 text-sm font-semibold transition duration-300" :class="mode === 'sapaan' ? 'bg-arang text-krem' : 'text-arang/60 hover:text-arang'">Per sapaan <span class="opacity-60" x-text="jumlahSapaan"></span></button>
-                <button type="button" role="tab" :aria-selected="mode === 'hubungan'" x-on:click="gantiMode('hubungan')" class="min-h-10 rounded-full px-4 text-sm font-semibold transition duration-300" :class="mode === 'hubungan' ? 'bg-arang text-krem' : 'text-arang/60 hover:text-arang'">Per hubungan <span class="opacity-60">22</span></button>
+                <button type="button" role="tab" :aria-selected="mode === 'hubungan'" x-on:click="gantiMode('hubungan')" class="min-h-10 rounded-full px-4 text-sm font-semibold transition duration-300" :class="mode === 'hubungan' ? 'bg-arang text-krem' : 'text-arang/60 hover:text-arang'">Per hubungan <span class="opacity-60" x-text="jumlahHubungan"></span></button>
             </div>
             <label class="relative min-w-[14rem] flex-1">
                 <span class="sr-only">Cari</span>
@@ -34,10 +34,10 @@
     {{-- PER SAPAAN --}}
     <div x-show="mode === 'sapaan'" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <template x-for="(e, i) in mode === 'sapaan' ? daftar : []" :key="e.id">
-            <div class="kartu-3d h-64 cursor-pointer" role="button" tabindex="0" :aria-label="`${e.sapaan}: dipakai untuk ${e.pakai.length} orang. Tekan untuk membalik.`"
+            <div class="kartu-3d min-h-64 cursor-pointer" role="button" tabindex="0" :aria-label="`${e.sapaan}: dipakai untuk ${e.pakai.length} orang. Tekan untuk membalik.`"
                  x-on:click="balik(e.id, $el)" x-on:keydown.enter.prevent="balik(e.id, $el)" x-on:keydown.space.prevent="balik(e.id, $el)"
                  x-init="$el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: Math.min(i, 10) * 25, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })">
-                <div class="kartu-putar h-full">
+                <div class="kartu-putar h-full min-h-64">
                     <div class="sisi relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-[0_16px_34px_-24px_rgba(90,40,10,.7)] ring-1 ring-black/5">
                         <div class="flex h-1.5 gap-1 overflow-hidden rounded-full">
                             <template x-for="(p, j) in e.pakai" :key="j"><span class="flex-1" :class="garisPosisi(p.posisi)"></span></template>
@@ -45,13 +45,12 @@
                         <p class="mt-5 font-display text-[2.5rem] font-semibold leading-none text-marun" x-text="e.sapaan"></p>
                         <p class="mt-2 text-sm text-arang/60" x-text="e.pakai.length === 1 ? 'Untuk satu orang:' : `Dipakai untuk ${e.pakai.length} orang:`"></p>
                         <ul class="mt-1.5 space-y-1">
-                            <template x-for="(p, j) in e.pakai.slice(0, 3)" :key="j">
+                            <template x-for="(p, j) in e.pakai" :key="j">
                                 <li class="flex items-start gap-2 text-sm">
                                     <span class="mt-1.5 size-2 shrink-0 rounded-full" :class="garisPosisi(p.posisi)"></span>
-                                    <span class="min-w-0"><span class="block truncate font-medium" x-text="p.nama"></span><span x-show="p.ket" class="block truncate text-xs text-arang/50" x-text="p.ket"></span></span>
+                                    <span class="min-w-0"><span class="block font-medium leading-snug" x-text="p.nama"></span><span x-show="p.ket" class="block text-xs text-arang/50" x-text="p.ket"></span></span>
                                 </li>
                             </template>
-                            <li x-show="e.pakai.length > 3" class="text-xs text-arang/50" x-text="`+${e.pakai.length - 3} lagi`"></li>
                         </ul>
                         <p class="mt-auto flex items-center gap-1.5 pt-3 text-xs font-semibold text-emas-tua">
                             <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
@@ -86,10 +85,10 @@
     {{-- PER HUBUNGAN --}}
     <div x-show="mode === 'hubungan'" x-cloak class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <template x-for="(h, i) in mode === 'hubungan' ? daftar : []" :key="h.id">
-            <div class="kartu-3d h-64 cursor-pointer" role="button" tabindex="0" :aria-label="`${h.nama}, dipanggil ${h.sapaan[0]}. Tekan untuk membalik.`"
+            <div class="kartu-3d min-h-64 cursor-pointer" role="button" tabindex="0" :aria-label="`${h.nama}, dipanggil ${h.sapaan[0]}. Tekan untuk membalik.`"
                  x-on:click="balik(h.id, $el)" x-on:keydown.enter.prevent="balik(h.id, $el)" x-on:keydown.space.prevent="balik(h.id, $el)"
                  x-init="$el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: Math.min(i, 10) * 25, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })">
-                <div class="kartu-putar h-full">
+                <div class="kartu-putar h-full min-h-64">
                     <div class="sisi relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-[0_16px_34px_-24px_rgba(90,40,10,.7)] ring-1 ring-black/5">
                         <div class="flex items-center justify-between">
                             <span class="rounded-full px-2.5 py-1 text-[11px] font-bold" :class="warnaPosisi(h.posisi)" x-text="POSISI[h.posisi].nama"></span>
@@ -117,7 +116,7 @@
                             <template x-for="s in h.sumber" :key="s"><a :href="`/sumber#${s}`" x-on:click.stop class="rounded bg-krem/10 px-1.5 py-0.5 font-mono hover:bg-emas hover:text-arang" x-text="s"></a></template>
                             <span x-show="h.revisi" class="rounded bg-oranye/30 px-1.5 py-0.5 font-semibold text-[#ffd8b0]">Perlu revisi</span>
                         </div>
-                        <a :href="`/tanya?q=${encodeURIComponent(h.nama.toLowerCase() + ' aku panggil apa?')}`" x-on:click.stop class="mt-3 inline-block text-xs font-semibold text-emas hover:underline">Tanyakan di Tanya →</a>
+                        <a :href="`/tanya?q=${encodeURIComponent(h.nama.toLowerCase() + ' aku panggil apa?')}`" x-on:click.stop class="mt-3 inline-block text-xs font-semibold text-emas hover:underline">Tanyakan ke Etek →</a>
                     </div>
                 </div>
             </div>
@@ -125,6 +124,6 @@
     </div>
 
     <p x-show="!daftar.length" x-cloak class="mt-10 text-center text-arang/55">Tidak ada yang cocok dengan “<span x-text="cari"></span>”.</p>
-    <p class="mt-10 text-center text-xs text-arang/45">Data dari tab AI 2 (Tabel A) lembar data tim. Semua belum dicek penutur asli.</p>
+    <p class="mt-10 text-center text-xs text-arang/45">Disusun tim dari jurnal, skripsi, dan kamus Minang. Masih dicek bersama penutur asli.</p>
 </div>
 @endsection

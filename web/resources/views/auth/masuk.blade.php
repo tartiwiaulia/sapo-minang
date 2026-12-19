@@ -4,7 +4,6 @@
 <x-bingkai-akun judul-kiri="Selamat datang kembali, dunsanak." sapa="Lamo indak basuo!"
     :poin="['Pohon keluargamu tersimpan di akunmu', 'XP, level, dan lencana tidak hilang', 'Misi harian dan Peti Songket menunggu']">
     <h1 class="font-display text-3xl font-semibold">Masuk</h1>
-    <p class="mt-1 text-sm text-arang/60">Belum punya akun? <a href="{{ route('daftar') }}" class="font-semibold text-marun hover:underline">Daftar dulu</a></p>
 
     <form method="POST" action="{{ url('/masuk') }}" class="relative mt-6 space-y-4" x-data="{ lihat: false, kirim: false }" x-on:submit="kirim = true" novalidate>
         @csrf
@@ -28,5 +27,6 @@
             <span x-show="kirim" x-cloak>Memeriksa…</span>
         </button>
     </form>
+    <p class="mt-6 border-t border-arang/10 pt-5 text-center text-sm text-arang/60">Belum punya akun? <a href="{{ route('daftar') }}" class="font-semibold text-marun hover:underline">Daftar gratis</a></p>
 </x-bingkai-akun>
 @endsection

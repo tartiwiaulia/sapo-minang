@@ -29,9 +29,9 @@
                     </article>
                 </div>
             </div>
-            <div class="sisi sisi-belakang" :inert="!terbalik">
+            <div class="sisi sisi-belakang belakang-ikut-depan" :inert="!terbalik">
                 <div class="bingkai-kayu h-full">
-                    <article x-ref="belakang" tabindex="-1" x-on:click="ketuk($event)" class="relative h-full max-h-[26rem] cursor-pointer overflow-y-auto overscroll-contain rounded-xl bg-[#fbf3e2] p-5 outline-none">
+                    <article x-ref="belakang" tabindex="-1" x-on:click="ketuk($event)" class="relative h-full cursor-pointer overflow-y-auto overscroll-contain rounded-xl bg-[#fbf3e2] p-5 outline-none">
                         <div class="flex items-center justify-between">
                             <p class="font-display text-lg font-semibold text-kayu" x-text="p.kartu.depan.judul"></p>
                             <button type="button" x-on:click="balik()" class="min-h-11 rounded-full px-3 text-sm font-semibold text-marun hover:bg-marun/10">Tutup</button>

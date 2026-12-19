@@ -1,7 +1,7 @@
 // Halaman Tanya: chat + kartu + pohon hidup + Coba sapa dia.
 // Jawaban datang dari API Laravel (/api/tanya, /api/nada) yang meneruskan ke layanan AI (ai-service).
 // Kalau layanan AI gagal, jatuh ke mock (./mock/ai.js) supaya halaman tetap bisa dipakai.
-import { tanya as tanyaMock, nilaiNada as nadaMock, LABEL_NADA } from './mock/ai.js';
+import { tanya as tanyaMock, nilaiNada as nadaMock, basaBasi, LABEL_NADA } from './mock/ai.js';
 import { buatPohon } from './pohon.js';
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
 import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
@@ -10,8 +10,8 @@ import { buatPengenalSuara, dukungRekam, dukungSuara, genderUntukPenerima, henti
 
 const BATAS = 200;
 const BATAS_WAKTU = 9000;
-const LANGKAH = ['Membaca kalimatmu…', 'Memeriksa hubunganmu…', 'Menghitung sapaan…'];
-const LANGKAH_NADA = ['Membaca pesanmu…', 'Menimbang kato nan ampek…', 'Menyusun saran…'];
+const LANGKAH = ['Etek membaca pertanyaanmu…', 'Etek menelusuri silsilahnya…', 'Sebentar, hampir ketemu…'];
+const LANGKAH_NADA = ['Etek membaca pesanmu…', 'Etek menimbang kato nan ampek…', 'Sebentar, Etek siapkan sarannya…'];
 
 const denganBatasWaktu = (janji) =>
     Promise.race([janji, new Promise((_, gagal) => setTimeout(() => gagal(new Error('waktu_habis')), BATAS_WAKTU))]);
@@ -42,6 +42,11 @@ const ingatTanya = {
 
 const api = {
     tanya: async (teks, pohon) => {
+        const bb = basaBasi(teks);
+        if (bb) {
+            await new Promise((r) => setTimeout(r, 450));
+            return bb;
+        }
         const lama = ingatTanya.ambil(teks);
         let hasil;
         if (lama) {
@@ -146,6 +151,30 @@ function adeganNada(p) {
     };
 }
 
+// kartu adat -> orang di pohon yang paling mewakili topiknya (untuk disorot)
+const ADAT_KE_HUBUNGAN = [
+    [/pasumandan/, 'istri_saudara_lk_ibu'],
+    [/sumando/, 'suami_saudara_pr_ibu'],
+    [/anak pisang/, 'anak_saudara_lk'],
+    [/\bbako|babako|baki\b/, 'saudara_pr_ayah'],
+    [/mamak|kamanakan|kemenakan|pusako|pusaka|gala|datuak|penghulu/, 'saudara_lk_ibu'],
+    [/mintuo|mertua|minantu|menantu/, 'mertua_pr'],
+    [/\buwo\b|inyiak|nenek|kakek|gaek/, 'nenek_ibu'],
+    [/etek|mak tuo|uncu|bundo kanduang/, 'saudara_pr_ibu'],
+    [/sepupu|dunsanak/, 'anak_saudara_pr_ibu'],
+    [/matrilineal|garis ibu|suku|kaum|sasuku|rumah gadang|paruik/, 'ibu'],
+];
+function hubunganDariAdat(p) {
+    const teks = `${p.kartu?.depan?.judul ?? ''} ${p.kartu?.depan?.ringkas ?? ''}`.toLowerCase();
+    const judul = (p.kartu?.depan?.judul ?? '').toLowerCase();
+    // utamakan judul, baru isi
+    for (const sumber of [judul, teks]) {
+        const ketemu = ADAT_KE_HUBUNGAN.find(([pola, kode]) => pola.test(sumber) && HUBUNGAN[kode]);
+        if (ketemu) return ketemu[1];
+    }
+    return null;
+}
+
 export function adeganKomik(p) {
     const k = p.kartu?.depan ?? {};
     switch (p.jenis_kartu) {
@@ -167,6 +196,7 @@ export function adeganKomik(p) {
         case 'nada':
             return adeganNada(p);
         default:
+            if (p.basa_basi) return { mimik: IMG('etek-senang'), bunyi: p.basa_basi.bunyi, ucapan: p.basa_basi.ucapan, tamu: null };
             return { mimik: IMG('etek-maaf'), bunyi: 'Maaf yo', ucapan: 'Etek cuma tahu soal keluarga jo adat Minang.', tamu: null };
     }
 }
@@ -339,7 +369,13 @@ export function tanya() {
             const p = this.tambahPesan({ peran: 'ai', tersimpan: false, ...hasil });
 
             if (p.jenis_kartu === 'adat' && p.ditemukan) this.akun.catat('adat');
-            if (p.jenis_kartu === 'jalur' && p.kode_hubungan) {
+            const kodeAdat = p.jenis_kartu === 'adat' && p.ditemukan ? hubunganDariAdat(p) : null;
+            if (kodeAdat) {
+                // kartu adat ikut menyalakan pohon: tunjukkan orang/pihak yang dibicarakan (tidak disimpan)
+                this.dipilih = null;
+                pohon?.pratinjau(kodeAdat);
+                this.adaHantu = false;
+            } else if (p.jenis_kartu === 'jalur' && p.kode_hubungan) {
                 this.dipilih = null;
                 pohon?.pratinjau(p.kode_hubungan);
                 this.adaHantu = p.boleh_simpan;

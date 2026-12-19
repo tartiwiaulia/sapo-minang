@@ -193,7 +193,7 @@ export function tebakSapaan() {
             this.dibuang = acak(this.s.salah).slice(0, 2);
         },
         jawab(pil, el) {
-            if (this.dijawab !== null) return;
+            if (this.dijawab !== null || this.layar !== 'main') return;
             cancelAnimationFrame(raf);
             const benar = pil === this.s.benar;
             this.dijawab = pil ?? '';
@@ -225,11 +225,14 @@ export function tebakSapaan() {
             akun.simpan();
         },
         lanjut() {
+            // hanya boleh sekali per soal yang sudah dijawab (cegah klik/Enter ganda)
+            if (this.layar !== 'main' || this.dijawab === null) return;
             if (this.nyawa <= 0 || this.i >= this.soal.length - 1) return this.akhiri();
             this.i++;
             this.muatSoal();
         },
         akhiri() {
+            if (this.layar !== 'main') return;
             cancelAnimationFrame(raf);
             const akun = this.$store.akun;
             this.bintang = this.nyawa > 0 ? bintangDari(this.benarJumlah, this.soal.length) : 0;
@@ -280,6 +283,7 @@ export function sopanTidak() {
         sisa: 0,
         dx: 0,
         menyeret: false,
+        sibuk: false,
         get k() {
             return this.dek[this.i];
         },
@@ -297,7 +301,10 @@ export function sopanTidak() {
             }
             if (!akun.pakaiKuota('main')) return;
             const n = ATURAN_SOPAN[this.tingkat].kartu;
-            const kolam = KALIMAT_SOPAN.filter((x) => x.tingkat === this.tingkat);
+            // satu kalimat hanya sekali per permainan (versi asli dan versi penerima-pengganti tidak bersamaan)
+            const kolam = acak(KALIMAT_SOPAN.filter((x) => x.tingkat === this.tingkat)).filter(
+                (x, i, arr) => arr.findIndex((y) => y.teks === x.teks) === i,
+            );
             // seimbangkan: kira-kira setengah sopan, setengah tidak
             const tidak = acak(kolam.filter((x) => !x.sopan)).slice(0, Math.ceil(n / 2));
             const ya = acak(kolam.filter((x) => x.sopan)).slice(0, n - tidak.length);
@@ -356,13 +363,19 @@ export function sopanTidak() {
             }
         },
         tombolKey(e) {
-            if (this.layar !== 'main') return;
-            if (this.hasil && (e.key === 'Enter' || e.key === ' ')) return this.lanjut();
+            if (this.layar !== 'main' || this.aturan) return;
+            // Enter/spasi pada tombol sudah memicu klik sendiri, jangan dobel
+            if (this.hasil && (e.key === 'Enter' || e.key === ' ')) {
+                if (e.target?.closest?.('button')) return;
+                e.preventDefault();
+                return this.lanjut();
+            }
             if (e.key === 'ArrowRight') this.pilih(true);
             if (e.key === 'ArrowLeft') this.pilih(false);
         },
         async pilih(sopan) {
-            if (this.hasil) return;
+            if (this.hasil || this.sibuk || this.layar !== 'main') return;
+            this.sibuk = true;
             cancelAnimationFrame(raf);
             const el = this.$refs.kartuGeser;
             const benar = sopan !== null && sopan === this.k.sopan;
@@ -372,6 +385,8 @@ export function sopanTidak() {
                 const arah = sopan ? 1 : -1;
                 await el.animate([{ transform: `translateX(${this.dx}px) rotate(${this.dx / 14}deg)`, opacity: 1 }, { transform: `translateX(${arah * 460}px) rotate(${arah * 16}deg)`, opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished;
             }
+            this.sibuk = false;
+            if (this.layar !== 'main') return;
             this.hasil = { benar, sopan, waktuHabis: sopan === null };
             if (benar) {
                 this.kombo++;
@@ -392,6 +407,7 @@ export function sopanTidak() {
             akun.simpan();
         },
         lanjut() {
+            if (this.layar !== 'main' || !this.hasil) return;
             this.dx = 0;
             this.hasil = null;
             if (this.nyawa <= 0 || this.i >= this.dek.length - 1) return this.akhiri();
@@ -399,6 +415,7 @@ export function sopanTidak() {
             this.masukKartu();
         },
         akhiri() {
+            if (this.layar !== 'main') return;
             cancelAnimationFrame(raf);
             const akun = this.$store.akun;
             this.bintang = this.nyawa > 0 ? bintangDari(this.benarJumlah, this.dek.length) : 0;

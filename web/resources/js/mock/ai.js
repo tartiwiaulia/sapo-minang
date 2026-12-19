@@ -200,6 +200,33 @@ function kartuJalur(kode, pohon) {
     };
 }
 
+// ---------- basa-basi: salam, kabar, terima kasih. Dijawab ramah lalu diarahkan ke topik (tanpa model). ----------
+const CHIP_MULAI = ['Suami etek aku panggil apa?', 'Apa itu bako?', 'Uwo itu siapa?', 'Coba sapa mamak'];
+const BASA_BASI = [
+    [/^(?:assalamu.?alaikum|assalamualaikum|asalamualaikum|assalamu'alaikum|ass?alam|salam)\b/, 'Waalaikumsalam!', 'Waalaikumsalam! Ambo Etek. Ado nan nio ditanyoan?', 'Waalaikumsalam! Mau tanya sapaan untuk siapa hari ini? Atau soal adat keluarga Minang?'],
+    [/\b(?:apa kabar|apakabar|gimana kabar|kabar(?:nya)? (?:gimana|baik)|baa kaba|ba a kaba|sehat(?: kak| tek| etek)?\?)/, 'Sehat!', 'Alhamdulillah, Etek sehat. Baa jo awak?', 'Etek sehat, terima kasih sudah bertanya. Ada sapaan atau istilah keluarga yang mau kamu tanyakan?'],
+    [/^(?:(?:makasih|makasi|terima ?kasih|trims|trimakasih|tengkyu|thanks|thank you|thx|tarimo kasih|tq|mksh|trmksh)\b)/, 'Samo-samo!', 'Samo-samo! Kok ado lai, tanyoan se.', 'Sama-sama! Kalau ada lagi yang membingungkan, tanya saja.'],
+    [/^(?:(?:kamu|kau|ang|etek|lu) (?:siapa|sia|sia tu)|siapa (?:kamu|kau|etek|ini)|ini (?:apa|siapa)|ini aplikasi apa)\b/, 'Ambo Etek!', 'Ambo Etek. Etek bantu urusan sapaan keluarga Minang.', 'Aku Etek, teman tanya sapaan keluarga Minang. Tanyakan siapa yang mau kamu panggil, istilah adat, atau coba sapa kerabat untuk melihat nada pesanmu.'],
+    [/^(?:halo+|hallo+|hai+|hay|hi+|hei+|hey+|helo|p|pagi|siang|sore|malam|selamat (?:pagi|siang|sore|malam)|permisi|misi|tes|test|cek|ping|oi+|woi+|tek|etek|kak|uni)\b/, 'Halo!', 'Halo juo! Ambo Etek. Nio batanyo apo?', 'Halo! Mau tanya sapaan untuk siapa? Atau ada istilah keluarga Minang yang ingin kamu ketahui?'],
+    [/^(?:ok+|oke+|okey|sip+|siap|mantap|mantul|wkwk\w*|haha\w*|hehe\w*|iya+|iyo|ya|y|baik|nice|keren|good)\b/, 'Sip!', 'Sip! Ado lai nan nio ditanyoan?', 'Sip! Masih ada yang mau ditanyakan? Coba salah satu ini:'],
+];
+const KATA_KELUARGA = /\b(?:ibu|ayah|amak|apak|mamak|etek|tek|uni|uda|kakak|adik|nenek|kakek|uwo|inyiak|suami|istri|mertua|menantu|sepupu|anak|cucu|om|tante|paman|bibi|bako|sumando|adat|panggil|sapa|sebut)\b/;
+
+/** Kembalikan kartu basa-basi kalau kalimatnya hanya salam/obrolan ringan, selain itu null. */
+export function basaBasi(teks) {
+    const t = teks.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/\s+/g, ' ').trim();
+    if (!t || t.split(' ').length > 7) return null;
+    for (const [pola, bunyi, ucapan, ringkas] of BASA_BASI) {
+        if (!pola.test(t)) continue;
+        // "halo tek, suami etek aku panggil apa" = tetap pertanyaan; hanya salam murni yang dijawab di sini
+        // sapaan pembuka ("halo tek", "makasih uni") bukan pertanyaan
+        const sisa = t.replace(pola, '').replace(/\b(?:tek|etek|mak|amak|uni|ni|uda|da|kak|kakak|bu|pak|bro|sis|min|ya+|yo|yaa+|dong|deh|nih|banyak|bana|sekali|banget|lah|ko|juga|juo)\b/g, '').trim();
+        if (sisa && KATA_KELUARGA.test(sisa)) return null;
+        return { jenis_kartu: 'tolak', basa_basi: { bunyi, ucapan }, kartu: { depan: { ringkas }, belakang: {} }, chip: CHIP_MULAI, boleh_simpan: false, meta: { mode: 'basa_basi' } };
+    }
+    return null;
+}
+
 const CHIP_CONTOH = ['Suami etek aku panggil apa?', 'Apa itu bako?', 'Uwo itu siapa?', 'Peran mamak apa?'];
 
 function kartuTolak(ringkas, chip = CHIP_CONTOH) {
@@ -236,6 +263,8 @@ export async function tanya(teks, pohon = []) {
     const mulai = performance.now();
     await tunda(JEDA());
     const t = rapikan(teks);
+    const bb = basaBasi(teks);
+    if (bb) return bb;
 
     const niatAdat = ada(t, POLA_ADAT) && !ada(t, String.raw`panggil|sapa`);
     const cocok = ATURAN.find(([uji]) => uji(t));
@@ -268,7 +297,7 @@ export async function tanya(teks, pohon = []) {
     } else if (niatAdat) {
         hasil = kartuAdatKosong();
     } else {
-        hasil = kartuTolak('Aku cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:');
+        hasil = kartuTolak('Etek cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:');
     }
     hasil.meta = { waktu_ms: Math.round(performance.now() - mulai), mode: 'contoh' };
     return hasil;

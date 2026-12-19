@@ -6,42 +6,63 @@ export function beranda() {
     return {
         tiraiTerbuka: false,
         init() {
-            this.bukaTirai();
+            const pakaiTirai = this.bukaTirai();
             this.$nextTick(() => {
-                this.tenunJudul();
                 this.pasangParallax();
-                this.pasangJejak();
+                // animasi judul dan jejak benang menunggu tirai terbuka, supaya tirai bergerak mulus
+                const lanjut = () => {
+                    this.tenunJudul(pakaiTirai);
+                    this.pasangJejak();
+                };
+                pakaiTirai ? pakaiTirai.then(lanjut) : lanjut();
             });
         },
+        /** Buka tirai sekali per sesi. Mengembalikan Promise yang selesai saat tirai terbuka (null kalau tanpa tirai). */
         bukaTirai() {
-            const sudah = sessionStorage.getItem('sm:tirai');
             const kiri = this.$refs.tiraiKiri;
             const kanan = this.$refs.tiraiKanan;
-            if (sudah || kurangiGerak() || !kiri) {
+            if (sessionStorage.getItem('sm:tirai') || kurangiGerak() || !kiri) {
                 this.tiraiTerbuka = true;
-                return;
+                return null;
             }
             sessionStorage.setItem('sm:tirai', '1');
-            // tunggu gambar dan huruf siap supaya animasi tidak tersendat, maksimal 700 ms
             const siap = Promise.race([
-                Promise.all([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })))]),
-                new Promise((r) => setTimeout(r, 700)),
+                Promise.all([
+                    document.fonts?.ready ?? Promise.resolve(),
+                    new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))),
+                    // gambar hero di-decode dulu, supaya tidak ada jeda saat halaman tersingkap
+                    ...[...this.$el.querySelectorAll('section img')].slice(0, 12).map((img) => img.decode?.().catch(() => {})),
+                ]),
+                new Promise((r) => setTimeout(r, 1200)),
             ]);
-            siap.then(() => {
-                if (this.$refs.kilauTirai) animate(this.$refs.kilauTirai, { x: ['-100%', '100%'] }, { duration: 0.55, ease: 'easeInOut' });
-                const halus = { duration: 1.15, ease: [0.76, 0, 0.24, 1] };
-                setTimeout(() => {
-                    // tirai tersibak: bergeser sambil sedikit menyempit, lalu memudar di akhir
-                    animate(kiri, { x: ['0%', '-101%'], scaleX: [1, 0.92] }, halus);
-                    animate(kanan, { x: ['0%', '101%'], scaleX: [1, 0.92] }, halus).then(() => {
-                        this.tiraiTerbuka = true;
-                    });
-                }, 250);
-            });
+            return siap.then(
+                () =>
+                    new Promise((selesai) => {
+                        // dua frame kosong dulu supaya browser selesai melukis halaman, lalu transisi CSS (berjalan di GPU)
+                        requestAnimationFrame(() =>
+                            requestAnimationFrame(() => {
+                                kiri.classList.add('tirai-buka');
+                                kanan.classList.add('tirai-buka');
+                                kanan.addEventListener(
+                                    'transitionend',
+                                    () => {
+                                        this.tiraiTerbuka = true;
+                                        selesai();
+                                    },
+                                    { once: true },
+                                );
+                                setTimeout(() => {
+                                    this.tiraiTerbuka = true;
+                                    selesai();
+                                }, 1700);
+                            }),
+                        );
+                    }),
+            );
         },
-        tenunJudul() {
+        tenunJudul(setelahTirai) {
             const huruf = this.$el.querySelectorAll('[data-huruf]');
-            gerak(huruf, { opacity: [0, 1], y: [18, 0], rotateX: [55, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: stagger(0.03, { startDelay: sessionStorage.getItem('sm:tirai') ? 0.5 : 0.05 }) });
+            gerak(huruf, { opacity: [0, 1], y: [18, 0], rotateX: [55, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: stagger(0.03, { startDelay: setelahTirai ? 0 : 0.05 }) });
         },
         pasangParallax() {
             if (kurangiGerak()) return;
