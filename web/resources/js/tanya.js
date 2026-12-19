@@ -1,0 +1,360 @@
+// Halaman Tanya: chat + kartu + pohon hidup + Coba sapa dia.
+// Sumber jawaban sekarang: mock (./mock/ai.js). Ganti `api` ke fetch Laravel saat API asli ada.
+import { tanya as tanyaMock, nilaiNada as nadaMock, LABEL_NADA } from './mock/ai.js';
+import { buatPohon } from './pohon.js';
+import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
+import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
+
+const BATAS = 200;
+const BATAS_WAKTU = 9000;
+const LANGKAH = ['Membaca kalimatmu…', 'Memeriksa hubunganmu…', 'Menghitung sapaan…'];
+const LANGKAH_NADA = ['Membaca pesanmu…', 'Menimbang kato nan ampek…', 'Menyusun saran…'];
+
+const denganBatasWaktu = (janji) =>
+    Promise.race([janji, new Promise((_, gagal) => setTimeout(() => gagal(new Error('waktu_habis')), BATAS_WAKTU))]);
+
+const api = {
+    tanya: (teks, pohon) => denganBatasWaktu(tanyaMock(teks, pohon)),
+    nada: (teks, penerima) => denganBatasWaktu(nadaMock(teks, penerima)),
+};
+
+let nomor = 0;
+const idBaru = () => ++nomor;
+
+export function tanya() {
+    let pohon = null; // instance pohon di luar data reaktif Alpine
+
+    return {
+        BATAS,
+        MAKS_ANGGOTA,
+        HUBUNGAN,
+        POSISI,
+        LABEL_NADA,
+        pesan: [],
+        teks: '',
+        memuat: false,
+        langkah: 0,
+        langkahTeks: LANGKAH,
+        dipilih: null,
+        panelPohon: false,
+        adaHantu: false,
+        modeSapa: false,
+        penerima: '',
+        teksSapa: '',
+        notifikasi: '',
+        get akun() {
+            return this.$store.akun;
+        },
+
+        init() {
+            this.penerima = this.akun.pohon[0] ?? 'teman';
+            this.pesan.push({
+                id: idBaru(),
+                peran: 'ai',
+                jenis_kartu: 'sambutan',
+                chip: ['suami etek aku panggil apa?', 'apa itu bako?', 'uwo itu siapa?', 'coba sapa mamak'],
+            });
+            this.$nextTick(() => {
+                pohon = buatPohon(
+                    {
+                        panggung: this.$refs.panggung,
+                        kamera: this.$refs.kamera,
+                        bingkai: this.$refs.bingkai,
+                        goyang: this.$refs.goyang,
+                        mahkota: this.$refs.mahkota,
+                        bayangJatuh: this.$refs.bayangJatuh,
+                        bayangDasar: this.$refs.bayangDasar,
+                        svg: this.$refs.svgPohon,
+                        lapisSimpul: this.$refs.lapisSimpul,
+                        lapisDaun: this.$refs.lapisDaun,
+                    },
+                    { onPilih: (kode) => (this.dipilih = kode) },
+                );
+                pohon.setAnggota(this.akun.pohon);
+                const q = new URLSearchParams(location.search).get('q');
+                if (q) setTimeout(() => this.kirim(q), 600);
+            });
+            this.$watch('dipilih', (k) => pohon?.sorot(k));
+        },
+
+        // ---------- turunan ----------
+        get panjang() {
+            return (this.modeSapa ? this.teksSapa : this.teks).length;
+        },
+        get daftarPenerima() {
+            return [
+                ...this.akun.pohon.map((k) => ({ kode: k, label: `${sapaanUtama(k)} · ${HUBUNGAN[k].nama.toLowerCase()}` })),
+                { kode: 'teman', label: 'Teman sebaya' },
+            ];
+        },
+        get infoDipilih() {
+            return this.dipilih ? HUBUNGAN[this.dipilih] : null;
+        },
+
+        // ---------- kirim ----------
+        async kirim(teksLangsung) {
+            const teks = (teksLangsung ?? this.teks).trim();
+            if (!teks || this.memuat) return;
+            if (teks.length > BATAS) return this.tampilkan(`Maksimal ${BATAS} karakter, ya.`);
+            if (/^coba sapa/i.test(teks)) {
+                this.bukaSapa(teks);
+                return;
+            }
+            this.teks = '';
+            this.tambahPesan({ peran: 'user', teks });
+            this.akun.hitung.tanya++;
+            this.akun.catat('tanya');
+            if (this.akun.hitung.tanya >= 10) this.akun.beriLencana('rajin_bertanya');
+
+            const hasil = await this.denganMuat(LANGKAH, () => api.tanya(teks, this.akun.pohon), teks);
+            const p = this.tambahPesan({ peran: 'ai', tersimpan: false, ...hasil });
+
+            if (p.jenis_kartu === 'adat' && p.ditemukan) this.akun.catat('adat');
+            if (p.jenis_kartu === 'jalur' && p.kode_hubungan) {
+                this.dipilih = null;
+                pohon?.pratinjau(p.kode_hubungan);
+                this.adaHantu = p.boleh_simpan;
+            } else {
+                pohon?.hapusPratinjau();
+                this.adaHantu = false;
+            }
+        },
+
+        bukaSapa(teks) {
+            const m = teks.toLowerCase();
+            const cocok = this.akun.pohon.find((k) => m.includes(sapaanUtama(k).toLowerCase()));
+            if (cocok) this.penerima = cocok;
+            this.teks = '';
+            this.modeSapa = true;
+            this.$nextTick(() => this.$refs.kolom?.focus());
+        },
+
+        async kirimSapa() {
+            const teks = this.teksSapa.trim();
+            if (!teks || this.memuat) return;
+            if (teks.length > BATAS) return this.tampilkan(`Maksimal ${BATAS} karakter, ya.`);
+            const r = this.daftarPenerima.find((x) => x.kode === this.penerima);
+            this.tambahPesan({ peran: 'user', teks, untuk: r?.label });
+            this.teksSapa = '';
+            this.modeSapa = false;
+            const hasil = await this.denganMuat(LANGKAH_NADA, () => api.nada(teks, this.penerima));
+            this.tambahPesan({ peran: 'ai', ...hasil });
+            this.akun.catat('sapa');
+        },
+
+        /** chip terbang ke kolom ketik dulu, baru dikirim */
+        async pilihChip(chip, el) {
+            if (this.memuat) return;
+            const kolom = this.$refs.kolom;
+            if (el && kolom && !kurangiGerak()) {
+                const a = el.getBoundingClientRect();
+                const b = kolom.getBoundingClientRect();
+                const klon = el.cloneNode(true);
+                Object.assign(klon.style, { position: 'fixed', left: `${a.left}px`, top: `${a.top}px`, margin: 0, zIndex: 70, pointerEvents: 'none' });
+                document.body.appendChild(klon);
+                el.style.visibility = 'hidden';
+                await animate(klon, { x: [0, b.left + 16 - a.left], y: [0, b.top + 8 - a.top], scale: [1, 0.85], opacity: [1, 0.2] }, { type: 'spring', bounce: 0.2, visualDuration: 0.42 });
+                klon.remove();
+                el.style.visibility = '';
+            }
+            this.kirim(chip);
+        },
+
+        // ---------- pohon ----------
+        simpan(p, el) {
+            if (!p.boleh_simpan || p.tersimpan) return;
+            if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan('Pohonmu sudah penuh (maks 15 orang).');
+            this.akun.pohon = [...this.akun.pohon, p.kode_hubungan];
+            this.akun.simpan();
+            p.tersimpan = true;
+            this.pesan.forEach((q) => {
+                if (q.kode_hubungan === p.kode_hubungan) q.boleh_simpan = false;
+            });
+            this.adaHantu = false;
+            const papan = pohon?.simpan(p.kode_hubungan);
+            percikDari(el, 8);
+            setTimeout(() => this.akun.tambahXP(5, papan?.offsetParent ? papan : el), 250);
+            this.akun.catat('simpan');
+            this.akun.beriLencana('pohon_pertama');
+            if (this.akun.pohon.length >= 10) this.akun.beriLencana('keluarga_lengkap');
+            this.tampilkan(`${p.kartu.depan.sapaan} sudah masuk pohonmu.`);
+        },
+
+        hapusAnggota(kode) {
+            this.akun.pohon = this.akun.pohon.filter((k) => k !== kode);
+            this.akun.simpan();
+            this.dipilih = null;
+            this.pesan.forEach((q) => {
+                if (q.kode_hubungan === kode) Object.assign(q, { tersimpan: false, boleh_simpan: true, alasan_tidak_simpan: null });
+            });
+            pohon?.setAnggota(this.akun.pohon);
+            if (!this.akun.pohon.includes(this.penerima)) this.penerima = this.akun.pohon[0] ?? 'teman';
+        },
+
+        aturUlangPohon() {
+            this.akun.pohon = ['ibu', 'ayah', 'saudara_pr_ibu', 'saudara_lk_ibu'];
+            this.akun.simpan();
+            this.dipilih = null;
+            pohon?.setAnggota(this.akun.pohon);
+        },
+
+        pakaiKalimat(kalimat, penerima) {
+            this.teksSapa = kalimat;
+            this.penerima = penerima;
+            this.modeSapa = true;
+            this.$nextTick(() => this.$refs.kolom?.focus());
+        },
+
+        bukaPohon() {
+            this.panelPohon = true;
+            this.$nextTick(() => pohon?.ukurUlang());
+        },
+
+        // ---------- bantuan ----------
+        tambahPesan(isi) {
+            const p = { id: idBaru(), ...isi };
+            this.pesan.push(p);
+            this.$nextTick(() => {
+                const el = this.$refs.riwayat;
+                el?.scrollTo({ top: el.scrollHeight, behavior: kurangiGerak() ? 'auto' : 'smooth' });
+            });
+            return this.pesan[this.pesan.length - 1];
+        },
+
+        async denganMuat(langkah, kerja, teksAsli) {
+            this.memuat = true;
+            this.langkahTeks = langkah;
+            this.langkah = 0;
+            const t = setInterval(() => (this.langkah = Math.min(this.langkah + 1, langkah.length - 1)), 800);
+            try {
+                return await kerja();
+            } catch (e) {
+                return {
+                    jenis_kartu: 'tolak',
+                    kartu: {
+                        depan: { ringkas: e.message === 'waktu_habis' ? 'Jawabannya kelamaan. Coba kirim lagi, ya.' : 'Maaf, ada gangguan. Coba lagi sebentar lagi.' },
+                        belakang: {},
+                    },
+                    chip: teksAsli ? [teksAsli] : [],
+                    boleh_simpan: false,
+                };
+            } finally {
+                clearInterval(t);
+                this.memuat = false;
+            }
+        },
+
+        tampilkan(teks) {
+            this.notifikasi = teks;
+            clearTimeout(this._tNotif);
+            this._tNotif = setTimeout(() => (this.notifikasi = ''), 2600);
+        },
+    };
+}
+
+/** Kartu yang bisa dibalik: pegas 3D, percikan, geser atas/bawah, Enter/Spasi. */
+export function kartu() {
+    let sudut = 0;
+    let awalY = null;
+    return {
+        terbalik: false,
+        init() {
+            const el = this.$el;
+            const jenis = el.dataset.jenis;
+            if (jenis === 'adat') setTimeout(() => el.querySelector('.halaman-kipas')?.classList.add('terbuka'), 350);
+            gerak(el, { scale: [0.9, 1], opacity: [0, 1] }, PEGAS.kenyal);
+        },
+        balik() {
+            const putar = this.$refs.putar;
+            if (!putar) return;
+            this.terbalik = !this.terbalik;
+            sudut += 180;
+            if (kurangiGerak()) {
+                putar.style.transform = `rotateY(${sudut}deg)`;
+            } else {
+                animate(putar, { rotateY: sudut }, { type: 'spring', bounce: 0.28, visualDuration: 0.42 });
+                setTimeout(() => percikDari(putar, 9), 160);
+            }
+            this.$nextTick(() => (this.terbalik ? this.$refs.belakang : this.$refs.depan)?.focus({ preventScroll: true }));
+        },
+        tekan(e) {
+            if (e.target.closest('button, a')) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.balik();
+            }
+        },
+        mulaiGeser(e) {
+            awalY = e.touches?.[0]?.clientY ?? null;
+        },
+        akhirGeser(e) {
+            if (awalY == null) return;
+            const dy = (e.changedTouches?.[0]?.clientY ?? awalY) - awalY;
+            if (Math.abs(dy) > 45) this.balik();
+            awalY = null;
+        },
+    };
+}
+
+/** Meter kato nan ampek: jarum berayun dengan pegas, segmen terisi gelombang emas. */
+export function meterNada(p) {
+    const URUT = ['mandaki', 'manurun', 'mandata', 'malereang'];
+    return {
+        URUT,
+        diterapkan: false,
+        sudutLabel(label) {
+            return -67.5 + URUT.indexOf(label) * 45;
+        },
+        busur(i, r1 = 62, r2 = 92) {
+            // segmen setengah lingkaran (kiri ke kanan), pusat (100,100)
+            const a0 = Math.PI + (i * Math.PI) / 4 + 0.025;
+            const a1 = Math.PI + ((i + 1) * Math.PI) / 4 - 0.025;
+            const t = (r, a) => `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`;
+            return `M${t(r2, a0)} A${r2} ${r2} 0 0 1 ${t(r2, a1)} L${t(r1, a1)} A${r1} ${r1} 0 0 0 ${t(r1, a0)} Z`;
+        },
+        titikBendera(label) {
+            const a = Math.PI + (URUT.indexOf(label) + 0.5) * (Math.PI / 4);
+            return { x: 100 + 100 * Math.cos(a), y: 100 + 100 * Math.sin(a) };
+        },
+        p,
+        init() {
+            // SVG: pakai Web Animations dengan titik putar tetap (0,0) supaya jarum berputar dari porosnya
+            const cepat = kurangiGerak();
+            const target = this.sudutLabel(p.label);
+            const jarum = this.$refs.jarum;
+            if (jarum) {
+                jarum.style.transformOrigin = '0 0';
+                jarum.animate(
+                    [-90, target + 14, target - 6, target + 2.5, target - 1, target].map((d) => ({ transform: `rotate(${d}deg)` })),
+                    { duration: cepat ? 1 : 1300, delay: cepat ? 0 : 250, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' },
+                );
+            }
+            this.$refs.air?.animate([{ transform: 'translateY(60px)' }, { transform: 'translateY(0)' }], { duration: cepat ? 1 : 1100, delay: cepat ? 0 : 400, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+            this.$refs.bendera?.animate(
+                [{ transform: 'translateY(-30px)', opacity: 0 }, { transform: 'translateY(3px)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }],
+                { duration: cepat ? 1 : 550, delay: cepat ? 0 : 950, easing: 'ease-out', fill: 'both' },
+            );
+        },
+        tokens() {
+            // pecah kalimat jadi potongan; tandai kata yang perlu diganti
+            if (!p.kata_diganti?.length) return [{ teks: p.teks }];
+            const pola = new RegExp(`\\b(${p.kata_diganti.map((k) => k.dari).join('|')})\\b`, 'gi');
+            const hasil = [];
+            let akhir = 0;
+            for (const m of p.teks.matchAll(pola)) {
+                if (m.index > akhir) hasil.push({ teks: p.teks.slice(akhir, m.index) });
+                const g = p.kata_diganti.find((k) => k.dari.toLowerCase() === m[0].toLowerCase());
+                hasil.push({ teks: m[0], baru: g.ke });
+                akhir = m.index + m[0].length;
+            }
+            if (akhir < p.teks.length) hasil.push({ teks: p.teks.slice(akhir) });
+            return hasil;
+        },
+        terapkan() {
+            this.diterapkan = true;
+        },
+        kalimatBaru() {
+            return this.tokens().map((t) => t.baru ?? t.teks).join('');
+        },
+    };
+}

@@ -1,0 +1,397 @@
+// Pohon keluarga hidup: gambar pohon asli + papan nama yang tergantung di dahan.
+// Gerak dibuat dari beberapa gelombang angin yang ditumpuk (tidak berulang kaku),
+// embusan angin sesekali, daun berjatuhan, dan bayangan yang ikut bergerak.
+import { animate } from 'motion';
+import { HUBUNGAN, JALUR_KE_KODE, POSISI } from './data/hubungan.js';
+import { kurangiGerak, percikDari, PEGAS } from './gerak.js';
+
+const LEBAR = 789;
+const TINGGI = 977;
+
+// Titik gantung tiap hubungan, dalam piksel gambar pohon (789 x 977).
+// Kiri = pihak ibu, kanan = pihak ayah. Atas = generasi lebih tua. Akar = generasi lebih muda.
+const POS = {
+    aku: [395, 700],
+    nenek_ibu: [250, 105], kakek_ibu: [338, 62], kakek_ayah: [452, 62], nenek_ayah: [540, 105],
+    ibu: [302, 262], saudara_lk_ibu: [190, 222], istri_saudara_lk_ibu: [92, 290], saudara_pr_ibu: [172, 352], suami_saudara_pr_ibu: [62, 418],
+    ayah: [488, 262], saudara_lk_ayah: [600, 222], saudara_pr_ayah: [628, 345], suami_saudara_pr_ayah: [722, 425],
+    saudara_pr: [298, 545], saudara_lk: [492, 545], suami_saudara_pr: [196, 606], istri_saudara_lk: [594, 606],
+    anak_saudara_lk_ibu: [96, 528], anak_saudara_pr_ibu: [70, 625], anak_saudara_pr_ayah: [700, 540],
+    anak_saudara_pr: [300, 905], anak_saudara_lk: [490, 905],
+};
+
+const IKON = {
+    // atap gonjong = satu suku (rumah gadang)
+    sasuku: '<svg viewBox="0 0 16 16" class="size-3.5 shrink-0" aria-hidden="true"><path d="M1 9c1-1 1.5-3 1.2-6C4 5 5.5 6 8 6s4-1 5.8-3c-.3 3 .2 5 1.2 6M3 9v5h10V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    // daun pisang = bako (keluarga ayah, kita anak pisang)
+    bako: '<svg viewBox="0 0 16 16" class="size-3.5 shrink-0" aria-hidden="true"><path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10zM3 13l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // cincin = masuk lewat pernikahan
+    suku_lain: '<svg viewBox="0 0 16 16" class="size-3.5 shrink-0" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 3.5 8 2l2 1.5L8 5z" fill="currentColor"/></svg>',
+};
+
+const WARNA_DAUN = ['#7d9a3c', '#a3a83b', '#d08a2a', '#c4612a', '#e5a823'];
+
+function induk(kode, ada) {
+    const langkah = HUBUNGAN[kode].jalur.split(' > ');
+    const akhir = langkah.at(-1);
+    const jenis = akhir === 'suami' || akhir === 'istri' ? 'nikah' : 'darah';
+    for (let i = langkah.length - 1; i >= 1; i--) {
+        const k = JALUR_KE_KODE[langkah.slice(0, i).join(' > ')];
+        if (k && ada.has(k)) return { induk: k, jenis };
+    }
+    return { induk: 'aku', jenis: langkah.length === 1 ? 'darah' : jenis };
+}
+
+function jalurGaris(dari, ke, jenis) {
+    const [px, py] = POS[dari];
+    const [cx, cy] = POS[ke];
+    if (jenis === 'nikah') return `M${px} ${py} Q${(px + cx) / 2} ${Math.min(py, cy) - 40} ${cx} ${cy}`;
+    return `M${px} ${py} Q${px} ${(py + cy) / 2} ${cx} ${cy}`;
+}
+
+export function buatPohon(ref, { onPilih } = {}) {
+    const { panggung, kamera, bingkai, goyang, mahkota, bayangJatuh, bayangDasar, svg, lapisSimpul, lapisDaun } = ref;
+    const ns = 'http://www.w3.org/2000/svg';
+    const gGaris = svg.querySelector('[data-garis]');
+
+    const simpul = new Map(); // kode -> { el, garis, denyut, fase }
+    let anggota = [];
+    let hantu = null;
+    let dipilih = null;
+
+    // ---------- buat simpul ----------
+    function buatElSimpul(kode) {
+        const el = document.createElement('div');
+        const [x, y] = POS[kode];
+        el.style.left = `${(x / LEBAR) * 100}%`;
+        el.style.top = `${(y / TINGGI) * 100}%`;
+        if (kode === 'aku') {
+            el.className = 'simpul aku';
+            el.innerHTML = '<div class="simpul-papan" role="img" aria-label="Aku">Aku</div>';
+        } else {
+            const h = HUBUNGAN[kode];
+            el.className = `simpul ${h.posisi}`;
+            el.innerHTML = `<span class="simpul-tali"></span>
+                <button type="button" class="simpul-papan" style="color:var(--warna)" aria-label="${h.sapaan[0]}, ${h.nama}, ${POSISI[h.posisi].nama}">
+                    ${IKON[h.posisi]}<span class="text-arang">${h.sapaan[0]}</span>
+                </button>`;
+            el.querySelector('button').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (el.classList.contains('hantu')) return;
+                onPilih?.(kode);
+            });
+        }
+        lapisSimpul.appendChild(el);
+        return el;
+    }
+
+    function buatGaris(kode, ada) {
+        const { induk: dari, jenis } = induk(kode, ada);
+        const d = jalurGaris(dari, kode, jenis);
+        const garis = document.createElementNS(ns, 'path');
+        garis.setAttribute('d', d);
+        garis.setAttribute('class', 'garis-dasar');
+        const denyut = document.createElementNS(ns, 'path');
+        denyut.setAttribute('d', d);
+        denyut.setAttribute('class', 'garis-denyut');
+        denyut.style.animationDelay = `${-Math.random() * 3.6}s`;
+        gGaris.append(garis, denyut);
+        return { garis, denyut, dari };
+    }
+
+    function tumbuh(kode, info) {
+        // garis menggambar dari induk ke anak, lalu papan muncul dengan pegas + pakis menggulung
+        const p = info.garis;
+        if (!kurangiGerak()) {
+            const len = p.getTotalLength();
+            p.style.strokeDasharray = `${len}`;
+            p.style.strokeDashoffset = `${len}`;
+            info.denyut.style.opacity = '0';
+            animate(p, { strokeDashoffset: [len, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] }).then(() => {
+                p.style.strokeDasharray = info.el.classList.contains('hantu') ? '' : 'none';
+                info.denyut.style.opacity = '';
+            });
+            const papan = info.el.querySelector('.simpul-papan');
+            papan.style.opacity = '0';
+            setTimeout(() => {
+                animate(papan, { scale: [0, 1], opacity: [0, 1] }, PEGAS.kenyal);
+                pakis(info.el);
+            }, 520);
+        }
+    }
+
+    function pakis(el) {
+        const s = document.createElementNS(ns, 'svg');
+        s.setAttribute('viewBox', '0 0 24 24');
+        s.setAttribute('class', 'absolute -right-5 top-2 size-6 pointer-events-none');
+        s.innerHTML = '<path d="M4 20c0-8 6-14 13-14 3 0 4 2 4 4 0 3-3 4-5 3-1.5-.7-1.5-2.6 0-3" fill="none" stroke="#5f8a3a" stroke-width="1.8" stroke-linecap="round"/>';
+        el.appendChild(s);
+        const p = s.querySelector('path');
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = `${len}`;
+        animate(p, { strokeDashoffset: [len, 0] }, { duration: 0.7, ease: 'easeOut' })
+            .then(() => animate(s, { opacity: [1, 0] }, { duration: 0.6, delay: 0.4 }))
+            .then(() => s.remove());
+    }
+
+    // ---------- gambar ----------
+    function render({ tumbuhkan = [] } = {}) {
+        const target = new Set(['aku', ...anggota, ...(hantu ? [hantu] : [])]);
+        // hapus yang tidak ada lagi
+        for (const [kode, info] of simpul) {
+            if (!target.has(kode)) {
+                simpul.delete(kode);
+                const lepas = [info.el, info.garis, info.denyut].filter(Boolean);
+                animate(lepas, { opacity: 0 }, { duration: 0.3 }).then(() => lepas.forEach((n) => n.remove()));
+            }
+        }
+        // aku
+        if (!simpul.has('aku')) simpul.set('aku', { el: buatElSimpul('aku'), fase: 0 });
+        // tambah / perbarui
+        for (const kode of target) {
+            if (kode === 'aku') continue;
+            let info = simpul.get(kode);
+            const adaSebelumnya = !!info;
+            if (!info) {
+                info = { el: buatElSimpul(kode), fase: Math.random() * Math.PI * 2, panjang: 0.7 + Math.random() * 0.6 };
+                simpul.set(kode, info);
+            }
+            // garis selalu dihitung ulang (induk bisa berubah)
+            info.garis?.remove();
+            info.denyut?.remove();
+            Object.assign(info, buatGaris(kode, target));
+            info.el.classList.toggle('hantu', kode === hantu);
+            info.garis.classList.toggle('garis-bayangan', kode === hantu);
+            if (!adaSebelumnya || tumbuhkan.includes(kode)) tumbuh(kode, info);
+        }
+        sorot(dipilih);
+    }
+
+    function nyalakanJalur(kode) {
+        const urutan = ['aku'];
+        const langkah = HUBUNGAN[kode].jalur.split(' > ');
+        for (let i = 1; i < langkah.length; i++) {
+            const k = JALUR_KE_KODE[langkah.slice(0, i).join(' > ')];
+            if (k && simpul.has(k)) urutan.push(k);
+        }
+        urutan.push(kode);
+        urutan.forEach((k, i) => {
+            setTimeout(() => {
+                const info = simpul.get(k);
+                if (!info) return;
+                info.el.classList.add('menyala');
+                info.garis?.classList.add('garis-nyala');
+                setTimeout(() => {
+                    info.el.classList.remove('menyala');
+                    info.garis?.classList.remove('garis-nyala');
+                }, 1400);
+            }, i * 150);
+        });
+    }
+
+    function sorot(kode) {
+        dipilih = kode;
+        for (const [k, info] of simpul) info.el.classList.toggle('dipilih', k === kode);
+    }
+
+    // ---------- angin ----------
+    let t0 = performance.now();
+    let embusan = 0; // 0..1
+    let embusanBerikut = 8 + Math.random() * 10;
+    let jalan = true;
+    let terlihat = true;
+    let rafId = null;
+
+    function langkahAngin(now) {
+        const t = (now - t0) / 1000;
+        // embusan angin sesekali: naik pelan, turun pelan
+        if (t > embusanBerikut) {
+            const u = t - embusanBerikut;
+            embusan = u < 1.6 ? Math.sin((u / 1.6) * (Math.PI / 2)) : Math.max(0, 1 - (u - 1.6) / 2.4);
+            if (u > 4) {
+                embusan = 0;
+                embusanBerikut = t + 14 + Math.random() * 12;
+            }
+            if (u < 0.05) for (let i = 0; i < 3; i++) setTimeout(jatuhkanDaun, i * 380);
+        }
+        const dasar = 0.62 * Math.sin(t * 0.55) + 0.28 * Math.sin(t * 1.27 + 1.3) + 0.1 * Math.sin(t * 2.9 + 0.4);
+        const sudut = dasar * (0.9 + embusan * 1.7) + embusan * 0.9; // derajat
+        const desir = Math.sin(t * 2.3) * (0.6 + embusan * 1.2);
+
+        goyang.style.transform = `skewX(${sudut.toFixed(3)}deg)`;
+        mahkota.style.transform = `translateX(${(desir + sudut * 1.1).toFixed(2)}px) rotate(${(sudut * 0.35).toFixed(3)}deg)`;
+        bayangJatuh.style.transform = `skewX(${(-52 - sudut * 2.4).toFixed(2)}deg) scaleY(.2)`;
+        bayangDasar.style.transform = `translateX(${(-sudut * 3).toFixed(2)}px) scaleX(${(1 + Math.abs(sudut) * 0.02).toFixed(3)})`;
+
+        for (const [kode, info] of simpul) {
+            if (kode === 'aku') continue;
+            const ayun = -sudut * 2.4 * info.panjang + Math.sin(t * 1.6 + info.fase) * (1 + embusan * 2.5);
+            const naik = Math.sin(t * 1.1 + info.fase) * 1.5;
+            info.el.style.transform = `translate(-50%, ${naik.toFixed(2)}px) skewX(${(-sudut).toFixed(3)}deg) rotate(${ayun.toFixed(2)}deg)`;
+        }
+        rafId = jalan && terlihat && !document.hidden ? requestAnimationFrame(langkahAngin) : null;
+    }
+
+    function mulai() {
+        if (kurangiGerak() || rafId) return;
+        rafId = requestAnimationFrame(langkahAngin);
+    }
+
+    // daun jatuh (maks 7 sekaligus)
+    let jumlahDaun = 0;
+    function jatuhkanDaun() {
+        if (kurangiGerak() || document.hidden || !terlihat || jumlahDaun >= 7) return;
+        jumlahDaun++;
+        const lebar = bingkai.clientWidth;
+        const tinggi = bingkai.clientHeight;
+        const x0 = (140 + Math.random() * 510) / LEBAR * lebar;
+        const y0 = (90 + Math.random() * 380) / TINGGI * tinggi;
+        const yAkhir = (0.86 + Math.random() * 0.06) * tinggi;
+        const warna = WARNA_DAUN[Math.floor(Math.random() * WARNA_DAUN.length)];
+        const d = document.createElement('div');
+        d.className = 'daun';
+        d.style.left = `${x0}px`;
+        d.style.top = `${y0}px`;
+        d.innerHTML = `<svg viewBox="0 0 20 20" class="size-full"><path d="M2 18C2 9 8 3 18 2c-1 9-7 16-16 16z" fill="${warna}"/><path d="M2 18 12 8" stroke="#5b3519" stroke-width=".8" opacity=".5"/></svg>`;
+        lapisDaun.appendChild(d);
+        const ayun = 20 + Math.random() * 30;
+        const arah = Math.random() < 0.5 ? -1 : 1;
+        const durasi = 6 + Math.random() * 3;
+        animate(
+            d,
+            {
+                x: [0, arah * ayun, -arah * ayun * 0.4, arah * ayun * 0.8, arah * ayun * 1.4],
+                y: [0, (yAkhir - y0) * 0.25, (yAkhir - y0) * 0.5, (yAkhir - y0) * 0.78, yAkhir - y0],
+                rotate: [0, arah * 70, -arah * 30, arah * 120, arah * 160],
+                opacity: [0, 1, 1, 1, 0.9],
+            },
+            { duration: durasi, ease: 'linear' },
+        )
+            .then(() => animate(d, { opacity: 0 }, { duration: 1.2, delay: 0.6 }))
+            .then(() => {
+                d.remove();
+                jumlahDaun--;
+            });
+    }
+    let tDaun = null;
+    function jadwalDaun() {
+        tDaun = setTimeout(() => {
+            jatuhkanDaun();
+            jadwalDaun();
+        }, 2600 + Math.random() * 3200);
+    }
+
+    // berhenti saat tidak terlihat
+    const io = new IntersectionObserver(([e]) => {
+        terlihat = e.isIntersecting;
+        if (terlihat) mulai();
+    });
+    io.observe(panggung);
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) mulai();
+    });
+
+    // ---------- geser & cubit-perbesar ----------
+    const kam = { x: 0, y: 0, s: 1 };
+    const terapkanKamera = () => (kamera.style.transform = `translate(${kam.x}px, ${kam.y}px) scale(${kam.s})`);
+    const batas = (s) => Math.min(2.2, Math.max(0.85, s));
+    const titik = new Map();
+    let awalCubit = null;
+    let geserAwal = null;
+    let bergeser = false;
+
+    panggung.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        panggung.setPointerCapture(e.pointerId);
+        titik.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        bergeser = false;
+        if (titik.size === 1) geserAwal = { x: e.clientX - kam.x, y: e.clientY - kam.y };
+        if (titik.size === 2) {
+            const [a, b] = [...titik.values()];
+            awalCubit = { jarak: Math.hypot(a.x - b.x, a.y - b.y), s: kam.s };
+        }
+    });
+    panggung.addEventListener('pointermove', (e) => {
+        if (!titik.has(e.pointerId)) return;
+        titik.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (titik.size === 2 && awalCubit) {
+            const [a, b] = [...titik.values()];
+            kam.s = batas(awalCubit.s * (Math.hypot(a.x - b.x, a.y - b.y) / awalCubit.jarak));
+            terapkanKamera();
+        } else if (titik.size === 1 && geserAwal && kam.s > 1) {
+            const nx = e.clientX - geserAwal.x;
+            const ny = e.clientY - geserAwal.y;
+            if (Math.abs(nx - kam.x) + Math.abs(ny - kam.y) > 3) bergeser = true;
+            kam.x = nx;
+            kam.y = ny;
+            terapkanKamera();
+        }
+    });
+    const lepas = (e) => {
+        titik.delete(e.pointerId);
+        if (titik.size < 2) awalCubit = null;
+        if (titik.size === 0 && !bergeser && !e.target.closest('button')) onPilih?.(null);
+    };
+    panggung.addEventListener('pointerup', lepas);
+    panggung.addEventListener('pointercancel', lepas);
+    panggung.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        kam.s = batas(kam.s * (e.deltaY < 0 ? 1.08 : 0.93));
+        if (kam.s <= 1) Object.assign(kam, { x: 0, y: 0 });
+        terapkanKamera();
+    }, { passive: false });
+    panggung.addEventListener('dblclick', () => {
+        Object.assign(kam, { x: 0, y: 0, s: 1 });
+        animate(kamera, { transform: 'translate(0px, 0px) scale(1)' }, PEGAS.lembut);
+    });
+
+    // mulai
+    render();
+    mulai();
+    jadwalDaun();
+    setTimeout(jatuhkanDaun, 900);
+
+    return {
+        setAnggota(list) {
+            anggota = list.filter((k) => POS[k]);
+            if (hantu && anggota.includes(hantu)) hantu = null;
+            render();
+        },
+        /** tampilkan simpul hantu dan nyalakan jalurnya (pohon belum berubah) */
+        pratinjau(kode) {
+            hantu = anggota.includes(kode) ? null : kode;
+            render();
+            setTimeout(() => nyalakanJalur(kode), hantu ? 700 : 0);
+        },
+        hapusPratinjau() {
+            if (!hantu) return;
+            hantu = null;
+            render();
+        },
+        /** hantu menjadi padat + percikan emas */
+        simpan(kode) {
+            hantu = null;
+            if (!anggota.includes(kode)) anggota = [...anggota, kode];
+            render();
+            const info = simpul.get(kode);
+            if (info) {
+                info.garis.style.strokeDasharray = 'none';
+                const papan = info.el.querySelector('.simpul-papan');
+                animate(papan, { scale: [1, 1.25, 1] }, PEGAS.kenyal);
+                percikDari(papan, 10);
+            }
+            return info?.el.querySelector('.simpul-papan');
+        },
+        sorot,
+        elemen: (kode) => simpul.get(kode)?.el.querySelector('.simpul-papan'),
+        ukurUlang() {
+            Object.assign(kam, { x: 0, y: 0, s: 1 });
+            terapkanKamera();
+        },
+        hentikan() {
+            jalan = false;
+            clearTimeout(tDaun);
+            io.disconnect();
+        },
+    };
+}
