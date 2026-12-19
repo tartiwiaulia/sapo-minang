@@ -12,18 +12,23 @@
 @endphp
 
 @section('isi')
-<div class="mx-auto w-full max-w-3xl px-4 py-8 md:py-12">
+<div class="mx-auto w-full max-w-3xl px-4 py-8 md:py-12" x-data="kesehatan()" x-init="cek()">
     <h1 class="font-display text-4xl font-semibold">Mode Demo</h1>
     <p class="mt-2 text-arang/70">Untuk presentasi: cek status layanan dan pakai 5 pertanyaan yang sudah disiapkan.</p>
 
     <div class="mt-6 flex flex-wrap gap-2">
-        @foreach ($layanan as $l)
+        <template x-for="l in daftar" :key="l.nama">
             <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-suku/30">
-                <span class="size-2 rounded-full bg-suku"></span>{{ $l }}: ok <span class="font-normal text-arang/45">(contoh)</span>
+                <span class="size-2 rounded-full" :class="l.ok ? 'bg-suku' : 'bg-merah'"></span>
+                <span x-text="l.nama + ': ' + (l.ok ? 'ok' : 'tidak tersedia')"></span>
             </span>
-        @endforeach
+        </template>
     </div>
-    <p class="mt-2 text-xs text-arang/50">Status ini masih contoh. Nanti diambil dari GET /kesehatan layanan AI.</p>
+    <p class="mt-2 text-xs text-arang/50">
+        <span x-show="!dimuat">Memeriksa layanan…</span>
+        <span x-show="dimuat && semuaOk" class="text-suku">Semua layanan AI siap.</span>
+        <span x-show="dimuat && !semuaOk" class="text-merah" x-text="galat || 'Sebagian layanan belum siap — halaman Tanya akan memakai jawaban contoh.'"></span>
+    </p>
 
     <ol class="mt-8 space-y-3">
         @foreach ($contoh as $tanya => $hasil)

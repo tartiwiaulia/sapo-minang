@@ -126,7 +126,7 @@
                 <button type="button" x-show="diterapkan" x-on:click="pakaiKalimat(kalimatBaru(), p.penerima_kode)" class="tombol tombol-utama text-sm">Pakai kalimat ini</button>
                 <button type="button" x-on:click="pakaiKalimat(p.teks, p.penerima_kode)" class="tombol tombol-garis text-sm">Tulis ulang</button>
             </div>
-            <p class="mt-3 text-[11px] text-arang/45">Meter dan skor kesopanan masih contoh (aturan kata), belum dari model AI 3. Aturan penerima ke gaya masih usulan.</p>
+            <p class="mt-3 text-[11px] text-arang/45">Nada dinilai model AI 3 (NusaBERT + TF-IDF). Aturan penerima ke gaya masih usulan.</p>
         </article>
     </div>
 </div>
