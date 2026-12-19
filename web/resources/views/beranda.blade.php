@@ -75,9 +75,9 @@
 
             <div class="relative h-[24rem] sm:h-[30rem] md:h-[35rem]">
                 {{-- latar belakang kiri: Jam Gadang bertumpu di balik bukit depan --}}
-                <img data-kedalaman="0.6" src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="absolute bottom-[13%] left-[2%] z-0 w-[18%] opacity-85 drop-shadow-[0_12px_16px_rgba(40,50,20,.18)]">
+                <img data-kedalaman="0.6" src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="absolute bottom-[14%] left-[0%] z-0 w-[16%] opacity-85 drop-shadow-[0_12px_16px_rgba(40,50,20,.18)]">
                 {{-- tengah-kanan: Rumah Gadang --}}
-                <div data-kedalaman="1" class="absolute bottom-3 right-[-4%] z-[1] w-[66%] md:right-[-6%]">
+                <div data-kedalaman="1" class="absolute bottom-2 right-[-4%] z-[1] w-[62%] md:right-[-6%]">
                     <div class="relative">
                         <span class="gonjong-nyala absolute left-[8%] top-[0%] size-[18%] rounded-full" aria-hidden="true"></span>
                         <span class="gonjong-nyala absolute left-[33%] top-[5%] size-[16%] rounded-full" style="animation-delay: -1.6s" aria-hidden="true"></span>
@@ -85,7 +85,7 @@
                     </div>
                 </div>
                 {{-- depan kiri: Etek menempel ke tepi bawah (ombak menutup potongan bawahnya) --}}
-                <div class="absolute -bottom-6 left-[12%] z-10 w-[40%] sm:-bottom-8 md:left-[10%]">
+                <div class="absolute -bottom-10 left-[12%] z-10 w-[40%] sm:-bottom-12 md:left-[10%]">
                     <x-etek teks="Mau manggil siapa hari ini?" :bayang="false" />
                 </div>
             </div>
