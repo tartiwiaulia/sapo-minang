@@ -1317,11 +1317,80 @@ html.jeda *::after {
 }
 .panel-komik .balon-etek,
 .panel-komik .balon-tamu { animation: balon-masuk 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s; transform-origin: left bottom; }
-.panel-komik .balon-tamu { animation-delay: 0.85s; transform-origin: right bottom; }
+.panel-komik .balon-tamu { animation-delay: 0.85s; transform-origin: center bottom; }
 @keyframes tokoh-masuk { from { opacity: 0; transform: translateY(18px) scale(0.9); } to { opacity: 1; transform: none; } }
 @keyframes tamu-masuk { from { opacity: 0; transform: translateX(24px) scale(0.85); } to { opacity: 1; transform: none; } }
 @keyframes balon-masuk { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes bunyi-masuk { from { opacity: 0; transform: rotate(-6deg) scale(0.4); } to { opacity: 1; transform: rotate(-6deg); } }
 @media (prefers-reduced-motion: reduce) {
-    .tokoh-masuk, .tokoh-tamu, .bunyi-komik, .panel-komik .balon-etek, .panel-komik .balon-tamu { animation: none; }
+    .tokoh-masuk, .tokoh-tamu, .bunyi-komik, .panel-komik .balon-etek, .panel-komik .balon-tamu, .panel-komik .balon-etek-atas { animation: none; }
+}
+
+/* adegan dua tokoh: Etek di depan kiri, tamu agak di belakang kanan (lebih kecil, sedikit naik) */
+.adegan-dua {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(2.25rem, 1fr) 6rem;
+    grid-template-areas:
+        'be be bt'
+        'etek . tamu';
+    align-items: end;
+    column-gap: 0.5rem;
+    row-gap: 0.55rem;
+}
+@media (min-width: 640px) {
+    .adegan-dua { grid-template-columns: 7rem minmax(3rem, 1fr) 6.5rem; }
+}
+.adegan-dua .balon-etek-atas { grid-area: be; margin-right: 0.35rem; }
+.adegan-dua .balon-tamu { grid-area: bt; margin-bottom: 0.1rem; }
+.sosok-komik { position: relative; }
+/* bayangan elips tipis di bawah tiap tokoh */
+.sosok-komik::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -3px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(60, 25, 10, 0.3), transparent);
+}
+.sosok-depan { grid-area: etek; z-index: 2; margin: 0 0 -0.25rem -0.25rem; }
+.sosok-belakang {
+    grid-area: tamu;
+    z-index: 1;
+    transform: translateY(-14px) scale(0.85);
+    transform-origin: bottom center;
+    filter: saturate(0.92) brightness(0.98);
+}
+/* balon Etek di atas: ekor mengarah turun ke Etek (kiri bawah) */
+.balon-etek-atas::before,
+.balon-etek-atas::after {
+    content: '';
+    position: absolute;
+    border-style: solid;
+}
+.balon-etek-atas::before {
+    left: 2.4rem;
+    bottom: -14px;
+    border-width: 14px 12px 0 0;
+    border-color: #1a1512 transparent transparent transparent;
+}
+.balon-etek-atas::after {
+    left: calc(2.4rem + 2.5px);
+    bottom: -9px;
+    border-width: 9.5px 8px 0 0;
+    border-color: #fff transparent transparent transparent;
+}
+.panel-komik .balon-etek-atas { animation: balon-masuk 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s; transform-origin: 2.4rem bottom; }
+/* balon tamu: isi ekor berwarna sama dengan balon */
+.balon-tamu::before {
+    content: '';
+    position: absolute;
+    right: 50%;
+    margin-right: -3.5px;
+    bottom: -5.5px;
+    z-index: 1;
+    border-width: 6px 3.5px 0 3.5px;
+    border-style: solid;
+    border-color: #fff6dc transparent transparent transparent;
 }

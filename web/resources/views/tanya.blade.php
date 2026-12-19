@@ -62,16 +62,27 @@
                     <template x-if="p.peran === 'ai'">
                         <div class="panel-komik" x-data="{ a: adegan(p) }">
                             <span class="bunyi-komik -top-3 left-24" x-text="a.bunyi"></span>
-                            <div class="flex items-end gap-1">
-                                <img :src="a.mimik" alt="" class="tokoh-masuk -mb-1 -ml-1 w-24 shrink-0 self-end sm:w-28" width="112" height="150">
-                                <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
-                                <template x-if="a.tamu">
-                                    <div class="flex w-24 shrink-0 flex-col items-center self-end sm:w-28">
-                                        <p class="balon-komik balon-tamu mb-2.5 w-full !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
-                                        <img :src="a.tamu.img" alt="" class="tokoh-tamu -mb-1 w-20 sm:w-24" width="96" height="120">
+                            {{-- satu tokoh: balon di samping. Dua tokoh: Etek di depan kiri, tamu agak di belakang kanan, balon di atas masing-masing. --}}
+                            <template x-if="!a.tamu">
+                                <div class="flex items-end gap-1">
+                                    <div class="sosok-komik -mb-1 -ml-1 w-24 shrink-0 self-end sm:w-28">
+                                        <img :src="a.mimik" :alt="a.penerima ? 'Reaksi ' + p.penerima_sapaan : ''" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
                                     </div>
-                                </template>
-                            </div>
+                                    <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
+                                </div>
+                            </template>
+                            <template x-if="a.tamu">
+                                <div class="adegan-dua">
+                                    <p class="balon-komik balon-etek-atas text-[15px] font-medium" x-text="a.ucapan"></p>
+                                    <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
+                                    <div class="sosok-komik sosok-depan">
+                                        <img :src="a.mimik" alt="" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
+                                    </div>
+                                    <div class="sosok-komik sosok-belakang">
+                                        <img :src="a.tamu.img" alt="" class="tokoh-tamu relative z-[1] w-full" width="96" height="120">
+                                    </div>
+                                </div>
+                            </template>
                             <div class="relative flex max-w-full pt-3">
                             <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
                             <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>

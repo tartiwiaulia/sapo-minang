@@ -300,7 +300,81 @@ const CIRI = {
 };
 
 const GANTI_DIRI = ['den', 'aden', 'aku', 'gue', 'gw'];
-const GANTI_KAMU = ['ang', 'waang', 'kau', 'lu', 'kamu'];
+const GANTI_KAMU = ['ang', 'waang', 'kau', 'lu', 'lo', 'elu', 'kamu'];
+
+// ---------- penilai susunan kata (kesopanan) ----------
+// [Usulan] aturan sederhana; bobot dan daftar kata belum dicek penutur asli.
+const KATA_KASAR = ['anjir', 'anjay', 'anjing', 'bego', 'goblok', 'goblog', 'tolol', 'bangsat', 'sialan', 'kampret', 'bodoh', 'brengsek', 'bajingan', 'jancok', 'kurang ajar', 'babi', 'setan', 'tai', 'pantek', 'kalera', 'bangkek'];
+const PANGGIL_KASAR = ['woi', 'woy', 'oi', 'oy', 'heh', 'hoi', 'hei'];
+const PARTIKEL_KETUS = ['dong', 'sih', 'deh', 'buruan', 'cepetan', 'buru-buru', 'cepat-cepat'];
+const KATA_MINTA = /\b(?:minta|kirim\w*|beli\w*|bantu\w*|ambil\w*|transfer\w*|pinjam\w*|pinjem\w*|kasih|antar\w*|jemput\w*|bawa\w*|tolong)\b/i;
+const KATA_HALUS = /\b(?:tolong|mohon|kok buliah|boleh|bisakah|bisa kah|kalau tidak keberatan|izin|minta tolong)\b/i;
+const SAPAAN_UMUM = ['amak', 'mak', 'apak', 'pak', 'abak', 'etek', 'tek', 'mamak', 'mak etek', 'uda', 'da', 'uni', 'ni', 'nyiak', 'inyiak', 'uwo', 'mak tuo', 'pak tuo', 'pak etek', 'bu', 'ibu', 'ayah', 'om', 'tante', 'mintuo', 'diak', 'nak'];
+const re = (w) => new RegExp(`(?<![\\w-])${w.replace(/-/g, '\\-')}(?![\\w-])`, 'i');
+const kapital = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+function nilaiKesopanan(teks, penerimaKode, seharusnya, sapaan) {
+    const t = teks.toLowerCase();
+    const keTua = seharusnya === 'mandaki' || seharusnya === 'malereang';
+    const keTeman = penerimaKode === 'teman';
+    const temuan = [];
+    let potong = 0;
+    const catat = (kata, alasan, ke, kurang) => {
+        temuan.push({ kata, alasan, ke, kurang });
+        potong += kurang;
+    };
+
+    for (const w of KATA_KASAR) if (re(w).test(t)) catat(w, 'Kata kasar, sebaiknya dihapus.', '', 35);
+    for (const w of PANGGIL_KASAR) if (re(w).test(t)) catat(w, keTeman ? 'Panggilan ini terdengar membentak.' : 'Panggilan kasar untuk keluarga.', '', keTeman ? 10 : 25);
+    if (!keTeman) for (const w of PARTIKEL_KETUS) if (re(w).test(t)) catat(w, 'Terdengar ketus atau memerintah.', '', 10);
+    if (keTua) {
+        for (const w of GANTI_DIRI) if (re(w).test(t)) catat(w, `Ke ${sapaan}, sebut dirimu "ambo".`, 'ambo', 15);
+        for (const w of GANTI_KAMU) if (re(w).test(t)) catat(w, `Ke ${sapaan}, ganti "${w}" dengan sapaannya.`, sapaan, 15);
+    }
+    const minta = KATA_MINTA.test(t);
+    const halus = KATA_HALUS.test(t);
+    if (!keTeman && minta && !halus) catat(null, 'Permintaan tanpa "tolong", "mohon", atau "kok buliah".', null, 15);
+    const semuaSapaan = [...(HUBUNGAN[penerimaKode]?.sapaan ?? []).map((s) => s.toLowerCase()), ...SAPAAN_UMUM];
+    if (!keTeman && seharusnya !== 'manurun' && !semuaSapaan.some((s) => re(s).test(t))) catat(null, `Belum menyebut sapaan "${sapaan}".`, null, 10);
+    const huruf = teks.replace(/[^a-zA-Z]/g, '');
+    if ((huruf.length >= 6 && huruf.replace(/[^A-Z]/g, '').length / huruf.length > 0.7) || /!{2,}/.test(teks)) catat(null, 'HURUF BESAR atau "!!" terasa seperti berteriak.', null, 15);
+
+    const skor = Math.max(0, 100 - potong);
+    const tingkat = skor >= 75 ? 'sopan' : skor >= 45 ? 'kurang' : 'tidak';
+    return { skor, tingkat, temuan, perbaikan: susunPerbaikan(teks, temuan, seharusnya, sapaan, minta, keTeman, penerimaKode) };
+}
+
+/** susun ulang kalimat: buang kata kasar/ketus, ganti kata ganti, lalu bungkus dengan templat per gaya */
+function susunPerbaikan(teks, temuan, gaya, sapaan, minta, keTeman, penerimaKode) {
+    let inti = ` ${teks} `;
+    inti = inti.replace(/assalamu'?alaikum\w*|terima ?kasih\w*|makasih\w*|tarimo ?kasih\w*|thanks|thx/gi, ' ');
+    for (const f of temuan) if (f.kata) inti = inti.replace(new RegExp(re(f.kata).source, 'gi'), f.ke ?? '');
+    // sapaan di awal kalimat dibuang dulu, nanti dipasang lagi oleh templat
+    const semuaSapaan = [...(HUBUNGAN[penerimaKode]?.sapaan ?? []), ...SAPAAN_UMUM].sort((a, b) => b.length - a.length);
+    inti = inti.replace(/[!?.]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[,\s]+/, '');
+    for (let i = 0; i < 2; i++) for (const s of semuaSapaan) inti = inti.replace(new RegExp(`^${s}(?![\\w-])[,\\s]*`, 'i'), '');
+    inti = inti
+        .replace(/\b(\w+?)in\b/g, (m, akar) => (/^(kirim|beli|ambil|bantu|antar|jemput|bawa|ajar|bikin|cari|bukak|buka)$/.test(akar) ? (akar === 'bantu' ? 'bantu' : `${akar}kan`) : m))
+        .replace(/\bpinjem\b/gi, 'pinjam')
+        .replace(/(?:[,\s]+(?:ya|yo|yah|yaa|ok|oke|deh|dong))+\s*$/i, '')
+        .replace(/\s+,/g, ',').replace(/,\s*,+/g, ',').replace(/\s+/g, ' ').replace(/^[,\s]+|[,\s]+$/g, '');
+    if (!inti) return null;
+    if (inti === inti.toUpperCase()) inti = inti.toLowerCase(); // jangan berteriak
+    const Sapaan = kapital(sapaan);
+    const perlu = minta && !KATA_HALUS.test(inti);
+    if (perlu && !/\bambo\b/i.test(inti)) inti = gaya === 'mandata' || keTeman ? `tolong ${inti.replace(/^minta\s+/i, '')}` : `ambo minta tolong ${inti.replace(/^minta\s+/i, '')}`;
+    if (keTeman) return `${kapital(inti)}, yo.`;
+    switch (gaya) {
+        case 'manurun':
+            return `Nak, ${inti}, yo. Tarimo kasih.`;
+        case 'mandata':
+            return `${Sapaan}, ${inti}, yo.`;
+        case 'malereang':
+            return `Maaf, ${Sapaan}. Kok buliah, barangkali ${inti}. Tarimo kasih banyak, ${Sapaan}.`;
+        default:
+            return `Assalamualaikum, ${Sapaan}. ${perlu ? `Kok buliah, ${inti}` : kapital(inti)}. Tarimo kasih, ${Sapaan}.`;
+    }
+}
 
 export async function nilaiNada(teks, penerimaKode) {
     await tunda(JEDA());
@@ -318,11 +392,9 @@ export async function nilaiNada(teks, penerimaKode) {
     const cocok = label === seharusnya;
     const yakin = skor[label] >= 0.4;
 
-    const kata_diganti = [];
-    if (seharusnya === 'mandaki' || seharusnya === 'malereang') {
-        for (const w of GANTI_DIRI) if (new RegExp(`\\b${w}\\b`).test(t)) kata_diganti.push({ dari: w, ke: 'ambo' });
-        for (const w of GANTI_KAMU) if (new RegExp(`\\b${w}\\b`).test(t)) kata_diganti.push({ dari: w, ke: sapaan });
-    }
+    const kesopanan = nilaiKesopanan(teks, penerimaKode, seharusnya, sapaan);
+    // kata yang ditandai di kalimat: dari temuan kesopanan (ke '' = dihapus)
+    const kata_diganti = kesopanan.temuan.filter((f) => f.kata).map((f) => ({ dari: f.kata, ke: f.ke }));
 
     const SARAN = {
         mandaki: `Untuk ${sapaan}, pakai gaya mandaki: sebut "${sapaan}" sebagai pengganti "kamu", pakai "ambo", dan sampaikan sambil minta izin atau memohon.`,
@@ -340,8 +412,9 @@ export async function nilaiNada(teks, penerimaKode) {
         label_seharusnya: seharusnya,
         cocok,
         yakin,
-        saran: cocok ? `Nadanya sudah pas untuk ${sapaan}.` : SARAN[seharusnya],
+        saran: cocok ? (kesopanan.tingkat === 'sopan' ? `Nadanya sudah pas untuk ${sapaan}.` : `Gayanya sudah pas untuk ${sapaan}, tapi susunan katanya masih perlu dirapikan.`) : SARAN[seharusnya],
         kata_diganti,
+        kesopanan,
         teks,
         meta: { mode: 'contoh' },
     };

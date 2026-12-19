@@ -24,20 +24,71 @@ const idBaru = () => ++nomor;
 // ---------- panel komik: mimik Etek, balon kata, dan tokoh tamu ----------
 // Kalimat Minang di balon sengaja pendek; belum dicek penutur asli.
 const IMG = (n) => `/img/komik/${n}.webp`;
+// kode hubungan -> nama tokoh (berkas: tokoh-<nama>.webp, reaksi: <nama>-senang/-tersinggung.webp)
+// saudara_pr_ibu = Etek sendiri, jadi tidak ada tokoh tamu.
 const TOKOH_TAMU = {
-    ibu: 'tokoh-amak',
-    ayah: 'tokoh-apak',
-    saudara_lk_ibu: 'tokoh-mamak',
-    suami_saudara_pr_ibu: 'tokoh-paketek',
-    suami_saudara_pr_ayah: 'tokoh-paketek',
-    saudara_lk_ayah: 'tokoh-paketek',
-    suami_saudara_pr: 'tokoh-paketek',
-    saudara_lk: 'tokoh-paketek',
-    nenek_ibu: 'tokoh-uwo',
-    nenek_ayah: 'tokoh-uwo',
-    kakek_ibu: 'tokoh-inyiak',
-    kakek_ayah: 'tokoh-inyiak',
+    ibu: 'amak',
+    ayah: 'apak',
+    saudara_lk_ibu: 'mamak',
+    suami_saudara_pr_ibu: 'paketek',
+    istri_saudara_lk_ibu: 'mintuo',
+    saudara_pr_ayah: 'maktuo',
+    saudara_lk_ayah: 'paktuo',
+    suami_saudara_pr_ayah: 'paketek',
+    nenek_ibu: 'uwo',
+    kakek_ibu: 'inyiak',
+    nenek_ayah: 'uwo',
+    kakek_ayah: 'inyiak',
+    saudara_lk: 'uda',
+    saudara_pr: 'uni',
+    anak_saudara_pr: 'kamanakan',
+    anak_saudara_lk: 'anakpisang',
+    suami_saudara_pr: 'sumando',
+    istri_saudara_lk: 'uniipar',
+    anak_saudara_lk_ibu: 'sepupulk',
+    anak_saudara_pr_ibu: 'sepupupr',
+    anak_saudara_pr_ayah: 'sepupulk',
 };
+// tokoh yang sudah punya gambar reaksi senang/tersinggung
+const ADA_REAKSI = new Set(['etek', 'amak', 'apak', 'mamak', 'uwo', 'inyiak', 'paketek', 'mintuo', 'maktuo', 'paktuo', 'etekbako', 'uda', 'uni']);
+
+// balon reaksi penerima di "Coba sapa dia", dibedakan menurut gaya yang seharusnya (belum dicek penutur asli)
+const UCAPAN_REAKSI = {
+    senang: {
+        mandaki: 'Iyo nak, elok bana caro bahasamu.',
+        malereang: 'Ondeh, santun bana. Sanang hati mandanga.',
+        mandata: 'Iyo, rancak! Lah paham ambo.',
+        manurun: 'Iyo, tarimo kasih yo!',
+    },
+    tersinggung: {
+        mandaki: 'Eh, baitu caro mangecek ka urang tuo?',
+        malereang: 'Hmm… kurang elok caro mangecek tu.',
+        mandata: 'Eh, kasar bana kato-kato tu.',
+        manurun: 'Kok bantuak itu mangecek ka ambo?',
+    },
+};
+
+function adeganNada(p) {
+    const s = p.kesopanan;
+    const senang = p.cocok && (!s || s.tingkat === 'sopan');
+    const reaksi = senang ? 'senang' : 'tersinggung';
+    const gaya = p.label_seharusnya ?? 'mandaki';
+    // teman sebaya atau etek pihak ibu: Etek sendiri yang bereaksi
+    if (p.penerima_kode === 'teman') {
+        return senang
+            ? { mimik: IMG('etek-senang'), bunyi: 'Rancak!', ucapan: 'Nadanyo pas untuak kawanmu.', tamu: null }
+            : { mimik: IMG('etek-tersinggung'), bunyi: 'Waduh…', ucapan: 'Ka kawan pun, kato kasar tu indak elok. Caliak sarannyo.', tamu: null };
+    }
+    const nama = p.penerima_kode === 'saudara_pr_ibu' ? 'etek' : TOKOH_TAMU[p.penerima_kode];
+    const img = !nama ? IMG(senang ? 'etek-senang' : 'etek-tersinggung') : ADA_REAKSI.has(nama) ? IMG(`${nama}-${reaksi}`) : IMG(`tokoh-${nama}`);
+    return {
+        mimik: img,
+        penerima: true,
+        bunyi: senang ? 'Sanang!' : 'Hmph!',
+        ucapan: `${p.penerima_sapaan}: "${UCAPAN_REAKSI[reaksi][gaya]}"`,
+        tamu: null,
+    };
+}
 
 export function adeganKomik(p) {
     const k = p.kartu?.depan ?? {};
@@ -48,7 +99,7 @@ export function adeganKomik(p) {
                 mimik: IMG('etek-tunjuk'),
                 bunyi: 'Ndeh!',
                 ucapan: sendiri ? `Itu ambo! Saudara perempuan ibumu dipanggil ${k.sapaan}.` : `Itu ${k.sapaan} namonyo!`,
-                tamu: TOKOH_TAMU[p.kode_hubungan] ? { img: IMG(TOKOH_TAMU[p.kode_hubungan]), ucapan: `Iyo, ambo ${k.sapaan}-mu!` } : null,
+                tamu: TOKOH_TAMU[p.kode_hubungan] ? { img: IMG(`tokoh-${TOKOH_TAMU[p.kode_hubungan]}`), ucapan: `Iyo, ambo ${k.sapaan}-mu!` } : null,
             };
         }
         case 'tanya_balik':
@@ -58,9 +109,7 @@ export function adeganKomik(p) {
                 ? { mimik: IMG('etek-jelaskan'), bunyi: 'Oo…', ucapan: 'Iko caritonyo. Balik kartunya untuk baca lengkap.', tamu: null }
                 : { mimik: IMG('etek-maaf'), bunyi: 'Maaf…', ucapan: 'Alun ado sumbernyo. Etek indak namuah manebak.', tamu: null };
         case 'nada':
-            return p.cocok
-                ? { mimik: IMG('etek-kaget'), bunyi: 'Rancak!', ucapan: `Nadanyo pas untuak ${p.penerima_sapaan}.`, tamu: null }
-                : { mimik: IMG('etek-sedih'), bunyi: 'Waduh…', ucapan: `Agak kurang pas untuak ${p.penerima_sapaan}. Caliak sarannyo.`, tamu: null };
+            return adeganNada(p);
         default:
             return { mimik: IMG('etek-maaf'), bunyi: 'Maaf yo', ucapan: 'Etek cuma tahu soal keluarga jo adat Minang.', tamu: null };
     }
@@ -422,7 +471,7 @@ export function meterNada(p) {
             for (const m of p.teks.matchAll(pola)) {
                 if (m.index > akhir) hasil.push({ teks: p.teks.slice(akhir, m.index) });
                 const g = p.kata_diganti.find((k) => k.dari.toLowerCase() === m[0].toLowerCase());
-                hasil.push({ teks: m[0], baru: g.ke });
+                hasil.push({ teks: m[0], baru: g?.ke ?? '' });
                 akhir = m.index + m[0].length;
             }
             if (akhir < p.teks.length) hasil.push({ teks: p.teks.slice(akhir) });
@@ -432,7 +481,13 @@ export function meterNada(p) {
             this.diterapkan = true;
         },
         kalimatBaru() {
-            return this.tokens().map((t) => t.baru ?? t.teks).join('');
+            return this.tokens()
+                .map((t) => (t.baru !== undefined ? t.baru : t.teks))
+                .join('')
+                .replace(/\s+([,.!?])/g, '$1')
+                .replace(/,\s*,+/g, ',')
+                .replace(/\s+/g, ' ')
+                .replace(/^[,\s]+|[,\s]+$/g, '');
         },
     };
 }

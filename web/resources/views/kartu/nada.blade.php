@@ -64,8 +64,8 @@
             <p class="mt-4 rounded-xl bg-white px-3 py-2.5 text-[15px] leading-relaxed ring-1 ring-arang/10">
                 <template x-for="(t, i) in tokens()" :key="i">
                     <span>
-                        <template x-if="!t.baru"><span x-text="t.teks"></span></template>
-                        <template x-if="t.baru">
+                        <template x-if="t.baru === undefined"><span x-text="t.teks"></span></template>
+                        <template x-if="t.baru !== undefined">
                             <span class="relative inline-grid align-baseline">
                                 <span class="col-start-1 row-start-1 underline decoration-merah decoration-wavy decoration-2 underline-offset-4 transition duration-500"
                                       :class="diterapkan ? '-translate-y-3 opacity-0' : 'animate-pulse'" x-text="t.teks"></span>
@@ -77,12 +77,46 @@
                 </template>
             </p>
             <p class="mt-3 text-sm leading-relaxed text-arang/80" x-text="p.saran"></p>
+
+            {{-- penilaian susunan kata --}}
+            <template x-if="p.kesopanan">
+                <div class="mt-4 rounded-xl bg-white p-3 ring-1 ring-arang/10">
+                    <div class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-arang/55">
+                        <span>Kesopanan susunan kata</span>
+                        <span :class="{ 'text-suku': p.kesopanan.tingkat === 'sopan', 'text-oranye': p.kesopanan.tingkat === 'kurang', 'text-merah': p.kesopanan.tingkat === 'tidak' }"
+                              x-text="p.kesopanan.skor + '/100 · ' + ({ sopan: 'Sopan', kurang: 'Kurang sopan', tidak: 'Tidak sopan' })[p.kesopanan.tingkat]"></span>
+                    </div>
+                    <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-arang/10">
+                        <div class="h-full rounded-full transition-[width] duration-1000 ease-out"
+                             :class="{ 'bg-suku': p.kesopanan.tingkat === 'sopan', 'bg-oranye': p.kesopanan.tingkat === 'kurang', 'bg-merah': p.kesopanan.tingkat === 'tidak' }"
+                             x-data="{ w: 0 }" x-init="setTimeout(() => (w = p.kesopanan.skor), 300)" :style="`width: ${w}%`"></div>
+                    </div>
+                    <ul x-show="p.kesopanan.temuan.length" class="mt-3 space-y-1.5 text-sm">
+                        <template x-for="(f, i) in p.kesopanan.temuan" :key="i">
+                            <li class="flex items-start gap-2">
+                                <span class="mt-0.5 shrink-0 rounded bg-merah/10 px-1.5 text-[11px] font-bold text-merah" x-text="'-' + f.kurang"></span>
+                                <span>
+                                    <template x-if="f.kata"><b class="text-marun" x-text="'“' + f.kata + '” '"></b></template>
+                                    <span class="text-arang/75" x-text="f.alasan"></span>
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                    <template x-if="p.kesopanan.perbaikan && (p.kesopanan.temuan.length || !p.cocok)">
+                        <div class="mt-3 rounded-lg border-2 border-dashed border-suku/40 bg-suku/5 p-3">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-suku">Coba begini</p>
+                            <p class="mt-1 text-[15px] font-medium leading-relaxed" x-text="p.kesopanan.perbaikan"></p>
+                            <button type="button" x-on:click="pakaiKalimat(p.kesopanan.perbaikan, p.penerima_kode)" class="tombol tombol-utama mt-2 text-sm">Pakai kalimat ini</button>
+                        </div>
+                    </template>
+                </div>
+            </template>
             <div class="mt-4 flex flex-wrap gap-2">
                 <button type="button" x-show="p.kata_diganti.length && !diterapkan" x-on:click="terapkan()" class="tombol tombol-utama text-sm">Terapkan saran</button>
                 <button type="button" x-show="diterapkan" x-on:click="pakaiKalimat(kalimatBaru(), p.penerima_kode)" class="tombol tombol-utama text-sm">Pakai kalimat ini</button>
                 <button type="button" x-on:click="pakaiKalimat(p.teks, p.penerima_kode)" class="tombol tombol-garis text-sm">Tulis ulang</button>
             </div>
-            <p class="mt-3 text-[11px] text-arang/45">Meter contoh, belum dari model AI 3. Aturan penerima ke gaya masih usulan.</p>
+            <p class="mt-3 text-[11px] text-arang/45">Meter dan skor kesopanan masih contoh (aturan kata), belum dari model AI 3. Aturan penerima ke gaya masih usulan.</p>
         </article>
     </div>
 </div>
