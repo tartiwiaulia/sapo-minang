@@ -37,11 +37,11 @@
 
     {{-- bilah atas --}}
     <header class="vt-kepala sticky top-0 z-40 bg-krem/80 shadow-[0_1px_0_rgba(155,28,28,.06),0_8px_24px_-18px_rgba(90,40,10,.35)] backdrop-blur-xl">
-        <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
+        <div class="mx-auto flex h-[4.5rem] max-w-[1600px] items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
             <a href="{{ route('beranda') }}" class="group shrink-0 transition duration-300 hover:opacity-90" aria-label="SapoMinang, ke beranda">
                 <x-merek />
             </a>
-            <nav class="menu-pil relative ml-auto hidden items-center rounded-full bg-white/70 p-1 shadow-sm ring-1 ring-arang/[.07] md:flex" aria-label="Utama" data-aktif="{{ $aktif === false ? -1 : $aktif }}">
+            <nav class="menu-pil relative hidden items-center rounded-full bg-white/75 p-1 shadow-sm ring-1 ring-arang/[.07] md:flex" aria-label="Utama" data-aktif="{{ $aktif === false ? -1 : $aktif }}">
                 <span class="menu-pil-aktif" aria-hidden="true"></span>
                 @foreach ($menu as $i => $m)
                     <a href="{{ route($m['rute']) }}" data-indeks="{{ $i }}"
@@ -52,7 +52,7 @@
                     </a>
                 @endforeach
             </nav>
-            <div class="ml-auto flex items-center gap-2 md:ml-3" x-data>
+            <div class="flex items-center gap-2.5" x-data>
                 <a href="{{ $pengguna ? route('profil') : route('main') }}" class="flex items-center gap-2 rounded-full bg-white/80 py-1 pl-1 pr-3 text-xs font-semibold shadow-sm ring-1 ring-emas/30 transition duration-300 hover:bg-white" aria-label="Level dan XP">
                     <span class="grid size-7 place-items-center rounded-full bg-gradient-to-br from-merah to-marun font-display text-sm text-krem" x-text="$store.akun.level"></span>
                     <span class="hidden tabular-nums sm:inline"><span x-text="$store.akun.xp"></span>/<span x-text="$store.akun.xpLevelIni"></span> XP</span>
