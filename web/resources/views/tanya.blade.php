@@ -33,18 +33,39 @@
                 <div class="grid gap-2.5 sm:grid-cols-2">
                     <template x-for="(s, i) in SARAN" :key="s.teks">
                         <button type="button" x-on:click="pilihChip(s.teks, $el)"
-                                class="group flex items-center gap-3 rounded-2xl bg-white/90 p-3 text-left shadow-sm ring-1 ring-emas/25 transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 hover:shadow-md hover:ring-emas/60"
+                                class="group flex items-center gap-3 rounded-2xl border border-marun/12 bg-[#fffaf0] p-3 text-left shadow-[0_2px_0_rgba(26,21,18,0.06)] transition duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 hover:border-emas/70 hover:bg-white hover:shadow-[0_6px_14px_-6px_rgba(122,74,42,0.22)]"
                                 x-init="$el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 200 + i * 90, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })">
-                            <span class="grid size-10 shrink-0 place-items-center rounded-xl transition duration-500 group-hover:scale-110"
-                                  :class="{ jalur: 'bg-suku-muda text-suku', adat: 'bg-[#f3e6d3] text-kayu', tanya: 'bg-emas/20 text-emas-tua', nada: 'bg-merah/10 text-merah' }[s.ikon]">
-                                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path x-show="s.ikon === 'jalur'" d="M6 4v6a4 4 0 0 0 4 4h8M14 10l4 4-4 4"/>
-                                    <path x-show="s.ikon === 'adat'" d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 8h6"/>
-                                    <path x-show="s.ikon === 'tanya'" d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7M12 17h.01"/>
-                                    <path x-show="s.ikon === 'nada'" d="M4 16a8 8 0 0 1 16 0M12 16l4-5"/>
+                            <span class="grid size-10 shrink-0 place-items-center rounded-xl border transition duration-300 group-hover:scale-105"
+                                  :class="{ jalur: 'border-suku/25 bg-suku-muda/70 text-suku', adat: 'border-kayu/25 bg-[#f4e5cf] text-kayu', tanya: 'border-emas-tua/30 bg-emas/15 text-marun', nada: 'border-merah/25 bg-merah/10 text-merah' }[s.ikon]">
+                                {{-- cabang silsilah (jalur) --}}
+                                <svg x-show="s.ikon === 'jalur'" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="6" cy="18" r="2.2" fill="currentColor" fill-opacity=".2"/>
+                                    <circle cx="18" cy="7" r="2.2" fill="currentColor" fill-opacity=".2"/>
+                                    <circle cx="17" cy="17" r="1.8"/>
+                                    <path d="M8 16.8C11.5 15 11.5 9 15.8 7.5M10.5 14.5c1.5 1.5 2.5 2.2 4.7 2.4"/>
+                                </svg>
+                                {{-- atap gonjong tambo (adat) --}}
+                                <svg x-show="s.ikon === 'adat'" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 13c1.6-1.4 2.4-4 2-7.5C7.4 8.2 9.5 9.5 12 9.5s4.6-1.3 7-4c-.4 3.5.4 6.1 2 7.5z" fill="currentColor" fill-opacity=".18"/>
+                                    <path d="M5.5 13v6h13v-6M10 19v-3.5h4V19"/>
+                                </svg>
+                                {{-- dua pilihan ambigu (tanya balik) --}}
+                                <svg x-show="s.ikon === 'tanya'" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 19v-5.5m0 0c0-3-2.8-4.5-6-5m6 5c0-3 2.8-4.5 6-5"/>
+                                    <path d="M8.5 6.5 6 8.5l2 2.2M15.5 6.5 18 8.5l-2 2.2"/>
+                                    <circle cx="12" cy="19.5" r="1.4" fill="currentColor"/>
+                                </svg>
+                                {{-- talempong / getar tutur (nada) --}}
+                                <svg x-show="s.ikon === 'nada'" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="13" r="6" fill="currentColor" fill-opacity=".14"/>
+                                    <circle cx="11" cy="13" r="2.2" fill="currentColor"/>
+                                    <path d="M18.2 7.8a8.5 8.5 0 0 1 1.8 5.2M20.5 5.5a11.5 11.5 0 0 1 2 7.5"/>
                                 </svg>
                             </span>
-                            <span class="min-w-0"><span class="block truncate text-sm font-semibold" x-text="s.teks"></span><span class="block text-xs text-arang/55" x-text="s.ket"></span></span>
+                            <span class="min-w-0">
+                                <span class="block text-sm font-semibold leading-snug text-arang" x-text="s.teks"></span>
+                                <span class="mt-0.5 block text-xs text-arang/55" x-text="s.ket"></span>
+                            </span>
                         </button>
                     </template>
                 </div>
