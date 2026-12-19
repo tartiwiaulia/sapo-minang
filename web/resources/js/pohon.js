@@ -137,7 +137,8 @@ export function buatPohon(ref, { onPilih } = {}) {
 
     // ---------- gambar ----------
     function render({ tumbuhkan = [], tahan = new Set() } = {}) {
-        const target = new Set(['aku', ...anggota, ...jejak, ...(hantu ? [hantu] : [])]);
+        const adaIsi = anggota.length > 0 || jejak.length > 0 || !!hantu;
+        const target = adaIsi ? new Set(['aku', ...anggota, ...jejak, ...(hantu ? [hantu] : [])]) : new Set();
         // hapus yang tidak ada lagi
         for (const [kode, info] of simpul) {
             if (!target.has(kode)) {
@@ -146,8 +147,8 @@ export function buatPohon(ref, { onPilih } = {}) {
                 animate(lepas, { opacity: 0 }, { duration: 0.3 }).then(() => lepas.forEach((n) => n.remove()));
             }
         }
-        // aku
-        if (!simpul.has('aku')) simpul.set('aku', { el: buatElSimpul('aku'), fase: 0 });
+        // aku (hanya tampil kalau pohon sudah mulai terisi atau sedang pratinjau)
+        if (adaIsi && !simpul.has('aku')) simpul.set('aku', { el: buatElSimpul('aku'), fase: 0 });
         // tambah / perbarui
         for (const kode of target) {
             if (kode === 'aku') continue;

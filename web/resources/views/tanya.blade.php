@@ -2,10 +2,12 @@
 
 @section('isi')
 {{-- tinggi dikunci ke layar: hanya riwayat chat yang bergulir, kolom ketik selalu terlihat --}}
-<div x-data="tanya" class="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] min-h-0 md:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+<div x-data="tanya" x-ref="wadah"
+     :style="`--lebar-tanya: ${lebarTanya}%`"
+     class="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1600px] min-h-0 md:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(320px,var(--lebar-tanya,48%))_10px_minmax(320px,1fr)]">
 
     {{-- ================= CHAT ================= --}}
-    <section class="relative flex min-h-0 flex-col lg:border-r lg:border-marun/10" aria-label="Percakapan">
+    <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
         <div class="flex shrink-0 items-center gap-2 bg-emas/10 px-4 py-2 text-xs text-arang/75">
             <span class="relative flex size-2 shrink-0"><span class="absolute inset-0 animate-ping rounded-full bg-emas/70"></span><span class="relative size-2 rounded-full bg-emas"></span></span>
             <span><b>Mode contoh:</b> jawaban dari data contoh, belum dari AI.</span>
@@ -60,36 +62,38 @@
                         </div>
                     </template>
                     <template x-if="p.peran === 'ai'">
-                        <div class="panel-komik" x-data="{ a: adegan(p) }">
-                            <span class="bunyi-komik -top-3 left-24" x-text="a.bunyi"></span>
-                            {{-- satu tokoh: balon di samping. Dua tokoh: Etek di depan kiri, tamu agak di belakang kanan, balon di atas masing-masing. --}}
-                            <template x-if="!a.tamu">
-                                <div class="flex items-end gap-1">
-                                    <div class="sosok-komik -mb-1 -ml-1 w-24 shrink-0 self-end sm:w-28">
-                                        <img :src="a.mimik" :alt="a.penerima ? 'Reaksi ' + p.penerima_sapaan : ''" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
+                        <div class="panel-komik !pb-0" x-data="{ a: adegan(p) }">
+                            <div class="relative flex max-w-full">
+                                <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
+                                <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
+                                <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
+                                <template x-if="p.jenis_kartu === 'nada'">@include('kartu.nada')</template>
+                                <template x-if="p.jenis_kartu === 'tolak'">@include('kartu.tolak')</template>
+                            </div>
+                            {{-- adegan komik di bawah kartu: satu tokoh (balon di samping) atau dua tokoh saling berhadapan --}}
+                            <div class="relative mt-3 pt-2">
+                                <span class="bunyi-komik -top-1 left-24" x-text="a.bunyi"></span>
+                                <template x-if="!a.tamu">
+                                    <div class="flex items-end gap-1.5">
+                                        <div class="sosok-komik -ml-1 w-24 shrink-0 self-end sm:w-28">
+                                            <img :src="a.mimik" :alt="a.penerima ? 'Reaksi ' + p.penerima_sapaan : ''" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
+                                        </div>
+                                        <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
                                     </div>
-                                    <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
-                                </div>
-                            </template>
-                            <template x-if="a.tamu">
-                                <div class="adegan-dua">
-                                    <p class="balon-komik balon-etek-atas text-[15px] font-medium" x-text="a.ucapan"></p>
-                                    <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
-                                    <div class="sosok-komik sosok-depan">
-                                        <img :src="a.mimik" alt="" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
+                                </template>
+                                <template x-if="a.tamu">
+                                    <div class="adegan-dua">
+                                        <p class="balon-komik balon-etek-atas text-[15px] font-medium" x-text="a.ucapan"></p>
+                                        <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
+                                        <div class="sosok-komik sosok-depan">
+                                            <img :src="a.mimik" alt="" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
+                                        </div>
+                                        <div class="sosok-komik sosok-belakang">
+                                            <img :src="a.tamu.img" alt="" class="tokoh-tamu relative z-[1] w-full" width="96" height="120">
+                                        </div>
                                     </div>
-                                    <div class="sosok-komik sosok-belakang">
-                                        <img :src="a.tamu.img" alt="" class="tokoh-tamu relative z-[1] w-full" width="96" height="120">
-                                    </div>
-                                </div>
-                            </template>
-                            <div class="relative flex max-w-full pt-3">
-                            <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
-                            <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
-                            <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
-                            <template x-if="p.jenis_kartu === 'nada'">@include('kartu.nada')</template>
-                            <template x-if="p.jenis_kartu === 'tolak'">@include('kartu.tolak')</template>
-                        </div>
+                                </template>
+                            </div>
                         </div>
                     </template>
                 </div>
@@ -143,6 +147,15 @@
         <span x-show="adaHantu" class="absolute -right-0.5 -top-0.5 size-4 rounded-full border-2 border-krem bg-emas"></span>
     </button>
 
+    {{-- pembagi yang bisa digeser antara chat dan pohon (desktop) --}}
+    <div class="group hidden cursor-col-resize select-none items-center justify-center border-x border-marun/10 bg-krem-tua/50 transition-colors hover:bg-emas/25 lg:flex"
+         x-on:pointerdown="mulaiGeserPembagi($event)"
+         x-on:dblclick="resetPembagi()"
+         role="separator" aria-orientation="vertical" aria-label="Ubah lebar panel tanya dan pohon"
+         title="Seret untuk mengatur lebar · klik dua kali untuk reset">
+        <span class="h-12 w-1 rounded-full bg-marun/25 transition-colors group-hover:bg-marun/70"></span>
+    </div>
+
     {{-- ================= POHON ================= --}}
     <section class="fixed inset-0 z-50 min-h-0 flex-col bg-krem lg:static lg:z-auto lg:flex"
              :class="panelPohon ? 'flex' : 'hidden lg:flex'"
@@ -151,7 +164,7 @@
         <div class="flex shrink-0 items-center gap-3 px-4 py-3 shadow-[0_8px_20px_-18px_rgba(90,40,10,.5)]">
             <div>
                 <h2 class="font-display text-xl font-semibold">Pohon keluargaku</h2>
-                <p class="text-xs text-arang/60"><span x-text="akun.pohon.length + 1"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
+                <p class="text-xs text-arang/60"><span x-text="akun.pohon.length ? akun.pohon.length + 1 : 0"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
             </div>
             <div class="ml-auto flex items-center gap-1">
                 <button type="button" x-on:click="aturUlangPohon()" class="min-h-10 rounded-full px-3 text-xs text-arang/60 transition hover:bg-marun/10 hover:text-arang">Atur ulang</button>
@@ -188,8 +201,8 @@
                         <svg x-ref="svgPohon" class="pohon-garis" viewBox="0 0 789 977" preserveAspectRatio="none" aria-hidden="true">
                             <g data-garis></g>
                         </svg>
-                        <x-atap-gonjong id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
-                        <x-atap-gonjong id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
+                        <x-atap-gonjong x-show="akun.pohon.length || adaHantu" x-transition.opacity id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
+                        <x-atap-gonjong x-show="akun.pohon.length || adaHantu" x-transition.opacity id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
                         <div x-ref="lapisSimpul" class="absolute inset-0 z-[3]"></div>
                     </div>
                     <div x-ref="lapisDaun" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true"></div>

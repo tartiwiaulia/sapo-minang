@@ -373,10 +373,10 @@ html.jeda *::after {
 }
 .garis-dasar {
     fill: none;
-    stroke: rgba(255, 246, 220, 0.85);
-    stroke-width: 3;
+    stroke: rgba(229, 168, 35, 0.88);
+    stroke-width: 2.5;
     stroke-linecap: round;
-    filter: drop-shadow(0 0 2px rgba(90, 50, 20, 0.5));
+    filter: drop-shadow(0 1px 2px rgba(90, 50, 20, 0.35));
 }
 .garis-denyut {
     fill: none;
@@ -922,15 +922,15 @@ html.jeda *::after {
     cursor: grabbing;
 }
 
-/* garis keturunan: seperti sulur emas, bukan garis tipis */
+/* garis keturunan: seperti sulur emas di pratinjau beranda */
 .garis-dasar {
-    stroke: rgba(255, 248, 226, 0.92);
-    stroke-width: 3.5;
+    stroke: rgba(229, 168, 35, 0.9);
+    stroke-width: 2.5;
 }
 .garis-bayangan {
-    stroke: #f0b93a;
-    stroke-dasharray: 2 7;
-    stroke-width: 4;
+    stroke: #ffcf4d;
+    stroke-dasharray: 5 5;
+    stroke-width: 3;
 }
 
 /* ---------- kartu: tombol balik yang jelas ---------- */
@@ -1326,19 +1326,19 @@ html.jeda *::after {
     .tokoh-masuk, .tokoh-tamu, .bunyi-komik, .panel-komik .balon-etek, .panel-komik .balon-tamu, .panel-komik .balon-etek-atas { animation: none; }
 }
 
-/* adegan dua tokoh: Etek di depan kiri, tamu agak di belakang kanan (lebih kecil, sedikit naik) */
+/* adegan dua tokoh: Etek di depan kiri, tamu di kanan agak ke bawah, saling berhadapan */
 .adegan-dua {
     display: grid;
-    grid-template-columns: 6.5rem minmax(2.25rem, 1fr) 6rem;
+    grid-template-columns: 6.5rem minmax(2rem, 1fr) 6rem;
     grid-template-areas:
         'be be bt'
         'etek . tamu';
     align-items: end;
     column-gap: 0.5rem;
-    row-gap: 0.55rem;
+    row-gap: 0.5rem;
 }
 @media (min-width: 640px) {
-    .adegan-dua { grid-template-columns: 7rem minmax(3rem, 1fr) 6.5rem; }
+    .adegan-dua { grid-template-columns: 7rem minmax(2.5rem, 1fr) 6.5rem; }
 }
 .adegan-dua .balon-etek-atas { grid-area: be; margin-right: 0.35rem; }
 .adegan-dua .balon-tamu { grid-area: bt; margin-bottom: 0.1rem; }
@@ -1349,18 +1349,18 @@ html.jeda *::after {
     position: absolute;
     left: 14%;
     right: 14%;
-    bottom: -3px;
-    height: 11px;
+    bottom: 2px;
+    height: 10px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(60, 25, 10, 0.3), transparent);
+    background: radial-gradient(closest-side, rgba(60, 25, 10, 0.25), transparent);
 }
-.sosok-depan { grid-area: etek; z-index: 2; margin: 0 0 -0.25rem -0.25rem; }
+.sosok-depan { grid-area: etek; z-index: 2; margin: 0 0 0 -0.25rem; }
 .sosok-belakang {
     grid-area: tamu;
     z-index: 1;
-    transform: translateY(-14px) scale(0.85);
+    transform: translateY(2px) scale(-0.88, 0.88);
     transform-origin: bottom center;
-    filter: saturate(0.92) brightness(0.98);
+    filter: saturate(0.95) brightness(0.99);
 }
 /* balon Etek di atas: ekor mengarah turun ke Etek (kiri bawah) */
 .balon-etek-atas::before,

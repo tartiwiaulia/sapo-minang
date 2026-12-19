@@ -136,6 +136,7 @@ export function tanya() {
         penerima: '',
         teksSapa: '',
         notifikasi: '',
+        lebarTanya: Math.min(72, Math.max(28, Number(localStorage.getItem('sapominang:lebarTanya')) || 48)),
         get akun() {
             return this.$store.akun;
         },
@@ -162,6 +163,9 @@ export function tanya() {
                     { onPilih: (kode) => (this.dipilih = kode) },
                 );
                 pohon.setAnggota(this.akun.pohon);
+                if (typeof ResizeObserver !== 'undefined' && this.$refs.panggung) {
+                    new ResizeObserver(() => pohon?.ukurUlang()).observe(this.$refs.panggung);
+                }
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);
             });
@@ -322,6 +326,29 @@ export function tanya() {
         bukaPohon() {
             this.panelPohon = true;
             this.$nextTick(() => pohon?.ukurUlang());
+        },
+
+        mulaiGeserPembagi(e) {
+            const wadah = this.$refs.wadah;
+            if (!wadah) return;
+            e.preventDefault();
+            const r = wadah.getBoundingClientRect();
+            const gerak = (ev) => {
+                const persen = Math.min(72, Math.max(28, ((ev.clientX - r.left) / r.width) * 100));
+                this.lebarTanya = Math.round(persen * 10) / 10;
+            };
+            const lepas = () => {
+                window.removeEventListener('pointermove', gerak);
+                window.removeEventListener('pointerup', lepas);
+                localStorage.setItem('sapominang:lebarTanya', String(this.lebarTanya));
+            };
+            window.addEventListener('pointermove', gerak);
+            window.addEventListener('pointerup', lepas);
+        },
+
+        resetPembagi() {
+            this.lebarTanya = 48;
+            localStorage.removeItem('sapominang:lebarTanya');
         },
 
         // ---------- bantuan ----------
