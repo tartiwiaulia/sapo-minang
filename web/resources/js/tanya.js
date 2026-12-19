@@ -83,18 +83,50 @@ const api = {
 let nomor = 0;
 const idBaru = () => ++nomor;
 
-// ---------- riwayat chat (versi sederhana: satu obrolan aktif) ----------
-// Tamu: localStorage. Login: juga disimpan di server (/api/riwayat), jadi muncul lagi di perangkat lain.
-const MAKS_RIWAYAT = 40;
-const KUNCI_CHAT = `sapominang:chat:${document.querySelector('meta[name="pengguna"]')?.content || 'tamu'}`;
+// ---------- riwayat chat: daftar obrolan seperti ChatGPT ----------
+// Login: disimpan di server (/api/riwayat). Tamu: localStorage (hilang kalau data browser dihapus).
+const MAKS_RIWAYAT = 40; // pesan per obrolan
+const MAKS_OBROLAN_TAMU = 20;
+const ID_PENGGUNA = document.querySelector('meta[name="pengguna"]')?.content || 'tamu';
+const KUNCI_OBROLAN = `sapominang:obrolan:${ID_PENGGUNA}`;
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
-function bacaChatLokal() {
-    try {
-        const d = JSON.parse(localStorage.getItem(KUNCI_CHAT) || '[]');
-        return Array.isArray(d) ? d : [];
-    } catch {
+const judulDari = (pesan) => (pesan.find((m) => m.peran === 'user')?.teks || 'Obrolan').slice(0, 115);
+
+const tamuObrolan = {
+    baca() {
+        try {
+            const d = JSON.parse(localStorage.getItem(KUNCI_OBROLAN) || '[]');
+            if (Array.isArray(d) && d.length) return d;
+        } catch {
+            /* rusak: mulai kosong */
+        }
+        // pindahkan format lama (satu obrolan) kalau ada
+        try {
+            const lama = JSON.parse(localStorage.getItem(`sapominang:chat:${ID_PENGGUNA}`) || '[]');
+            localStorage.removeItem(`sapominang:chat:${ID_PENGGUNA}`);
+            if (Array.isArray(lama) && lama.length) return [{ id: `L${Date.now()}`, judul: judulDari(lama), diubah: new Date().toISOString(), pesan: lama }];
+        } catch {
+            /* abaikan */
+        }
         return [];
-    }
+    },
+    tulis(daftar) {
+        try {
+            localStorage.setItem(KUNCI_OBROLAN, JSON.stringify(daftar.slice(0, MAKS_OBROLAN_TAMU)));
+        } catch {
+            /* penuh: abaikan */
+        }
+    },
+};
+
+async function apiRiwayat(metode, url, isi) {
+    const r = await fetch(url, {
+        method: metode,
+        headers: { Accept: 'application/json', ...(isi ? { 'Content-Type': 'application/json' } : {}), 'X-CSRF-TOKEN': csrf() },
+        body: isi ? JSON.stringify(isi) : undefined,
+    });
+    if (!r.ok) throw new Error(`riwayat ${r.status}`);
+    return r.json();
 }
 
 // ---------- panel komik: mimik Etek, balon kata, dan tokoh tamu ----------
@@ -285,6 +317,7 @@ export function tanya() {
                 // user login: pohon disimpan di server (tabel pohon/anggota_pohon)
                 if (this.akun.masuk) this.muatPohonServer().then(() => this.pohonTeman && pohon?.setAnggota(this.pohonTeman));
                 this.muatRiwayat();
+                addEventListener('pagehide', () => this._tundaRiwayat && this.simpanSekarang());
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);
             });
@@ -318,11 +351,17 @@ export function tanya() {
         },
 
         // ---------- riwayat chat ----------
+        daftarObrolan: [], // [{id, judul, diubah}]
+        idObrolan: null, // id obrolan yang sedang dibuka (null = obrolan baru, belum tersimpan)
+        panelRiwayat: false,
+        mauHapus: null,
+        _token: { id: null },
+        _antrian: Promise.resolve(),
+
         /** Pasang pesan tersimpan; status "sudah di pohon" dihitung ulang dari pohon sekarang. */
-        pasangRiwayat(daftar) {
-            if (!Array.isArray(daftar) || !daftar.length || this.pesan.length) return;
+        pasangPesan(daftar) {
             const pohonKu = this.akun.pohon;
-            this.pesan = daftar.slice(-MAKS_RIWAYAT).map((m) => {
+            this.pesan = (Array.isArray(daftar) ? daftar : []).slice(-MAKS_RIWAYAT).map((m) => {
                 const p = { ...m, id: idBaru() };
                 if (p.peran === 'ai' && p.jenis_kartu === 'jalur' && p.kode_hubungan) {
                     const ada = pohonKu.includes(p.kode_hubungan);
@@ -337,57 +376,125 @@ export function tanya() {
             });
         },
 
+        /** Saat halaman dibuka: ambil daftar obrolan dan lanjutkan obrolan terakhir. */
         async muatRiwayat() {
-            this.pasangRiwayat(bacaChatLokal());
-            if (!this.akun.masuk) return;
             try {
-                const r = await fetch('/api/riwayat', { headers: { Accept: 'application/json' } });
-                if (!r.ok) return;
-                const server = await r.json();
-                // server jadi acuan (bisa berasal dari perangkat lain), kecuali user sudah mulai mengetik di sini
-                if (Array.isArray(server) && server.length && !this.memuat) {
-                    const lokalSama = JSON.stringify(bacaChatLokal().map((m) => m.teks)) === JSON.stringify(server.map((m) => m.teks));
-                    if (!lokalSama) {
-                        this.pesan = [];
-                        this.pasangRiwayat(server);
-                    }
+                if (this.akun.masuk) {
+                    this.daftarObrolan = await apiRiwayat('GET', '/api/riwayat');
+                } else {
+                    this.daftarObrolan = tamuObrolan.baca().map(({ id, judul, diubah }) => ({ id, judul, diubah }));
                 }
             } catch {
-                /* offline: tetap pakai salinan lokal */
+                this.daftarObrolan = [];
+            }
+            const terakhir = this.daftarObrolan[0];
+            if (terakhir && !this.pesan.length && !this.memuat) await this.bukaObrolan(terakhir.id, false);
+        },
+
+        async bukaObrolan(id, tutupPanel = true) {
+            if (this.memuat) return;
+            if (tutupPanel) this.panelRiwayat = false;
+            if (id === this.idObrolan && this.pesan.length) return;
+            this.simpanSekarang();
+            let isi = null;
+            try {
+                isi = this.akun.masuk ? (await apiRiwayat('GET', `/api/riwayat/${id}`)).pesan : tamuObrolan.baca().find((o) => o.id === id)?.pesan;
+            } catch {
+                isi = null;
+            }
+            if (!isi) return this.tampilkan('Obrolan itu tidak bisa dibuka.');
+            this.mulaiBersih();
+            this.idObrolan = id;
+            this._token = { id };
+            this.pasangPesan(isi);
+        },
+
+        obrolanBaru() {
+            if (this.memuat) return;
+            this.simpanSekarang();
+            this.mulaiBersih();
+            this.idObrolan = null;
+            this._token = { id: null };
+            this.panelRiwayat = false;
+            this.$nextTick(() => this.$refs.kolom?.focus());
+        },
+
+        mulaiBersih() {
+            this.pesan = [];
+            this.modeSapa = false;
+            this.dipilih = null;
+            this.adaHantu = false;
+            pohon?.hapusPratinjau();
+        },
+
+        async hapusObrolan(id) {
+            if (this.mauHapus !== id) {
+                this.mauHapus = id; // ketuk sekali lagi untuk memastikan
+                setTimeout(() => this.mauHapus === id && (this.mauHapus = null), 3000);
+                return;
+            }
+            this.mauHapus = null;
+            try {
+                if (this.akun.masuk) await apiRiwayat('DELETE', `/api/riwayat/${id}`);
+                else tamuObrolan.tulis(tamuObrolan.baca().filter((o) => o.id !== id));
+            } catch {
+                return this.tampilkan('Gagal menghapus obrolan. Coba lagi.');
+            }
+            this.daftarObrolan = this.daftarObrolan.filter((o) => o.id !== id);
+            if (id === this.idObrolan) {
+                clearTimeout(this._tundaRiwayat);
+                this.mulaiBersih();
+                this.idObrolan = null;
+                this._token = { id: null };
             }
         },
 
         /** Simpan obrolan (ditunda sebentar supaya tidak mengirim terlalu sering). */
         simpanRiwayat() {
             clearTimeout(this._tundaRiwayat);
-            this._tundaRiwayat = setTimeout(() => {
-                const isi = JSON.parse(JSON.stringify(this.pesan.slice(-MAKS_RIWAYAT))).map(({ id, ...m }) => m);
-                try {
-                    localStorage.setItem(KUNCI_CHAT, JSON.stringify(isi));
-                } catch {
-                    /* penyimpanan penuh: abaikan */
-                }
-                if (!this.akun.masuk) return;
-                fetch('/api/riwayat', {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrf() },
-                    body: JSON.stringify({ pesan: isi }),
-                }).catch(() => {});
-            }, 400);
+            this._tundaRiwayat = setTimeout(() => this.simpanSekarang(), 400);
         },
 
-        obrolanBaru() {
-            if (this.memuat) return;
+        /** Simpan sekarang juga. Isi dan obrolannya dicatat saat ini, jadi aman walau user pindah obrolan. */
+        simpanSekarang() {
             clearTimeout(this._tundaRiwayat);
-            this.pesan = [];
-            this.modeSapa = false;
-            this.dipilih = null;
-            this.adaHantu = false;
-            pohon?.hapusPratinjau();
-            localStorage.removeItem(KUNCI_CHAT);
-            if (this.akun.masuk) {
-                fetch('/api/riwayat', { method: 'DELETE', headers: { Accept: 'application/json', 'X-CSRF-TOKEN': csrf() } }).catch(() => {});
+            this._tundaRiwayat = null;
+            if (!this.pesan.length) return;
+            const token = this._token;
+            const pesan = JSON.parse(JSON.stringify(this.pesan.slice(-MAKS_RIWAYAT))).map(({ id, ...m }) => m);
+            const judul = judulDari(pesan);
+            const diubah = new Date().toISOString();
+            const catatDaftar = (id) => {
+                this.daftarObrolan = [{ id, judul, diubah }, ...this.daftarObrolan.filter((o) => o.id !== id)];
+                if (token === this._token) this.idObrolan = id;
+            };
+
+            if (!this.akun.masuk) {
+                token.id ??= `L${Date.now()}`;
+                tamuObrolan.tulis([{ id: token.id, judul, diubah, pesan }, ...tamuObrolan.baca().filter((o) => o.id !== token.id)]);
+                catatDaftar(token.id);
+                return;
             }
+            // berurutan, supaya obrolan baru tidak terbuat dua kali
+            this._antrian = this._antrian.then(async () => {
+                try {
+                    const r = await apiRiwayat('PUT', '/api/riwayat', { id: token.id, pesan });
+                    token.id = r.id;
+                    catatDaftar(r.id);
+                } catch {
+                    /* offline: dicoba lagi saat pesan berikutnya */
+                }
+            });
+        },
+
+        waktuObrolan(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            const hari = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+            if (hari <= 0) return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            if (hari === 1) return 'Kemarin';
+            if (hari < 7) return `${hari} hari lalu`;
+            return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
         },
 
         /** Ambil pohon milik user dari server (kalau login); gagal -> tetap pakai localStorage. */

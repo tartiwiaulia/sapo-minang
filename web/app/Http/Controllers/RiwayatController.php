@@ -10,55 +10,69 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
- * Riwayat chat Batanyo milik user yang login (versi sederhana: satu obrolan aktif).
+ * Riwayat chat Batanyo milik user yang login (daftar obrolan seperti ChatGPT).
  *
- *   GET    /api/riwayat           -> [pesan...] obrolan terakhir (objek pesan apa adanya dari frontend)
- *   PUT    /api/riwayat {pesan}   -> simpan ulang isi obrolan terakhir (maks 40 pesan terakhir)
- *   DELETE /api/riwayat           -> mulai obrolan baru (obrolan lama tetap tersimpan di database)
+ *   GET    /api/riwayat               -> [{id, judul, diubah}]   daftar obrolan (terbaru dulu, maks 50)
+ *   GET    /api/riwayat/{id}          -> {id, pesan: [...]}      isi satu obrolan
+ *   PUT    /api/riwayat {id?, pesan}  -> {id}                    simpan isi obrolan; tanpa id = obrolan baru
+ *   DELETE /api/riwayat/{id}          -> hapus satu obrolan
  *
  * Tamu menyimpan riwayat di localStorage (tanya.js).
  */
 class RiwayatController extends Controller
 {
-    private const MAKS = 40;
+    private const MAKS_PESAN = 40;
+
+    private const MAKS_DAFTAR = 50;
 
     private const JENIS = ['jalur', 'nada', 'adat', 'tanya_balik', 'tolak'];
 
     public function index(Request $request): JsonResponse
     {
-        $p = $this->aktif($request);
-        if (! $p) {
-            return response()->json([]);
-        }
+        $daftar = Percakapan::where('user_id', $request->user()->id)
+            ->whereHas('pesan')
+            ->orderByDesc('updated_at')->orderByDesc('id')
+            ->limit(self::MAKS_DAFTAR)
+            ->get(['id', 'judul', 'updated_at'])
+            ->map(fn (Percakapan $p) => ['id' => $p->id, 'judul' => $p->judul ?: 'Obrolan', 'diubah' => $p->updated_at?->toIso8601String()]);
+
+        return response()->json($daftar);
+    }
+
+    public function show(Request $request, int $id): JsonResponse
+    {
+        $p = $this->milik($request, $id);
 
         $pesan = $p->pesan()->orderBy('id')->get()
             ->map(fn (Pesan $m) => $m->kartu_json ?? ['peran' => $m->peran, 'teks' => $m->teks])
             ->values();
 
-        return response()->json($pesan);
+        return response()->json(['id' => $p->id, 'pesan' => $pesan]);
     }
 
     public function simpan(Request $request): JsonResponse
     {
-        $data = $request->validate([
-            'pesan' => ['present', 'array', 'max:'.self::MAKS],
+        $request->validate([
+            'id' => ['nullable', 'integer'],
+            'pesan' => ['present', 'array', 'max:'.self::MAKS_PESAN],
             'pesan.*' => ['array'],
             'pesan.*.peran' => ['required', 'in:user,ai'],
             'pesan.*.teks' => ['nullable', 'string', 'max:2000'],
         ]);
         // validate() hanya mengembalikan kunci yang disebut di aturan; isi kartu dipakai utuh setelah lolos cek
-        $data['pesan'] = array_values((array) $request->input('pesan', []));
+        $pesan = array_values((array) $request->input('pesan', []));
 
         // batasi ukuran supaya satu permintaan tidak membebani database
-        if (strlen((string) json_encode($data['pesan'])) > 400_000) {
+        if (strlen((string) json_encode($pesan)) > 400_000) {
             return response()->json(['ok' => false, 'alasan' => 'terlalu_besar'], 422);
         }
 
-        DB::transaction(function () use ($request, $data) {
-            $p = $this->aktif($request) ?? Percakapan::create(['user_id' => $request->user()->id]);
+        $p = DB::transaction(function () use ($request, $pesan) {
+            $id = $request->input('id');
+            $p = $id ? $this->milik($request, (int) $id) : Percakapan::create(['user_id' => $request->user()->id]);
             $p->pesan()->delete();
 
-            foreach ($data['pesan'] as $m) {
+            foreach ($pesan as $m) {
                 $jenis = $m['jenis_kartu'] ?? null;
                 $p->pesan()->create([
                     'peran' => $m['peran'],
@@ -71,27 +85,27 @@ class RiwayatController extends Controller
                 ]);
             }
 
-            $pertama = collect($data['pesan'])->firstWhere('peran', 'user');
-            $p->update(['judul' => $pertama ? Str::limit((string) ($pertama['teks'] ?? ''), 115) : null]);
+            $pertama = collect($pesan)->firstWhere('peran', 'user');
+            $p->judul = $pertama ? Str::limit((string) ($pertama['teks'] ?? ''), 115) : null;
+            $p->save();
             $p->touch();
+
+            return $p;
         });
 
-        return response()->json(['ok' => true]);
+        return response()->json(['ok' => true, 'id' => $p->id]);
     }
 
-    public function hapus(Request $request): JsonResponse
+    public function hapus(Request $request, int $id): JsonResponse
     {
-        $p = $this->aktif($request);
-        // obrolan lama tidak dihapus; cukup buka obrolan baru yang kosong
-        if ($p && $p->pesan()->exists()) {
-            Percakapan::create(['user_id' => $request->user()->id]);
-        }
+        $this->milik($request, $id)->delete();
 
         return response()->json(['ok' => true]);
     }
 
-    private function aktif(Request $request): ?Percakapan
+    /** Obrolan milik user yang login; milik orang lain dianggap tidak ada (404). */
+    private function milik(Request $request, int $id): Percakapan
     {
-        return Percakapan::where('user_id', $request->user()->id)->latest('id')->first();
+        return Percakapan::where('user_id', $request->user()->id)->findOrFail($id);
     }
 }

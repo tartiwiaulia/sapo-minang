@@ -9,6 +9,60 @@
     {{-- ================= CHAT ================= --}}
     <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
 
+        {{-- bar atas chat: riwayat obrolan + obrolan baru --}}
+        <div class="flex shrink-0 items-center gap-2 border-b border-arang/[.07] px-3 py-2 sm:px-4">
+            <button type="button" x-on:click="panelRiwayat = true" class="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-arang/75 transition hover:bg-arang/5 hover:text-marun" aria-label="Buka riwayat obrolan" :aria-expanded="panelRiwayat">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                Riwayat
+                <span x-show="daftarObrolan.length" x-cloak class="rounded-full bg-marun/10 px-1.5 text-[11px] tabular-nums text-marun" x-text="daftarObrolan.length"></span>
+            </button>
+            <p class="min-w-0 flex-1 truncate text-center text-xs text-arang/45" x-text="idObrolan ? (daftarObrolan.find((o) => o.id === idObrolan)?.judul ?? '') : (pesan.length ? 'Obrolan baru' : '')"></p>
+            <button type="button" x-on:click="obrolanBaru()" :disabled="memuat || !pesan.length" class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-marun/25 px-3.5 text-sm font-semibold text-marun transition hover:bg-marun/10 disabled:opacity-40" aria-label="Mulai obrolan baru">
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Obrolan baru
+            </button>
+        </div>
+
+        {{-- panel riwayat obrolan (meluncur dari kiri) --}}
+        <div x-show="panelRiwayat" x-cloak class="absolute inset-0 z-40" x-on:keydown.escape.window="panelRiwayat = false">
+            <div x-show="panelRiwayat" x-transition.opacity.duration.200ms class="absolute inset-0 bg-arang/30 backdrop-blur-[2px]" x-on:click="panelRiwayat = false"></div>
+            <aside x-show="panelRiwayat"
+                   x-transition:enter="transition duration-300 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-200 ease-in" x-transition:leave-end="-translate-x-full"
+                   class="absolute inset-y-0 left-0 flex w-[min(20rem,88%)] flex-col bg-krem shadow-2xl ring-1 ring-emas/30" aria-label="Riwayat obrolan">
+                <div class="flex items-center justify-between px-4 pb-2 pt-4">
+                    <h2 class="font-display text-xl font-semibold">Riwayat obrolan</h2>
+                    <button type="button" x-on:click="panelRiwayat = false" class="grid size-9 place-items-center rounded-full text-arang/60 hover:bg-arang/5" aria-label="Tutup riwayat">
+                        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+                <div class="px-4 pb-3">
+                    <button type="button" x-on:click="obrolanBaru()" class="tombol tombol-utama w-full !min-h-11 text-sm">+ Obrolan baru</button>
+                </div>
+                <ul class="tanpa-gulir min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-4">
+                    <template x-for="o in daftarObrolan" :key="o.id">
+                        <li class="group relative">
+                            <button type="button" x-on:click="bukaObrolan(o.id)"
+                                    class="block w-full rounded-xl py-2.5 pl-3 pr-11 text-left transition"
+                                    :class="o.id === idObrolan ? 'bg-marun/10 ring-1 ring-marun/20' : 'hover:bg-arang/5'">
+                                <span class="block truncate text-sm font-medium" :class="o.id === idObrolan ? 'text-marun' : 'text-arang/85'" x-text="o.judul"></span>
+                                <span class="block text-[11px] text-arang/45" x-text="waktuObrolan(o.diubah)"></span>
+                            </button>
+                            <button type="button" x-on:click="hapusObrolan(o.id)"
+                                    class="absolute right-1.5 top-1/2 grid h-8 -translate-y-1/2 place-items-center rounded-full px-2 text-[11px] font-semibold transition"
+                                    :class="mauHapus === o.id ? 'bg-merah text-white' : 'text-arang/40 opacity-100 hover:bg-merah/10 hover:text-merah lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100'"
+                                    :aria-label="mauHapus === o.id ? 'Ketuk lagi untuk menghapus' : 'Hapus obrolan ini'">
+                                <span x-show="mauHapus === o.id">Hapus?</span>
+                                <svg x-show="mauHapus !== o.id" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                            </button>
+                        </li>
+                    </template>
+                    <li x-show="!daftarObrolan.length" class="px-3 py-6 text-center text-sm text-arang/50">Belum ada obrolan. Pertanyaanmu akan tersimpan di sini.</li>
+                </ul>
+                <p class="border-t border-arang/10 px-4 py-3 text-[11px] leading-relaxed text-arang/50"
+                   x-text="akun.masuk ? 'Tersimpan di akunmu, bisa dibuka dari perangkat lain.' : 'Tersimpan di browser ini saja. Daftar supaya riwayatmu ikut ke perangkat lain.'"></p>
+            </aside>
+        </div>
+
         <div x-ref="riwayat" class="tanpa-gulir min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain scroll-smooth px-4 py-6 sm:px-6" aria-live="polite">
 
             {{-- sambutan: hilang setelah pesan pertama dikirim --}}
@@ -193,13 +247,6 @@
                 <button type="button" x-on:click="modeSapa = !modeSapa; $nextTick(() => $refs.kolom.focus())"
                         class="min-h-9 rounded-full border px-3.5 text-xs font-semibold transition duration-300"
                         :class="modeSapa ? 'border-marun bg-marun text-krem' : 'border-marun/25 text-marun hover:bg-marun/10'">Coba sapa dia</button>
-                <span class="hidden text-[11px] text-arang/45 sm:inline">Enter untuk kirim · Shift+Enter baris baru</span>
-                <button type="button" x-show="pesan.length && !memuat" x-cloak x-on:click="obrolanBaru()"
-                        class="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-arang/60 transition hover:bg-arang/5 hover:text-marun"
-                        title="Kosongkan chat dan mulai dari awal. Pohonmu tidak berubah." aria-label="Obrolan baru">
-                    <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    Obrolan baru
-                </button>
             </div>
         </form>
     </section>

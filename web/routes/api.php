@@ -19,8 +19,9 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::post('/pohon', [PohonController::class, 'store']);
     Route::delete('/pohon/{kode}', [PohonController::class, 'destroy']);
 
-    // riwayat chat Batanyo (satu obrolan aktif)
+    // riwayat chat Batanyo (daftar obrolan + obrolan baru)
     Route::get('/riwayat', [RiwayatController::class, 'index']);
+    Route::get('/riwayat/{id}', [RiwayatController::class, 'show'])->whereNumber('id');
     Route::put('/riwayat', [RiwayatController::class, 'simpan'])->middleware('throttle:120,1');
-    Route::delete('/riwayat', [RiwayatController::class, 'hapus']);
+    Route::delete('/riwayat/{id}', [RiwayatController::class, 'hapus'])->whereNumber('id');
 });
