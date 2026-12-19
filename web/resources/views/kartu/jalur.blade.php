@@ -58,8 +58,9 @@
         </div>
 
         {{-- BELAKANG --}}
-        <div class="sisi sisi-belakang bingkai-songket" :inert="!terbalik">
-            <article x-ref="belakang" tabindex="-1" x-on:click="ketuk($event)" class="relative h-full cursor-pointer overflow-hidden rounded-[19px] bg-arang p-5 text-krem outline-none">
+        {{-- sisi belakang mengikuti tinggi sisi depan (isinya bisa digulir), supaya depan tidak menyisakan ruang kosong --}}
+        <div class="sisi sisi-belakang belakang-ikut-depan bingkai-songket" :inert="!terbalik">
+            <article x-ref="belakang" tabindex="-1" x-on:click="ketuk($event)" class="tanpa-gulir relative h-full cursor-pointer overflow-y-auto overscroll-contain rounded-[19px] bg-arang p-5 text-krem outline-none">
                 <div class="tekstur-tenun pointer-events-none absolute inset-0 opacity-[.07]" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between">
                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-krem/55">Kenapa <span x-text="p.kartu.depan.sapaan"></span>?</p>

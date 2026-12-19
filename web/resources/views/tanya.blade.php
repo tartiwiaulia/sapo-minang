@@ -13,7 +13,6 @@
         <div class="flex shrink-0 items-center gap-2 border-b border-arang/[.07] px-3 py-2 sm:px-4">
             <button type="button" x-on:click="panelRiwayat = true" class="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-semibold text-arang/75 transition hover:bg-arang/5 hover:text-marun" aria-label="Buka riwayat obrolan" :aria-expanded="panelRiwayat">
                 <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-                Riwayat
                 <span x-show="daftarObrolan.length" x-cloak class="rounded-full bg-marun/10 px-1.5 text-[11px] tabular-nums text-marun" x-text="daftarObrolan.length"></span>
             </button>
             <p class="min-w-0 flex-1 truncate text-center text-xs text-arang/45" x-text="idObrolan ? (daftarObrolan.find((o) => o.id === idObrolan)?.judul ?? '') : (pesan.length ? 'Obrolan baru' : '')"></p>
@@ -34,9 +33,6 @@
                     <button type="button" x-on:click="panelRiwayat = false" class="grid size-9 place-items-center rounded-full text-arang/60 hover:bg-arang/5" aria-label="Tutup riwayat">
                         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
                     </button>
-                </div>
-                <div class="px-4 pb-3">
-                    <button type="button" x-on:click="obrolanBaru()" class="tombol tombol-utama w-full !min-h-11 text-sm">+ Obrolan baru</button>
                 </div>
                 <ul class="tanpa-gulir min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-4">
                     <template x-for="o in daftarObrolan" :key="o.id">
