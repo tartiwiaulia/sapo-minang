@@ -199,8 +199,8 @@ export async function ucapkanEtek(teks, opsi = {}) {
         return true;
     } catch {
         berhentiAudio();
-        if (kode) {
-            // layanan AI mati: rekaman asli tetap bisa diputar (suara Etek)
+        if (kode && tokoh === 'etek') {
+            // layanan AI mati: rekaman asli tetap bisa diputar (hanya untuk Etek; tokoh lain pakai suara browser sesuai gender)
             try {
                 await putar(`/audio/etek/${kode}.mp3`, opsi.onSelesai);
                 return true;
