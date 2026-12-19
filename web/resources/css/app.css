@@ -2171,3 +2171,23 @@ html.jeda *::after {
 .pohon-kamera .garis-dasar { stroke: #fff4d6; stroke-width: 3.4; filter: none; }
 .pohon-kamera .garis-bayangan { stroke: #fff4d6; stroke-width: 3.4; stroke-dasharray: 9 6; filter: none; }
 .pohon-kamera .garis-denyut { stroke: #ffd23f; stroke-width: 3.4; }
+
+/* tali gantungan papan: krem berpinggiran gelap (serasi dengan garis), simpul emas di atas */
+.simpul-tali {
+    width: 3px;
+    background: #fff4d6;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1.5px #2a1206;
+}
+.simpul-tali::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd23f;
+    box-shadow: 0 0 0 1.5px #2a1206;
+    transform: translateX(-50%);
+}

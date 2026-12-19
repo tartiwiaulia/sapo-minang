@@ -21,6 +21,12 @@
     <meta name="pengguna" content="{{ $pengguna?->id ?? 'tamu' }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $judul ?? 'SapoMinang' }} · SapoMinang</title>
+    <meta name="description" content="Bingung harus memanggil siapa dengan apa? SapoMinang menghitung hubungan keluargamu dengan aturan adat Minangkabau.">
+    <meta property="og:title" content="{{ $judul ?? 'SapoMinang' }} · SapoMinang">
+    <meta property="og:description" content="Tanya sapaan keluarga Minang, lihat pohonmu tumbuh, dan uji kesopananmu lewat game.">
+    <meta property="og:image" content="{{ url('/img/bagikan.png') }}">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="SapoMinang: tanya sapaan keluarga Minangkabau. Jawabannya dihitung dengan aturan adat lalu ditunjukkan di pohon keluargamu.">
     <link rel="icon" href="/img/kerbau.webp">
     @fonts
@@ -64,7 +70,12 @@
                 @auth
                     <div class="relative" x-data="{ buka: false }" x-on:click.outside="buka = false" x-on:keydown.escape="buka = false">
                         <button type="button" x-on:click="buka = !buka" class="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 transition hover:bg-marun/5" :aria-expanded="buka" aria-label="Menu akun">
-                            <span class="grid size-9 place-items-center rounded-full bg-emas/25 font-display text-base font-semibold text-marun ring-2 ring-emas/40">{{ mb_strtoupper(mb_substr($pengguna->name, 0, 1)) }}</span>
+                            <span class="relative grid size-9 place-items-center overflow-hidden rounded-full bg-emas/25 font-display text-base font-semibold text-marun ring-2 ring-emas/40">
+                                {{-- foto profil pilihan (Etek/Kerbau), huruf depan nama hanya cadangan --}}
+                                <img x-show="$store.akun?.avatar" :src="$store.akun?.avatar === 'kerbau' ? '/img/kerbau.webp' : '/img/etek.webp'" alt="" class="absolute inset-x-0 top-0.5 mx-auto w-[92%]">
+                                <span x-show="!$store.akun?.avatar">{{ mb_strtoupper(mb_substr($pengguna->name, 0, 1)) }}</span>
+                            </span>
+                            <span class="hidden max-w-28 truncate text-sm font-semibold lg:inline">{{ $pengguna->name }}</span>
                             <svg viewBox="0 0 20 20" class="hidden size-4 text-arang/50 sm:block" fill="currentColor" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
                         </button>
                         <div x-show="buka" x-cloak x-transition:enter="transition duration-300 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="-translate-y-2 opacity-0" x-transition:leave="transition duration-150" x-transition:leave-end="opacity-0"
@@ -83,6 +94,11 @@
     </header>
 
     <div x-show="!online" x-cloak x-transition class="bg-arang px-4 py-2 text-center text-sm text-krem">Kamu sedang luring. Jawaban contoh tetap bisa dicoba.</div>
+
+    {{-- kabar singkat (mis. "gambar sudah disalin") --}}
+    <div x-data="{ teks: '', t: null }" x-on:kabar.window="teks = $event.detail; clearTimeout(t); t = setTimeout(() => (teks = ''), 5000)"
+         x-show="teks" x-cloak x-transition.opacity.duration.300ms
+         class="fixed bottom-28 left-1/2 z-[95] max-w-[90vw] -translate-x-1/2 rounded-2xl bg-arang px-5 py-3 text-center text-sm text-krem shadow-lg md:bottom-8" role="status" x-text="teks"></div>
 
     {{-- tamu kehabisan jatah harian: ajak daftar --}}
     <div x-data="{ buka: false, jenis: 'tanya', batas: 5 }" x-on:batas-tamu.window="jenis = $event.detail.jenis; batas = $event.detail.batas; buka = true"

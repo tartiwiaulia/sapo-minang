@@ -1,7 +1,7 @@
 @extends('layouts.app', ['judul' => 'Sumber & Lisensi'])
 
 @php
-    // 10 sumber pertama yang dipakai kartu contoh, disalin dari tab Sumber Google Sheet tim (S01–S76 lengkap ada di sana).
+    // cadangan: 10 sumber pertama dari tab Sumber Google Sheet tim.
     $sumber = [
         ['S01', 'Peran Mamak dan Sumando dalam Mendidik Anak di Lingkungan Keluarga Matrilineal Minangkabau', 'Ismi Nilman', '2016', 'Tesis · cek syarat di repositori', 'https://repository.unp.ac.id/id/eprint/34795/1/final_04_ISMI_NILMAN_1304294_2602_2018.pdf'],
         ['S02', 'Sistem Kekerabatan dalam Kebudayaan Minangkabau: Perspektif Strukturalisme Levi-Strauss', 'Misnal Munir', '2016', 'Jurnal · cek syarat', 'https://jurnal.ugm.ac.id/wisdom/article/view/12612'],
@@ -14,12 +14,21 @@
         ['S12', 'Batalam Ampek: Simbol Hubungan Induak Bako dan Anak Pisang dalam Upacara Perkawinan', 'Restu Amelia, Emizal Amri', '2025', 'Jurnal · cek syarat', 'https://culture.ppj.unp.ac.id/index.php/csjar/article/download/167/107/1458'],
         ['S14', 'Perubahan Sosial Kedudukan dan Peran Mamak terhadap Anak dan Kemenakan di Ranah Minang', 'Sri Natin', '2008', 'Jurnal · cek syarat', 'https://journal.ugm.ac.id/jmh/article/download/16306/10852'],
     ];
+    // daftar lengkap dari database (tabel sumber, diimpor dari tab Sumber Sheet tim); 10 sumber di atas hanya cadangan
+    try {
+        $dariDb = \App\Models\Sumber::query()->orderBy('id')->get()
+            ->map(fn ($r) => [$r->id, $r->judul, $r->penulis ?: '–', $r->tahun ?: '–', trim(($r->jenis ? $r->jenis . ' · ' : '') . ($r->lisensi ?: 'cek syarat')), $r->tautan])
+            ->all();
+        if (count($dariDb)) $sumber = $dariDb;
+    } catch (\Throwable $e) {
+        // database belum siap: pakai daftar cadangan
+    }
 @endphp
 
 @section('isi')
 <div class="mx-auto w-full max-w-5xl px-4 py-8 md:py-12" x-data x-init="$store.akun.beriLencana('pencari_sumber')">
     <h1 class="font-display text-4xl font-semibold">Sumber &amp; Lisensi</h1>
-    <p class="mt-2 max-w-2xl text-arang/70">Semua isi ditulis ulang dengan kata sendiri. Daftar lengkap (S01–S76) ada di lembar data tim. Isi yang belum dicek penutur asli diberi tanda di kartunya.</p>
+    <p class="mt-2 max-w-2xl text-arang/70">Semua isi ditulis ulang dengan kata sendiri. Ketuk kode sumber di kartu jawaban untuk langsung ke baris sumbernya di sini. Isi yang belum dicek penutur asli diberi tanda di kartunya.</p>
 
     <div class="mt-6 overflow-hidden rounded-2xl bg-white ring-1 ring-emas/20" data-ungkap-grup>
         <table class="w-full text-left text-sm">
@@ -28,7 +37,7 @@
             </thead>
             <tbody class="divide-y divide-arang/5">
                 @foreach ($sumber as [$id, $judul, $penulis, $tahun, $lisensi, $url])
-                    <tr id="{{ $id }}" class="ungkap target:bg-emas/15">
+                    <tr id="{{ $id }}" class="scroll-mt-28 target:bg-emas/15">
                         <td class="px-4 py-3 font-mono font-semibold text-marun">{{ $id }}</td>
                         <td class="px-4 py-3"><a href="{{ $url }}" target="_blank" rel="noopener" class="hover:text-marun hover:underline">{{ $judul }}</a></td>
                         <td class="hidden px-4 py-3 text-arang/70 md:table-cell">{{ $penulis }}</td>

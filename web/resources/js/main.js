@@ -1,4 +1,6 @@
 import { tantangTeman, tantanganDariUrl } from './bagikan.js';
+
+const kabari = (pesan) => pesan && window.dispatchEvent(new CustomEvent('kabar', { detail: pesan }));
 // Tab Main: Tebak Sapaan dan Sopan atau Tidak?
 // Keduanya punya 3 tingkat (Mudah/Sedang/Sulit), 3 nyawa, kombo, bintang, dan hadiah XP.
 import { animate } from 'motion';
@@ -154,7 +156,7 @@ export function tebakSapaan() {
             if (this.$store.akun.terbuka('tebak', t)) this.tingkat = t;
         },
         tantang() {
-            tantangTeman('tebak', this.skor, `${this.skor} poin (${this.benarJumlah}/${this.soal.length} benar)`);
+            tantangTeman('tebak', this.skor, `${this.skor} poin (${this.benarJumlah}/${this.soal.length} benar)`).then(kabari);
         },
         mulai() {
             if (!this.$store.akun.pakaiKuota('main')) return;
@@ -313,7 +315,7 @@ export function sopanTidak() {
             this.masukKartu();
         },
         tantang() {
-            tantangTeman('sopan', this.benarJumlah, `${this.benarJumlah}/${this.dek.length} jawaban benar`);
+            tantangTeman('sopan', this.benarJumlah, `${this.benarJumlah}/${this.dek.length} jawaban benar`).then(kabari);
         },
         tutupAturan() {
             this.aturan = false;

@@ -286,7 +286,7 @@ export async function tanya(teks, pohon = []) {
         if (typeof aksi === 'function') aksi = aksi(t);
         if (typeof aksi === 'string') hasil = kartuJalur(aksi, pohon);
         else if (aksi.tanyaBalik) hasil = kartuTanyaBalik(aksi.tanyaBalik.pertanyaan, aksi.tanyaBalik.chip);
-        else hasil = kartuTolak(`Hubungan "${aksi.belumDidukung}" belum ada di daftar kami (baru 22 hubungan). Kami sedang menambahkannya.`);
+        else hasil = kartuTolak(`Hubungan "${aksi.belumDidukung}" belum ada di daftar kami (baru 28 hubungan). Kami sedang menambahkannya.`);
     } else if (sapaan) {
         // pertanyaan kebalikan: "uwo itu siapa?", "pak tuo tu sia?"
         const kode = SAPAAN_KE_KODE[sapaan];

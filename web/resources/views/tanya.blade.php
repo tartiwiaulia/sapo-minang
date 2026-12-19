@@ -168,8 +168,8 @@
                 <div class="relative flex-1">
                     <label for="kolom" class="sr-only" x-text="modeSapa ? 'Tulis pesan untuk kerabatmu' : 'Tanya soal keluarga Minang'"></label>
                     <textarea id="kolom" rows="1" x-ref="kolom"
-                              class="block max-h-32 min-h-[3.25rem] w-full resize-none rounded-[1.4rem] border-2 border-marun/12 bg-white px-4 py-3.5 pr-14 text-[15px] shadow-sm transition duration-300 placeholder:text-arang/40 focus:border-emas focus:outline-none focus:ring-4 focus:ring-emas/20"
-                              :placeholder="modeSapa ? 'Tulis pesanmu, misal: Mak, ambo pulang minggu muko yo' : 'Tanya apa saja soal keluarga Minang…'"
+                              class="block max-h-32 min-h-[3.25rem] w-full resize-none rounded-[1.4rem] border-2 border-marun/12 bg-white px-4 py-3.5 pr-4 text-[15px] [scrollbar-width:none] sm:pr-14 shadow-sm transition duration-300 placeholder:text-arang/40 focus:border-emas focus:outline-none focus:ring-4 focus:ring-emas/20"
+                              :placeholder="modeSapa ? 'Tulis pesanmu, misal: Mak, ambo pulang minggu muko yo' : 'Tanya soal keluarga Minang…'"
                               :value="modeSapa ? teksSapa : teks"
                               x-on:input="modeSapa ? (teksSapa = $event.target.value) : (teks = $event.target.value)"
                               x-on:keydown.enter="if (!$event.shiftKey) { $event.preventDefault(); modeSapa ? kirimSapa() : kirim() }"></textarea>
@@ -199,7 +199,7 @@
     </section>
 
     {{-- tombol pohon mengambang (ponsel) --}}
-    <button type="button" x-on:click="bukaPohon()" class="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full bg-suku text-krem shadow-lg transition duration-500 lg:hidden"
+    <button type="button" x-on:click="bukaPohon()" class="fixed bottom-52 right-4 z-30 grid size-14 place-items-center rounded-full bg-suku text-krem shadow-lg transition duration-500 lg:hidden"
             :class="adaHantu && 'tombol-nyala scale-110 ring-4 ring-emas/60'" aria-label="Lihat pohon keluarga">
         <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7M12 14c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6zM9 21h6"/></svg>
         <span x-show="adaHantu" class="absolute -right-0.5 -top-0.5 size-4 rounded-full border-2 border-krem bg-emas"></span>

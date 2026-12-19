@@ -57,7 +57,7 @@
         </template>
     </section>
 
-    <section class="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]" data-ungkap-grup>
+    <section class="mt-6 grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]" data-ungkap-grup>
         {{-- keluargaku --}}
         <div class="ungkap panel p-5 md:p-6">
             <div class="flex items-center justify-between">
@@ -78,6 +78,17 @@
                     </li>
                 </template>
             </ul>
+            {{-- saran orang berikutnya, supaya pohon terus bertambah --}}
+            <div x-show="$store.akun.pohon.length < 15" class="mt-5 border-t border-arang/10 pt-4">
+                <p class="text-xs font-semibold text-arang/60" x-text="$store.akun.pohon.length ? 'Belum ada di pohonmu:' : 'Mulai dari sini:'"></p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                    <template x-for="k in ['ibu', 'ayah', 'saudara_lk_ibu', 'saudara_pr_ibu', 'saudara_pr_ayah', 'nenek_ibu', 'kakek_ibu', 'saudara_lk_ayah'].filter((x) => !$store.akun.pohon.includes(x)).slice(0, 4)" :key="k">
+                        <a :href="'/tanya?q=' + encodeURIComponent(HUBUNGAN[k].nama.toLowerCase() + ' aku panggil apa?')"
+                           class="rounded-full border border-emas/50 bg-white px-3 py-1.5 text-sm text-arang/80 transition hover:-translate-y-0.5 hover:border-marun hover:text-marun"
+                           x-text="HUBUNGAN[k].nama + ' →'"></a>
+                    </template>
+                </div>
+            </div>
         </div>
 
         {{-- aktivitas --}}
@@ -138,7 +149,7 @@
     </section>
 
     {{-- ===== RIWAYAT ===== --}}
-    <section class="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <section class="mt-8 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div class="panel p-5 md:p-6">
             <h2 class="font-display text-2xl font-semibold">Riwayat main</h2>
             <p x-show="!$store.akun.riwayat.length" class="mt-3 text-sm text-arang/55">Belum ada. <a href="{{ route('main') }}" class="font-semibold text-marun hover:underline">Main dulu yuk</a>.</p>
@@ -158,7 +169,7 @@
         </div>
         <div class="panel-gelap p-5 md:p-6">
             <h2 class="font-display text-2xl font-semibold">Pengaturan</h2>
-            <p class="mt-2 text-sm text-krem/65">Progres disimpan di perangkat ini untuk akun <b class="text-krem">{{ $u->email }}</b>. Nanti disinkronkan ke server saat API progres siap.</p>
+            <p class="mt-2 text-sm text-krem/65">Pohon keluargamu tersimpan di akun <b class="text-krem">{{ $u->email }}</b>, jadi tetap ada walau kamu ganti perangkat. XP dan lencana masih tersimpan di perangkat ini.</p>
             <div class="mt-5 space-y-2">
                 <button type="button" x-on:click="if (yakinUlang) { $store.akun.aturUlang(); yakinUlang = false } else { yakinUlang = true; setTimeout(() => yakinUlang = false, 4000) }"
                         class="w-full rounded-2xl bg-white/10 px-4 py-3 text-left text-sm font-semibold transition hover:bg-white/15"

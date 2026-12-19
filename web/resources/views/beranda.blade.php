@@ -17,13 +17,6 @@
 @section('isi')
 <div x-data="beranda" class="overflow-x-clip">
 
-    {{-- ===== TIRAI SONGKET (sekali per sesi) ===== --}}
-    <div x-show="!tiraiTerbuka" x-transition:leave="transition-opacity duration-300" x-transition:leave-end="opacity-0" class="pointer-events-none fixed inset-0 z-[100] overflow-hidden" aria-hidden="true">
-        {{-- tirai bioskop: kain beludru berlipat, tersibak dan mengumpul ke tepi --}}
-        <div x-ref="tiraiKiri" class="tirai tirai-kiri absolute inset-y-0 left-0 w-[52%]"><span class="tirai-rumbai"></span></div>
-        <div x-ref="tiraiKanan" class="tirai tirai-kanan absolute inset-y-0 right-0 w-[52%]"><span class="tirai-rumbai"></span></div>
-        <div class="tirai-valance absolute inset-x-0 top-0 h-14"></div>
-    </div>
 
     {{-- ===== HERO ===== --}}
     <section class="relative isolate">

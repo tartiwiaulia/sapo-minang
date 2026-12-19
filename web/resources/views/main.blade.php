@@ -378,6 +378,6 @@
         </div>
     </section>
 
-    <p class="mt-8 text-center text-xs text-arang/45">Soal disusun dari 22 hubungan keluarga dan ratusan kalimat sehari-hari yang dikumpulkan tim. Semua masih menunggu dicek penutur asli.</p>
+    <p class="mt-8 text-center text-xs text-arang/45">Soal disusun dari 28 hubungan keluarga dan ratusan kalimat sehari-hari yang dikumpulkan tim. Semua masih menunggu dicek penutur asli.</p>
 </div>
 @endsection

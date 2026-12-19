@@ -284,7 +284,7 @@ export function tanya() {
         bagikanPohon() {
             const isi = this.pohonTeman ?? this.akun.pohon;
             if (!isi.length) return this.tampilkan('Simpan dulu minimal satu orang ke pohonmu, baru bisa dibagikan.');
-            bagikanPohon(isi);
+            bagikanPohon(isi).then((m) => m && this.tampilkan(m));
         },
         lihatPohonku() {
             this.pohonTeman = null;
