@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Tanpa middleware session: endpoint ini publik, dipanggil dari halaman /tanya.
 Route::post('/tanya', [AiController::class, 'tanya']);
 Route::post('/nada', [AiController::class, 'nada']);
+Route::post('/suara', [AiController::class, 'suara'])->middleware('throttle:60,1');
 Route::get('/kesehatan', [AiController::class, 'kesehatan']);
 
 // Pohon keluarga user yang login (tamu memakai localStorage).

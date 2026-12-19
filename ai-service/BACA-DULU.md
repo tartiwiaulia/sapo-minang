@@ -38,3 +38,10 @@ Endpoint usulan: `POST /ai1/tanya {kalimat}` dan `POST /ai3/nilai {kalimat, posi
 
 ## Lisensi model dasar
 IndoBERT `indobenchmark/indobert-base-p1` (MIT), NusaBERT `LazarusNLP/NusaBERT-base` (Apache-2.0). Data korpus MinangNLP (MIT) dan NusaX (CC BY-SA 4.0). Cantumkan di README dan PDF.
+
+## Suara Etek (POST /suara)
+- File: `models/suara_etek/fitur_suara_etek.pt` (75 MB) dan `models/suara_etek/rekaman_etek/<kode>.wav`. Ambil dari Drive `SapoMinang_Backend/suara_etek_backend.zip` (folder `suara_etek/` di dalamnya) lalu taruh di `ai-service/models/`.
+- Cara kerja: MMS-TTS Minang asli membacakan teks, kNN-VC (bshall/knn-vc, MIT, diunduh otomatis lewat torch.hub saat pertama jalan) mengganti suaranya ke suara teman tim, jeda di koma/titik, lalu nada diubah sesuai tokoh (`TOKOH` di `tts_layanan.py`).
+- Tidak wajib: kalau gagal dimuat, `/kesehatan` tetap ok untuk AI 1/3/4 dan web memakai rekaman asli atau suara browser. Matikan dengan env `SUARA_MATI=1`.
+- Contoh: `curl -X POST localhost:8001/suara -H "Content-Type: application/json" -d "{\"teks\":\"Mak, sadang manga?\",\"tokoh\":\"amak\"}" -o coba.wav`
+- Lisensi: MMS CC BY-NC 4.0 (non-komersial). Suara dipakai atas izin pemiliknya; tampilkan label "suara AI".

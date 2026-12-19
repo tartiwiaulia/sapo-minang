@@ -10,6 +10,7 @@ Model dimuat sekali saat server menyala (bukan per permintaan).
 Endpoint (usulan BACA-DULU.md):
     POST /ai1/tanya   {"kalimat": "..."}
     POST /ai3/nilai   {"kalimat": "...", "posisi": "lebih tua", "sapaan": "Mak"}
+    POST /suara       {"teks": "...", "tokoh": "paketek"} atau {"kode": "A27"} -> audio/wav (suara Etek)
     GET  /kesehatan
 """
 from __future__ import annotations
@@ -30,11 +31,13 @@ MODEL_AI3 = BASE / "models" / "model_ai3_NusaBERT-base"
 TFIDF = BASE / "tfidf_gabungan.joblib"
 HUBUNGAN_JS = BASE / "ai2_data" / "hubungan.js"
 KARTU_CSV = BASE / "ai4_data" / "kartu_adat_ai4.csv"
+SUARA_DIR = BASE / "models" / "suara_etek"  # fitur_suara_etek.pt + rekaman_etek/
 
 STATE: dict = {
     "ai1": None,
     "ai3": None,
     "ai4": None,
+    "suara": None,
     "siap": False,
     "galat": None,
     "galat_detail": {},
@@ -69,6 +72,15 @@ async def lifespan(app: FastAPI):
     except Exception as e:  # noqa: BLE001
         galat_detail["ai4"] = f"{type(e).__name__}: {e}"
 
+    # Suara Etek tidak wajib: kalau gagal, web memakai rekaman/ suara browser.
+    if os.environ.get("SUARA_MATI") != "1":
+        try:
+            from tts_layanan import SuaraEtek
+
+            STATE["suara"] = SuaraEtek(str(SUARA_DIR / "fitur_suara_etek.pt"), str(SUARA_DIR / "rekaman_etek"))
+        except Exception as e:  # noqa: BLE001
+            galat_detail["suara"] = f"{type(e).__name__}: {e}"
+
     STATE["galat_detail"] = galat_detail
     STATE["siap"] = all(STATE[k] is not None for k in ("ai1", "ai3", "ai4"))
     if galat_detail:
@@ -90,6 +102,13 @@ app.add_middleware(
 
 class TanyaIn(BaseModel):
     kalimat: str = Field(min_length=1, max_length=500)
+
+
+class SuaraIn(BaseModel):
+    teks: str | None = Field(default=None, max_length=300)
+    kode: str | None = Field(default=None, max_length=8)
+    tokoh: str = "etek"
+    jeda: bool = True
 
 
 class NilaiIn(BaseModel):
@@ -120,6 +139,7 @@ def kesehatan():
             "ai1": STATE["ai1"] is not None,
             "ai3": STATE["ai3"] is not None,
             "ai4": STATE["ai4"] is not None,
+            "suara": STATE["suara"] is not None,
         },
         "galat": STATE["galat"],
         "galat_detail": STATE["galat_detail"],
@@ -154,3 +174,23 @@ def ai4_cari(body: TanyaIn):
     hasil["niat_adat"] = STATE["ai4"].niat_adat(body.kalimat)
     hasil["latensi_ms"] = round((time.time() - t0) * 1000)
     return hasil
+
+
+_CACHE_SUARA: dict[tuple, bytes] = {}
+
+
+@app.post("/suara")
+def suara(body: SuaraIn):
+    """Teks Minang -> audio/wav dengan suara Etek (MMS-TTS + kNN-VC), atau rekaman asli per kode naskah."""
+    from fastapi import HTTPException, Response
+
+    _harus_siap("suara")
+    if not (body.teks or body.kode):
+        raise HTTPException(status_code=422, detail="Isi teks atau kode")
+    tokoh = body.tokoh if body.tokoh else "etek"
+    kunci = (body.teks, body.kode, tokoh, body.jeda)
+    if kunci not in _CACHE_SUARA:
+        if len(_CACHE_SUARA) > 300:
+            _CACHE_SUARA.clear()
+        _CACHE_SUARA[kunci] = STATE["suara"].ucapkan(body.teks, kode=body.kode, tokoh=tokoh, jeda=body.jeda)
+    return Response(content=_CACHE_SUARA[kunci], media_type="audio/wav", headers={"Cache-Control": "public, max-age=86400"})

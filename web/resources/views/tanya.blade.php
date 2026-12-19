@@ -98,7 +98,7 @@
                                                     class="ml-1.5 inline-flex size-7 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
                                                     :class="suaraAktifId === 'ucapan-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
                                                     :aria-label="suaraAktifId === 'ucapan-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan'"
-                                                    title="Dengarkan">
+                                                    title="Dengarkan (suara AI Etek)">
                                                 <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
                                                 </svg>
@@ -114,13 +114,24 @@
                                                     class="ml-1.5 inline-flex size-7 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
                                                     :class="suaraAktifId === 'ucapan-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
                                                     :aria-label="suaraAktifId === 'ucapan-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan Etek'"
-                                                    title="Dengarkan">
+                                                    title="Dengarkan (suara AI Etek)">
                                                 <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                     <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
                                                 </svg>
                                             </button>
                                         </p>
-                                        <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
+                                        <p class="balon-komik balon-tamu !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug">
+                                            <span x-text="a.tamu.ucapan"></span>
+                                            <button type="button" x-show="bisaSuara" x-on:click="bacakan('tamu-' + p.id, a.tamu.ucapan, p.kode_hubungan)"
+                                                    class="ml-0.5 inline-flex size-5 items-center justify-center rounded-full align-middle transition hover:bg-marun/10"
+                                                    :class="suaraAktifId === 'tamu-' + p.id ? 'bg-marun text-krem' : 'text-marun/70'"
+                                                    :aria-label="suaraAktifId === 'tamu-' + p.id ? 'Hentikan suara' : 'Dengarkan ucapan tokoh'"
+                                                    title="Dengarkan (suara AI)">
+                                                <svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+                                                </svg>
+                                            </button>
+                                        </p>
                                         <div class="sosok-komik sosok-depan">
                                             <img :src="a.mimik" alt="" class="tokoh-masuk relative z-[1] w-full" width="112" height="150">
                                         </div>

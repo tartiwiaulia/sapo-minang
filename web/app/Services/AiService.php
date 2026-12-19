@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Http;
  * Endpoint:
  *   POST /ai1/tanya  {kalimat}                     -> AI 1 (IndoBERT)
  *   POST /ai3/nilai  {kalimat, posisi, sapaan}     -> AI 3 (NusaBERT + TF-IDF)
+ *   POST /suara      {teks|kode, tokoh, jeda}      -> audio/wav suara Etek
  *   GET  /kesehatan                                -> status layanan
  */
 class AiService
@@ -44,6 +45,23 @@ class AiService
     public function ai4Cari(string $kalimat): array
     {
         return $this->kirim('/ai4/cari', ['kalimat' => $kalimat]);
+    }
+
+    /** Suara Etek: teks Minang (atau kode rekaman naskah) -> isi file WAV. */
+    public function suara(?string $teks, ?string $kode, string $tokoh = 'etek', bool $jeda = true): string
+    {
+        $r = Http::timeout(max($this->timeout, 60))->post($this->url.'/suara', array_filter([
+            'teks' => $teks,
+            'kode' => $kode,
+            'tokoh' => $tokoh,
+            'jeda' => $jeda,
+        ], fn ($v) => $v !== null));
+
+        if (! $r->ok()) {
+            throw new \RuntimeException('AI service /suara gagal: HTTP '.$r->status().' '.$r->body());
+        }
+
+        return $r->body();
     }
 
     /** Status layanan (untuk halaman Mode Demo). */

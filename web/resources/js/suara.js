@@ -25,7 +25,7 @@ export function dukungRekam() {
 }
 
 export function dukungSuara() {
-    return 'speechSynthesis' in window;
+    return 'speechSynthesis' in window || typeof Audio !== 'undefined';
 }
 
 /**
@@ -77,7 +77,7 @@ export const genderUntukPenerima = (kode) => (PENERIMA_LAKI.has(kode) ? 'l' : 'p
  * @param {{ gender?: 'p'|'l', onSelesai?: () => void }} opsi
  */
 export function ucapkan(teks, opsi = {}) {
-    if (!dukungSuara() || !teks) return false;
+    if (!('speechSynthesis' in window) || !teks) return false;
     window.speechSynthesis.cancel();
     // buang label pembicara di depan (misal `Mamak: "..."`)
     const bersih = teks.replace(/^[^:]{1,24}:\s*/, '').replace(/[“”"]/g, '').trim();
@@ -97,5 +97,117 @@ export function ucapkan(teks, opsi = {}) {
 }
 
 export function hentikanSuara() {
+    berhentiAudio();
     if (dukungSuara()) window.speechSynthesis.cancel();
+}
+
+// ---------------------------------------------------------------------------
+// Suara Etek (model SapoMinang): rekaman asli teman tim untuk kalimat tetap di naskah
+// (public/audio/etek/<kode>.mp3), model suara Etek di ai-service untuk kalimat lain
+// (POST /api/suara), lalu suara bawaan browser kalau layanan AI mati.
+// Suara AI: MMS-TTS Minang (CC BY-NC 4.0) + kNN-VC, dipakai atas izin pemilik suara.
+
+const REKAMAN = [
+    ["A03", "Oo…"],
+    ["A04", "Maaf yo…"],
+    ["A05", "Rancak!"],
+    ["A06", "Waduh…"],
+    ["A07", "Sanang!"],
+    ["A09", "Assalamualaikum! Ambo Etek. Ado nan nio ditanyoan soal keluarga?"],
+    ["A10", "Itu ambo! Saudara padusi ibumu dipanggil Etek."],
+    ["A11", "Nan mano dulu, yo? Pilih salah ciek."],
+    ["A12", "Iko caritonyo. Balik kartunyo untuak mambaco lengkap."],
+    ["A13", "Alun ado sumbernyo. Etek indak namuah manebak."],
+    ["A14", "Etek cuma tahu soal keluarga jo adat Minang."],
+    ["A15", "Nadanyo pas untuak kawanmu."],
+    ["A16", "Ka kawan pun, kato kasar tu indak elok. Caliak sarannyo."],
+    ["A17", "Itu Mamak namonyo!"],
+    ["A18", "Itu Pak Etek namonyo!"],
+    ["A19", "Itu Mak Tuo namonyo!"],
+    ["A20", "Itu Pak Tuo namonyo!"],
+    ["A21", "Itu Uwo namonyo!"],
+    ["A23", "Itu Uda namonyo!"],
+    ["A24", "Itu Uni namonyo!"],
+    ["A25", "Itu Amai namonyo!"],
+    ["A26", "Itu Mintuo namonyo!"],
+    ["A27", "Iyo nak, elok bana caro bahasamu."],
+    ["A28", "Ondeh, santun bana. Sanang hati mandanga."],
+    ["A29", "Iyo, rancak! Lah paham ambo."],
+    ["A30", "Iyo, tarimo kasih yo!"],
+    ["A31", "Eh, baitu caro mangecek ka urang tuo?"],
+    ["A32", "Hmm… kurang elok caro mangecek tu."],
+    ["A33", "Eh, kasar bana kato-kato tu."],
+    ["A34", "Kok bantuak itu mangecek ka ambo?"],
+];
+const normal = (t) => t.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+const KODE_REKAMAN = new Map(REKAMAN.map(([k, t]) => [normal(t), k]));
+export const kodeRekaman = (teks) => KODE_REKAMAN.get(normal(teks)) ?? null;
+
+let audioAktif = null;
+let urlAktif = null;
+
+function berhentiAudio() {
+    if (audioAktif) {
+        audioAktif.onended = audioAktif.onerror = null;
+        audioAktif.pause();
+        audioAktif = null;
+    }
+    if (urlAktif) URL.revokeObjectURL(urlAktif);
+    urlAktif = null;
+}
+
+function putar(src, onSelesai) {
+    return new Promise((resolve, reject) => {
+        const a = new Audio(src);
+        audioAktif = a;
+        a.onended = () => onSelesai?.();
+        a.onerror = () => reject(new Error('audio gagal'));
+        a.play().then(resolve, reject);
+    });
+}
+
+async function ambilSuaraModel(isi) {
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+    const r = await fetch('/api/suara', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'audio/wav', ...(token ? { 'X-CSRF-TOKEN': token } : {}) },
+        body: JSON.stringify(isi),
+    });
+    if (!r.ok) throw new Error('suara ' + r.status);
+    return URL.createObjectURL(await r.blob());
+}
+
+/**
+ * Bacakan teks dengan suara Etek. `tokoh` = nama tokoh komik (amak, mamak, paketek, uwo, ...);
+ * suara Etek diubah nadanya supaya cocok dengan tokoh itu.
+ * @param {string} teks
+ * @param {{ tokoh?: string, gender?: 'p'|'l', onSelesai?: () => void }} opsi
+ */
+export async function ucapkanEtek(teks, opsi = {}) {
+    hentikanSuara();
+    const bersih = teks.replace(/^[^:"]{1,24}:\s*/, '').replace(/[“”"]/g, '').trim();
+    if (!bersih) return false;
+    const tokoh = opsi.tokoh || 'etek';
+    const kode = kodeRekaman(bersih);
+    try {
+        if (kode && tokoh === 'etek') {
+            await putar(`/audio/etek/${kode}.mp3`, opsi.onSelesai);
+        } else {
+            urlAktif = await ambilSuaraModel(kode ? { kode, tokoh } : { teks: bersih, tokoh });
+            await putar(urlAktif, opsi.onSelesai);
+        }
+        return true;
+    } catch {
+        berhentiAudio();
+        if (kode) {
+            // layanan AI mati: rekaman asli tetap bisa diputar (suara Etek)
+            try {
+                await putar(`/audio/etek/${kode}.mp3`, opsi.onSelesai);
+                return true;
+            } catch {
+                berhentiAudio();
+            }
+        }
+        return ucapkan(bersih, opsi);
+    }
 }
