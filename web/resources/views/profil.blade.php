@@ -12,14 +12,21 @@
     <section class="panel relative overflow-hidden p-6 md:p-8" data-ungkap-grup>
         <div class="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgba(229,168,35,.25),transparent)]" aria-hidden="true"></div>
         <div class="relative grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
-            <div class="ungkap relative mx-auto">
-                <div class="relative size-32 overflow-hidden rounded-full bg-gradient-to-br from-[#fff4d6] to-[#f3d79a] ring-4 ring-white shadow-[0_14px_30px_-16px_rgba(90,40,10,.6)]">
-                    <img :src="$store.akun.avatar === 'kerbau' ? '/img/kerbau.webp' : '/img/etek.webp'" alt="" class="absolute inset-x-0 top-1 mx-auto w-[92%] transition duration-500" :class="$store.akun.avatar === 'etek' && 'translate-y-1 scale-[1.55] origin-top'">
-                </div>
-                <div class="absolute -bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full bg-white p-1 shadow-md ring-1 ring-emas/30" role="group" aria-label="Pilih avatar">
-                    <button type="button" x-on:click="gantiAvatar('etek')" class="rounded-full px-2.5 py-1 text-[11px] font-bold transition" :class="$store.akun.avatar === 'etek' ? 'bg-marun text-white' : 'text-arang/60 hover:bg-krem'">Etek</button>
-                    <button type="button" x-on:click="gantiAvatar('kerbau')" class="rounded-full px-2.5 py-1 text-[11px] font-bold transition" :class="$store.akun.avatar === 'kerbau' ? 'bg-marun text-white' : 'text-arang/60 hover:bg-krem'">Kerbau</button>
-                </div>
+            {{-- foto profil berupa koin dua sisi: ketuk untuk membalik (Etek <-> Kerbau) --}}
+            <div class="ungkap relative mx-auto [perspective:700px]">
+                <button type="button" x-on:click="gantiAvatar($store.akun.avatar === 'kerbau' ? 'etek' : 'kerbau')"
+                        class="group relative block size-32 cursor-pointer rounded-full outline-none focus-visible:ring-4 focus-visible:ring-emas/50"
+                        :aria-label="'Foto profil: ' + ($store.akun.avatar === 'kerbau' ? 'Kerbau' : 'Etek') + '. Ketuk untuk membalik.'" title="Ketuk untuk membalik foto">
+                    <span class="relative block size-full transition-transform duration-700 ease-[cubic-bezier(.4,1.6,.5,1)] [transform-style:preserve-3d] group-hover:scale-[1.04]"
+                          :style="$store.akun.avatar === 'kerbau' ? 'transform: rotateY(180deg)' : ''">
+                        <span class="absolute inset-0 overflow-hidden rounded-full bg-gradient-to-br from-[#fff4d6] to-[#f3d79a] ring-4 ring-white shadow-[0_14px_30px_-16px_rgba(90,40,10,.6)] [backface-visibility:hidden]">
+                            <img src="/img/etek.webp" alt="" class="absolute inset-x-0 top-1 mx-auto w-[92%] origin-top translate-y-1 scale-[1.55]">
+                        </span>
+                        <span class="absolute inset-0 overflow-hidden rounded-full bg-gradient-to-br from-[#fff4d6] to-[#f3d79a] ring-4 ring-white shadow-[0_14px_30px_-16px_rgba(90,40,10,.6)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                            <img src="/img/kerbau.webp" alt="" class="absolute inset-x-0 top-1 mx-auto w-[92%]">
+                        </span>
+                    </span>
+                </button>
             </div>
             <div class="ungkap text-center md:text-left">
                 <p class="text-sm font-semibold text-emas-tua" x-text="$store.akun.gelar"></p>
