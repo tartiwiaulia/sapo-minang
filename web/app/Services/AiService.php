@@ -51,8 +51,15 @@ class AiService
     {
         try {
             $r = Http::timeout(3)->get($this->url.'/kesehatan');
+            if (! $r->ok()) {
+                return ['ok' => false, 'galat' => 'HTTP '.$r->status()];
+            }
 
-            return $r->ok() ? ($r->json() + ['ok' => true]) : ['ok' => false, 'galat' => 'HTTP '.$r->status()];
+            $json = $r->json();
+
+            return is_array($json)
+                ? ($json + ['ok' => false])
+                : ['ok' => false, 'galat' => 'Respon layanan AI tidak valid'];
         } catch (\Throwable $e) {
             return ['ok' => false, 'galat' => $e->getMessage()];
         }

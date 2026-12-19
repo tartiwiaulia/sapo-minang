@@ -26,13 +26,14 @@ TANDA_TANYA_ADAT = re.compile(
     r"apa itu|apaan|apa arti|artinya|maksudnya|maksud|jelaskan|ceritakan|cerita|"
     r"kenapa|mengapa|tradisi|peran|tugas|fungsi|sejarah|bagaimana|beda|perbedaan|"
     r"aturan|dilarang|larangan|makna|asal|punya siapa|buat apa|dipake buat|kegunaan|"
-    r"\b(?:itu|tu|ni|nih)\s+(?:apa|siapa|apo)\b",
+    r"\b(?:itu|tu|ni|nih)\s+(?:apa|apo)\b",
     re.I,
 )
 
 # kata sapaan di pertanyaan -> sinyal "ini pertanyaan hubungan, bukan adat"
 KATA_HUBUNGAN = re.compile(
-    r"\b(?:panggil|sapa|memanggil|sebut|sebutan|aku\s+panggil|kupanggil|namanya)\b", re.I
+    r"\b(?:panggil\w*|dipanggil|manggil\w*|sapa\w*|memanggil|sebut\w*|aku\s+panggil|kupanggil|namanya)\b",
+    re.I,
 )
 
 

@@ -31,26 +31,51 @@ TFIDF = BASE / "tfidf_gabungan.joblib"
 HUBUNGAN_JS = BASE / "ai2_data" / "hubungan.js"
 KARTU_CSV = BASE / "ai4_data" / "kartu_adat_ai4.csv"
 
-STATE: dict = {"ai1": None, "ai3": None, "ai4": None, "siap": False, "galat": None, "mulai": None}
+STATE: dict = {
+    "ai1": None,
+    "ai3": None,
+    "ai4": None,
+    "siap": False,
+    "galat": None,
+    "galat_detail": {},
+    "mulai": None,
+}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     t0 = time.time()
     STATE["mulai"] = t0
+    galat_detail: dict[str, str] = {}
+
     try:
         from ai1_layanan import AI1
-        from ai3_layanan import AI3
-        from ai4_layanan import AI4
 
         STATE["ai1"] = AI1(str(MODEL_AI1))
-        STATE["ai3"] = AI3(str(MODEL_AI3), str(TFIDF))
-        STATE["ai4"] = AI4(KARTU_CSV)
-        STATE["siap"] = True
-        print(f"[ai-service] model siap dalam {time.time() - t0:.1f} dtk", flush=True)
     except Exception as e:  # noqa: BLE001
-        STATE["galat"] = f"{type(e).__name__}: {e}"
-        print(f"[ai-service] GAGAL memuat model: {STATE['galat']}", flush=True)
+        galat_detail["ai1"] = f"{type(e).__name__}: {e}"
+
+    try:
+        from ai3_layanan import AI3
+
+        STATE["ai3"] = AI3(str(MODEL_AI3), str(TFIDF))
+    except Exception as e:  # noqa: BLE001
+        galat_detail["ai3"] = f"{type(e).__name__}: {e}"
+
+    try:
+        from ai4_layanan import AI4
+
+        STATE["ai4"] = AI4(KARTU_CSV)
+    except Exception as e:  # noqa: BLE001
+        galat_detail["ai4"] = f"{type(e).__name__}: {e}"
+
+    STATE["galat_detail"] = galat_detail
+    STATE["siap"] = all(STATE[k] is not None for k in ("ai1", "ai3", "ai4"))
+    if galat_detail:
+        STATE["galat"] = "; ".join(f"{k}: {v}" for k, v in galat_detail.items())
+        print(f"[ai-service] sebagian model gagal dimuat: {STATE['galat']}", flush=True)
+    else:
+        print(f"[ai-service] semua model siap dalam {time.time() - t0:.1f} dtk", flush=True)
     yield
 
 
@@ -73,7 +98,14 @@ class NilaiIn(BaseModel):
     sapaan: str | None = None
 
 
-def _harus_siap() -> None:
+def _harus_siap(nama: str | None = None) -> None:
+    if nama is not None:
+        if STATE.get(nama) is None:
+            from fastapi import HTTPException
+
+            detail = STATE.get("galat_detail", {}).get(nama) or "model sedang dimuat atau belum tersedia"
+            raise HTTPException(status_code=503, detail=f"Layanan {nama} belum siap: {detail}")
+        return
     if not STATE["siap"]:
         from fastapi import HTTPException
 
@@ -90,13 +122,14 @@ def kesehatan():
             "ai4": STATE["ai4"] is not None,
         },
         "galat": STATE["galat"],
+        "galat_detail": STATE["galat_detail"],
         "detik_sejak_mulai": round(time.time() - (STATE["mulai"] or time.time()), 1),
     }
 
 
 @app.post("/ai1/tanya")
 def ai1_tanya(body: TanyaIn):
-    _harus_siap()
+    _harus_siap("ai1")
     t0 = time.time()
     hasil = STATE["ai1"].tanya(body.kalimat)
     hasil["latensi_ms"] = round((time.time() - t0) * 1000)
@@ -105,7 +138,7 @@ def ai1_tanya(body: TanyaIn):
 
 @app.post("/ai3/nilai")
 def ai3_nilai(body: NilaiIn):
-    _harus_siap()
+    _harus_siap("ai3")
     posisi = body.posisi if body.posisi in ("lebih tua", "lebih muda", "sebaya", "disegani") else "sebaya"
     t0 = time.time()
     hasil = STATE["ai3"].nilai(body.kalimat, posisi, body.sapaan)
@@ -115,7 +148,7 @@ def ai3_nilai(body: NilaiIn):
 
 @app.post("/ai4/cari")
 def ai4_cari(body: TanyaIn):
-    _harus_siap()
+    _harus_siap("ai4")
     t0 = time.time()
     hasil = STATE["ai4"].cari(body.kalimat)
     hasil["niat_adat"] = STATE["ai4"].niat_adat(body.kalimat)

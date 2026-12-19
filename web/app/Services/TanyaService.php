@@ -36,6 +36,8 @@ class TanyaService
         'ayah' => 'Ayahmu',
         'saudara_lk' => 'Saudara laki-lakimu',
         'saudara_pr' => 'Saudara perempuanmu',
+        'pasangan' => 'Pasanganmu',
+        'anak' => 'Anakmu',
     ];
 
     private const LANJUT = [
@@ -46,6 +48,17 @@ class TanyaService
         'anak' => 'anaknya',
         'suami' => 'suaminya',
         'istri' => 'istrinya',
+        'pasangan' => 'pasangannya',
+    ];
+
+    /** Kode hubungan yang saat ini sudah punya simpul koordinat di pohon keluarga frontend (pohon.js). */
+    private const POHON_DIDUKUNG = [
+        'ibu', 'ayah', 'saudara_lk_ibu', 'saudara_pr_ibu', 'suami_saudara_pr_ibu',
+        'istri_saudara_lk_ibu', 'saudara_pr_ayah', 'saudara_lk_ayah', 'suami_saudara_pr_ayah',
+        'nenek_ibu', 'kakek_ibu', 'nenek_ayah', 'kakek_ayah',
+        'saudara_lk', 'saudara_pr', 'anak_saudara_pr', 'anak_saudara_lk',
+        'suami_saudara_pr', 'istri_saudara_lk',
+        'anak_saudara_lk_ibu', 'anak_saudara_pr_ibu', 'anak_saudara_pr_ayah',
     ];
 
     private const CHIP_CONTOH = ['Suami etek aku panggil apa?', 'Apa itu bako?', 'Uwo itu siapa?', 'Peran mamak apa?'];
@@ -62,22 +75,30 @@ class TanyaService
         $mulai = microtime(true);
 
         // 1) AI 4: pertanyaan adat ("apa itu bako?", "peran mamak apa?")
-        $ai4 = $this->ai->ai4Cari($teks);
-        if (($ai4['niat_adat'] ?? false) === true) {
-            $hasil = ($ai4['kartu'] ?? null) ? $this->kartuAdat($ai4['kartu']) : $this->kartuAdatKosong();
-            $hasil['meta'] = ['waktu_ms' => (int) round((microtime(true) - $mulai) * 1000), 'mode' => 'ai4', 'skor' => $ai4['skor'] ?? null];
+        //    Bila AI 4 belum tersedia, lanjutkan ke AI 1 jika pertanyaannya soal sapaan.
+        try {
+            $ai4 = $this->ai->ai4Cari($teks);
+            if (($ai4['niat_adat'] ?? false) === true) {
+                $hasil = ($ai4['kartu'] ?? null) ? $this->kartuAdat($ai4['kartu']) : $this->kartuAdatKosong();
+                $hasil['meta'] = ['waktu_ms' => (int) round((microtime(true) - $mulai) * 1000), 'mode' => 'ai4', 'skor' => $ai4['skor'] ?? null];
 
-            return $hasil;
+                return $hasil;
+            }
+        } catch (\Throwable $e) {
+            // Jika AI 4 gagal namun pertanyaan jelas bukan pertanyaan adat, biarkan AI 1 mencoba menjawab.
+            if ($this->terlihatPertanyaanAdat($teks)) {
+                throw $e;
+            }
         }
 
         // 2) AI 1: kalimat -> kode hubungan
         $ai1 = $this->ai->ai1Tanya($teks);
 
         $hasil = match ($ai1['hasil'] ?? '') {
-            'ok' => $this->dariLabel($ai1['label'], $pohon),
+            'ok' => $this->dariLabel($ai1['label'] ?? '', $pohon),
             'tanya_balik' => $this->kartuTanyaBalik($ai1['pilihan'] ?? []),
             'di_luar_topik' => $this->kartuTolak('Aku cuma bisa bantu soal sapaan, nada bicara, dan adat keluarga Minang. Coba salah satu ini:'),
-            'di_luar_daftar' => $this->kartuTolak('Hubungan itu belum ada di daftar kami (baru 22 hubungan). Kami sedang menambahkannya.'),
+            'di_luar_daftar' => $this->kartuTolak('Hubungan itu belum ada di daftar kami (baru 28 hubungan). Kami sedang menambahkannya.'),
             default => $this->kartuTolak('Maaf, aku belum bisa membaca pertanyaan itu. Coba tulis dengan kalimat lain, ya.'),
         };
 
@@ -101,6 +122,7 @@ class TanyaService
         $langkah = array_values(array_filter(array_map('trim', explode('>', (string) $h->jalur))));
         $sudahAda = in_array($kode, $pohon, true);
         $penuh = count($pohon) >= 15;
+        $bisaDiPohon = in_array($kode, self::POHON_DIDUKUNG, true);
 
         return [
             'jenis_kartu' => 'jalur',
@@ -124,8 +146,8 @@ class TanyaService
                 ],
             ],
             'chip' => [],
-            'boleh_simpan' => ! $sudahAda && ! $penuh,
-            'alasan_tidak_simpan' => $sudahAda ? 'sudah_ada' : ($penuh ? 'pohon_penuh' : null),
+            'boleh_simpan' => $bisaDiPohon && ! $sudahAda && ! $penuh,
+            'alasan_tidak_simpan' => ! $bisaDiPohon ? 'belum_di_pohon' : ($sudahAda ? 'sudah_ada' : ($penuh ? 'pohon_penuh' : null)),
         ];
     }
 
@@ -136,9 +158,7 @@ class TanyaService
             return $kartu;
         }
 
-        // AI 1 bisa mengeluarkan label yang belum ada di tabel hubungan (mis. 28 hubungan baru).
-        // Untuk sekarang: tanya balik ke daftar nama, supaya user memilih.
-        return $this->kartuTanyaBalik([$label]);
+        return $this->kartuTolak('Hubungan itu belum tersedia di kamus kami. Coba tanyakan dengan kalimat lain atau pilih contoh ini:');
     }
 
     /** Kartu adat dari AI 4 (isi kartu di tabel kartu_adat). */
@@ -186,7 +206,14 @@ class TanyaService
         $nama = Hubungan::whereIn('kode', $pilihan)->pluck('nama', 'kode')->all();
         $chip = [];
         foreach ($pilihan as $kode) {
-            $chip[] = $nama[$kode] ?? $kode;
+            if (isset($nama[$kode])) {
+                $chip[] = $nama[$kode];
+            }
+        }
+        $chip = array_values(array_unique(array_slice($chip, 0, 4)));
+
+        if ($chip === []) {
+            return $this->kartuTolak('Pertanyaanmu agak ambigu. Bisa diperjelas dari pihak ibu atau ayah, atau coba salah satu ini:');
         }
 
         return [
@@ -196,9 +223,15 @@ class TanyaService
                 'depan' => ['pertanyaan' => 'Maksudmu yang mana? Pilih salah satu.'],
                 'belakang' => [],
             ],
-            'chip' => array_slice($chip, 0, 4),
+            'chip' => $chip,
             'boleh_simpan' => false,
         ];
+    }
+
+    private function terlihatPertanyaanAdat(string $teks): bool
+    {
+        return (bool) preg_match('/apa itu|apaan|apa arti|artinya|maksudnya|jelaskan|ceritakan|kenapa|mengapa|tradisi|peran|tugas|fungsi|sejarah|aturan|larangan|makna/i', $teks)
+            && ! preg_match('/\b(?:panggil\w*|sapa\w*|memanggil|sebut\w*)\b/i', $teks);
     }
 
     private function kartuTolak(string $ringkas): array

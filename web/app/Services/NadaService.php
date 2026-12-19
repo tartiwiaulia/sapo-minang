@@ -21,17 +21,20 @@ class NadaService
         'disegani' => 'malereang',
     ];
 
-    /** Gaya yang seharusnya untuk tiap kode hubungan (usulan; sama dengan mock SEHARUSNYA). */
+    /** Gaya yang seharusnya untuk tiap kode hubungan (usulan; sama dengan mock SEHARUSNYA + 6 hubungan baru). */
     private const SEHARUSNYA = [
         'ibu' => 'mandaki', 'ayah' => 'mandaki', 'saudara_lk_ibu' => 'mandaki', 'saudara_pr_ibu' => 'mandaki',
         'saudara_pr_ayah' => 'mandaki', 'saudara_lk_ayah' => 'mandaki', 'nenek_ibu' => 'mandaki', 'kakek_ibu' => 'mandaki',
         'nenek_ayah' => 'mandaki', 'kakek_ayah' => 'mandaki',
         'suami_saudara_pr_ibu' => 'malereang', 'suami_saudara_pr_ayah' => 'malereang', 'istri_saudara_lk_ibu' => 'malereang',
-        'suami_saudara_pr' => 'malereang', 'istri_saudara_lk' => 'malereang',
+        'istri_saudara_lk_ayah' => 'malereang', 'suami_saudara_pr' => 'malereang', 'istri_saudara_lk' => 'malereang',
+        'mertua_lk' => 'malereang', 'mertua_pr' => 'malereang',
         'saudara_lk' => 'mandata', 'saudara_pr' => 'mandata', 'anak_saudara_lk_ibu' => 'mandata', 'anak_saudara_pr_ibu' => 'mandata',
-        'anak_saudara_pr_ayah' => 'mandata', 'teman' => 'mandata',
-        'anak_saudara_pr' => 'manurun', 'anak_saudara_lk' => 'manurun',
+        'anak_saudara_pr_ayah' => 'mandata', 'anak_saudara_lk_ayah' => 'mandata', 'teman' => 'mandata',
+        'anak_saudara_pr' => 'manurun', 'anak_saudara_lk' => 'manurun', 'menantu' => 'manurun', 'cucu' => 'manurun',
     ];
+
+    private const BUKAN_SAPAAN = ['sebut nama', 'sebut gelar', '[?]'];
 
     private const SARAN = [
         'mandaki' => 'Untuk :sapaan, pakai gaya mandaki: sebut ":sapaan" sebagai pengganti "kamu", pakai "ambo", dan sampaikan sambil minta izin atau memohon.',
@@ -53,9 +56,10 @@ class NadaService
 
         $seharusnya = self::SEHARUSNYA[$penerimaKode] ?? 'mandaki';
         $posisi = array_search($seharusnya, self::POSISI_KE_GAYA, true) ?: 'lebih tua';
-        $sapaan = $penerimaKode === 'teman'
-            ? 'temanmu'
-            : (Hubungan::find($penerimaKode)?->sapaan_utama ?? 'dia');
+        $sapaanDb = $penerimaKode === 'teman' ? 'temanmu' : Hubungan::find($penerimaKode)?->sapaan_utama;
+        $sapaan = (! $sapaanDb || in_array(mb_strtolower($sapaanDb), self::BUKAN_SAPAAN, true))
+            ? ($seharusnya === 'manurun' ? 'Nak' : 'dia')
+            : $sapaanDb;
 
         $ai = $this->ai->ai3Nilai($teks, $posisi, $sapaan);
         $gaya = $ai['gaya'] ?? 'mandata';
@@ -68,7 +72,7 @@ class NadaService
         }
 
         // temuan dari penulis_ulang: [{jenis, kata, alasan}]
-        $temuan = $ai['temuan'] ?? [];
+        $temuan = array_values($ai['temuan'] ?? []);
         $potong = array_map(fn ($t) => ($t['jenis'] ?? '') === 'kasar' ? 30 : (($t['jenis'] ?? '') === 'panggil' ? 25 : 12), $temuan);
         $skorSopan = max(0, 100 - array_sum($potong));
         $tingkat = $skorSopan >= 80 ? 'sopan' : ($skorSopan >= 50 ? 'kurang' : 'tidak');
@@ -76,7 +80,12 @@ class NadaService
         $kataDiganti = [];
         foreach ($temuan as $t) {
             if (! empty($t['kata'])) {
-                $kataDiganti[] = ['dari' => $t['kata'], 'ke' => ''];
+                $ke = match ($t['jenis'] ?? '') {
+                    'diri' => 'ambo',
+                    'kamu' => $sapaan,
+                    default => '',
+                };
+                $kataDiganti[] = ['dari' => $t['kata'], 'ke' => $ke];
             }
         }
 

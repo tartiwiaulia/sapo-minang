@@ -68,7 +68,8 @@ class AI1:
         if label in ('di_luar_topik', 'di_luar_daftar'):
             return {'hasil': label, 'yakin': round(yakin, 3)}
         if label == 'tanya_balik':
-            return {'hasil': 'tanya_balik', 'pilihan': self._pilihan(teks, []), 'yakin': round(yakin, 3)}
+            calon = [self.label[i] for i in urut[:5] if self.label[i] not in KHUSUS][:3]
+            return {'hasil': 'tanya_balik', 'pilihan': self._pilihan(teks, calon), 'yakin': round(yakin, 3)}
         if yakin < self.ambang:  # model ragu: 2-3 label teratas jadi pilihan
             calon = [self.label[i] for i in urut[:4] if self.label[i] not in KHUSUS][:3]
             return {'hasil': 'tanya_balik', 'pilihan': calon, 'yakin': round(yakin, 3)}

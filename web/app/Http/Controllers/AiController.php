@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LogAi;
 use App\Services\AiService;
 use App\Services\NadaService;
 use App\Services\TanyaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /**
  * API untuk frontend (tanya.js):
@@ -31,10 +33,18 @@ class AiController extends Controller
             'pohon.*' => ['string', 'max:40'],
         ]);
 
+        $mulai = microtime(true);
+
         try {
-            return response()->json($this->tanya->tanya($data['teks'], $data['pohon'] ?? []));
+            $hasil = $this->tanya->tanya($data['teks'], $data['pohon'] ?? []);
+            $layanan = ($hasil['meta']['mode'] ?? '') === 'ai4' ? 'ai4' : 'ai1';
+            $this->catatLog($layanan, $data, $hasil, $hasil['meta']['waktu_ms'] ?? null);
+
+            return response()->json($hasil);
         } catch (\Throwable $e) {
             report($e);
+            $latensi = (int) round((microtime(true) - $mulai) * 1000);
+            $this->catatLog('router', $data, null, $latensi, $e->getMessage());
 
             return response()->json([
                 'jenis_kartu' => 'tolak',
@@ -56,10 +66,17 @@ class AiController extends Controller
             'penerima' => ['required', 'string', 'max:40'],
         ]);
 
+        $mulai = microtime(true);
+
         try {
-            return response()->json($this->nada->nilai($data['teks'], $data['penerima']));
+            $hasil = $this->nada->nilai($data['teks'], $data['penerima']);
+            $this->catatLog('ai3', $data, $hasil, $hasil['meta']['waktu_ms'] ?? null);
+
+            return response()->json($hasil);
         } catch (\Throwable $e) {
             report($e);
+            $latensi = (int) round((microtime(true) - $mulai) * 1000);
+            $this->catatLog('ai3', $data, null, $latensi, $e->getMessage());
 
             return response()->json([
                 'jenis_kartu' => 'tolak',
@@ -77,5 +94,20 @@ class AiController extends Controller
     public function kesehatan(): JsonResponse
     {
         return response()->json($this->ai->kesehatan());
+    }
+
+    private function catatLog(string $layanan, array $input, ?array $output, ?int $latensiMs, ?string $galat = null): void
+    {
+        try {
+            LogAi::create([
+                'layanan' => $layanan,
+                'input_json' => $input,
+                'output_json' => $output,
+                'latensi_ms' => $latensiMs,
+                'galat' => $galat !== null ? Str::limit($galat, 255, '') : null,
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

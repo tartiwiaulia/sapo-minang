@@ -548,6 +548,15 @@ export function buatPohon(ref, { onPilih } = {}) {
         },
         /** tampilkan simpul hantu dan nyalakan jalurnya (pohon belum berubah) */
         pratinjau(kode) {
+            if (!POS[kode] || !HUBUNGAN[kode]) {
+                if (hantu || jejak.length) {
+                    idAlur++;
+                    hantu = null;
+                    jejak = [];
+                    render();
+                }
+                return;
+            }
             idAlur++;
             const urutan = urutanJalur(kode);
             const baru = urutan.filter((k) => k !== 'aku' && !anggota.includes(k) && !simpul.has(k));

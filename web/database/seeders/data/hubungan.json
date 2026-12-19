@@ -571,5 +571,160 @@
   ],
   "catatan": null,
   "status": "belum_dicek"
+ },
+ {
+  "kode": "anak_saudara_lk_ayah",
+  "id_tabel": "A23",
+  "nama": "Anak saudara laki-laki ayah",
+  "pendek": "anak pak tuo/etek",
+  "jalur": "ayah > saudara_lk > anak",
+  "sapaan": [
+   "Uda",
+   "Uni (kalau lebih tua)",
+   "sebut nama (kalau lebih muda)"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Uni",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 0,
+  "peran": "Sukunya ikut ibunya, bukan ayahnya, jadi biasanya berbeda suku dengan kita dan dengan bako.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S22",
+   "S58"
+  ],
+  "catatan": "Uda/Uni kalau lebih tua, sebut nama kalau lebih muda.",
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "istri_saudara_lk_ayah",
+  "id_tabel": "A24",
+  "nama": "Istri saudara laki-laki ayah",
+  "pendek": "istri pak tuo/etek",
+  "jalur": "ayah > saudara_lk > istri",
+  "sapaan": [
+   "[?]"
+  ],
+  "sapaan_utama": "[?]",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Masuk lewat pernikahan dengan saudara laki-laki ayah.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [],
+  "catatan": "Sapaannya belum ditemukan di sumber yang dibaca [?].",
+  "status": "perlu_revisi"
+ },
+ {
+  "kode": "mertua_lk",
+  "id_tabel": "A25",
+  "nama": "Ayah mertua",
+  "pendek": "ayah mertua",
+  "jalur": "pasangan > ayah",
+  "sapaan": [
+   "Apak",
+   "Abak",
+   "Ayah",
+   "Apa"
+  ],
+  "sapaan_utama": "Apak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Abak, Ayah, Apa",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Orang tua pasangan; dihormati dengan bahasa halus (kato malereang).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "mertua_pr",
+  "id_tabel": "A26",
+  "nama": "Ibu mertua",
+  "pendek": "ibu mertua",
+  "jalur": "pasangan > ibu",
+  "sapaan": [
+   "Amak",
+   "Amai",
+   "Ibu",
+   "Mak"
+  ],
+  "sapaan_utama": "Amak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Amai, Ibu, Mak",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Mintuo: orang tua pasangan; dihormati dengan bahasa halus (kato malereang).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "menantu",
+  "id_tabel": "A27",
+  "nama": "Menantu",
+  "pendek": "menantu",
+  "jalur": "anak > pasangan",
+  "sapaan": [
+   "sebut gelar",
+   "sebut nama"
+  ],
+  "sapaan_utama": "sebut gelar",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "sebut nama",
+  "posisi_suku": "suku_lain",
+  "generasi": -1,
+  "peran": "Minantu: pasangan dari anak; pasangan hubungannya adalah mintuo (mertua).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S78",
+   "S77"
+  ],
+  "catatan": "Menantu laki-laki: sebut gelar atau Pak + nama anak; menantu perempuan: sebut nama atau Amak + nama anak.",
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "cucu",
+  "id_tabel": "A28",
+  "nama": "Cucu",
+  "pendek": "cucu",
+  "jalur": "anak > anak",
+  "sapaan": [
+   "sebut nama",
+   "Cucuang",
+   "Cuang",
+   "Cu",
+   "Yuang",
+   "Upiak"
+  ],
+  "sapaan_utama": "sebut nama",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Cucuang, Cuang, Cu, Yuang, Upiak",
+  "posisi_suku": "sasuku",
+  "generasi": -2,
+  "peran": "Cucu dari anak perempuan satu suku dengan kita; cucu dari anak laki-laki ikut suku ibunya.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": "Posisi suku tergantung jalur anak laki-laki atau perempuan.",
+  "status": "belum_dicek"
  }
 ]
