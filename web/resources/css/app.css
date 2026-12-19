@@ -2078,5 +2078,82 @@ html.jeda *::after {
     transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1);
     contain: paint;
 }
-.tirai.left-0.tirai-buka { transform: translate3d(-102%, 0, 0); }
-.tirai.right-0.tirai-buka { transform: translate3d(102%, 0, 0); }
+
+/* ===== tirai bioskop (menimpa gaya tirai lama) ===== */
+.tirai {
+    background:
+        /* lipatan kain: terang-gelap berulang seperti beludru */
+        repeating-linear-gradient(90deg,
+            rgba(0, 0, 0, 0.38) 0px, rgba(0, 0, 0, 0.05) 18px, rgba(255, 190, 150, 0.16) 34px,
+            rgba(0, 0, 0, 0.05) 50px, rgba(0, 0, 0, 0.38) 68px),
+        /* motif songket samar di kain */
+        var(--motif-saluak) 0 0 / 28px 28px,
+        linear-gradient(180deg, #a11d1d 0%, #7d1414 55%, #5c0e0e 100%);
+    background-blend-mode: normal, soft-light, normal;
+    border: 0;
+    transition:
+        transform 1.6s cubic-bezier(0.65, 0, 0.25, 1),
+        opacity 0.5s ease 1.25s;
+    will-change: transform, opacity;
+}
+.tirai-kiri { transform-origin: 0% 50%; box-shadow: inset -10px 0 18px -8px rgba(0, 0, 0, 0.55), 12px 0 30px -12px rgba(0, 0, 0, 0.5); }
+.tirai-kanan { transform-origin: 100% 50%; box-shadow: inset 10px 0 18px -8px rgba(0, 0, 0, 0.55), -12px 0 30px -12px rgba(0, 0, 0, 0.5); }
+/* rumbai emas di tepi tengah */
+.tirai-rumbai {
+    position: absolute;
+    inset-block: 0;
+    width: 7px;
+    background: repeating-linear-gradient(180deg, #ffd56a 0 6px, #c98a12 6px 10px);
+    box-shadow: 0 0 8px rgba(255, 200, 80, 0.55);
+}
+.tirai-kiri .tirai-rumbai { right: 0; }
+.tirai-kanan .tirai-rumbai { left: 0; }
+/* kain penutup atas (valance) dengan lekuk */
+.tirai-valance {
+    background:
+        radial-gradient(40px 26px at 40px 100%, transparent 98%, #5c0e0e 100%) 0 0 / 80px 100% repeat-x,
+        linear-gradient(180deg, #7d1414, #5c0e0e);
+    border-bottom: 3px solid #e5a823;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1) 0.9s;
+    will-change: transform;
+}
+/* dibuka: kain mengumpul ke tepi (lipatan merapat), lalu memudar */
+.tirai-kiri.tirai-buka { transform: translate3d(-4%, 0, 0) scaleX(0.14); opacity: 0; }
+.tirai-kanan.tirai-buka { transform: translate3d(4%, 0, 0) scaleX(0.14); opacity: 0; }
+.tirai-buka ~ .tirai-valance,
+.tirai-valance.tirai-buka { transform: translate3d(0, -110%, 0); }
+
+/* garis pohon: alas cokelat tua + garis emas terang di atasnya = selalu terbaca di atas kayu dan daun */
+.garis-alas {
+    fill: none;
+    stroke: #3a1a08;
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    opacity: 0.85;
+    pointer-events: none;
+}
+.garis-dasar {
+    stroke: #ffd447;
+    stroke-width: 3.6;
+    filter: drop-shadow(0 0 4px rgba(255, 210, 80, 0.7));
+}
+.garis-bayangan {
+    stroke: #fff1b0;
+    stroke-width: 3.6;
+    stroke-dasharray: 8 6;
+    filter: drop-shadow(0 0 4px rgba(255, 220, 110, 0.8));
+}
+
+/* ketebalan garis dihitung di layar (tidak ikut mengecil saat pohon diperkecil) */
+.garis-alas,
+.garis-dasar,
+.garis-bayangan,
+.garis-denyut,
+.garis-alur {
+    vector-effect: non-scaling-stroke;
+}
+.garis-alas { stroke-width: 6.5; }
+.garis-dasar, .garis-bayangan { stroke-width: 3; }
+.garis-denyut { stroke-width: 3; }
+.garis-alur { stroke-width: 4.5; }

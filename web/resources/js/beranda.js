@@ -43,18 +43,10 @@ export function beranda() {
                             requestAnimationFrame(() => {
                                 kiri.classList.add('tirai-buka');
                                 kanan.classList.add('tirai-buka');
-                                kanan.addEventListener(
-                                    'transitionend',
-                                    () => {
-                                        this.tiraiTerbuka = true;
-                                        selesai();
-                                    },
-                                    { once: true },
-                                );
-                                setTimeout(() => {
-                                    this.tiraiTerbuka = true;
-                                    selesai();
-                                }, 1700);
+                                kanan.parentElement.querySelector('.tirai-valance')?.classList.add('tirai-buka');
+                                // judul mulai muncul saat tirai setengah terbuka
+                                setTimeout(selesai, 750);
+                                setTimeout(() => (this.tiraiTerbuka = true), 1900);
                             }),
                         );
                     }),

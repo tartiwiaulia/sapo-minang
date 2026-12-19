@@ -19,8 +19,10 @@
 
     {{-- ===== TIRAI SONGKET (sekali per sesi) ===== --}}
     <div x-show="!tiraiTerbuka" x-transition:leave="transition-opacity duration-300" x-transition:leave-end="opacity-0" class="pointer-events-none fixed inset-0 z-[100] overflow-hidden" aria-hidden="true">
-        <div x-ref="tiraiKiri" class="tirai absolute inset-y-0 left-0 w-1/2 border-r-4 border-emas"></div>
-        <div x-ref="tiraiKanan" class="tirai absolute inset-y-0 right-0 w-1/2 border-l-4 border-emas"></div>
+        {{-- tirai bioskop: kain beludru berlipat, tersibak dan mengumpul ke tepi --}}
+        <div x-ref="tiraiKiri" class="tirai tirai-kiri absolute inset-y-0 left-0 w-[52%]"><span class="tirai-rumbai"></span></div>
+        <div x-ref="tiraiKanan" class="tirai tirai-kanan absolute inset-y-0 right-0 w-[52%]"><span class="tirai-rumbai"></span></div>
+        <div class="tirai-valance absolute inset-x-0 top-0 h-14"></div>
     </div>
 
     {{-- ===== HERO ===== --}}
@@ -66,7 +68,7 @@
                     <a href="{{ route('main') }}" class="tombol tombol-garis px-7 text-base">Coba Bamain</a>
                 </div>
                 <dl class="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-                    <div><dt class="text-arang/55">Hubungan keluarga</dt><dd class="font-display text-2xl font-semibold text-marun">22</dd></div>
+                    <div><dt class="text-arang/55">Hubungan keluarga</dt><dd class="font-display text-2xl font-semibold text-marun">28</dd></div>
                     <div><dt class="text-arang/55">Gaya bertutur</dt><dd class="font-display text-2xl font-semibold text-marun">4</dd></div>
                     <div><dt class="text-arang/55">Kalimat latihan</dt><dd class="font-display text-2xl font-semibold text-marun">500+</dd></div>
                 </dl>
@@ -308,7 +310,7 @@
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-marun">Main sambil belajar</p>
                 <h2 class="mt-3 font-display text-4xl font-semibold tracking-tight md:text-5xl">Latihan 1–2 menit, makin naik makin menantang</h2>
                 <ul class="mt-6 space-y-3 text-arang/80">
-                    <li class="flex gap-3"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-suku text-xs font-bold text-white">1</span><span><b>Tebak Sapaan</b>: ratusan kombinasi soal dari 22 hubungan, dengan nyawa, kombo, dan petunjuk.</span></li>
+                    <li class="flex gap-3"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-suku text-xs font-bold text-white">1</span><span><b>Tebak Sapaan</b>: ratusan kombinasi soal dari 28 hubungan, dengan nyawa, kombo, dan petunjuk.</span></li>
                     <li class="flex gap-3"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-oranye text-xs font-bold text-white">2</span><span><b>Sopan atau Tidak?</b>: geser ratusan kalimat sehari-hari, pelajari kapan harus mandaki atau malereang.</span></li>
                     <li class="flex gap-3"><span class="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-marun text-xs font-bold text-white">3</span><span><b>Tingkat Mudah → Sulit</b> terbuka seiring level. Selesaikan 3 misi harian untuk membuka Peti Songket.</span></li>
                 </ul>

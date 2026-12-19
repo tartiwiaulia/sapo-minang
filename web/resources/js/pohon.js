@@ -95,6 +95,10 @@ export function buatPohon(ref, { onPilih } = {}) {
     function buatGaris(kode, ada) {
         const { induk: dari, jenis } = induk(kode, ada);
         const d = jalurGaris(dari, kode, jenis);
+        // alas gelap di bawah garis emas supaya garis tidak menyatu dengan warna kayu/daun
+        const alas = document.createElementNS(ns, 'path');
+        alas.setAttribute('d', d);
+        alas.setAttribute('class', 'garis-alas');
         const garis = document.createElementNS(ns, 'path');
         garis.setAttribute('d', d);
         garis.setAttribute('class', 'garis-dasar');
@@ -102,8 +106,8 @@ export function buatPohon(ref, { onPilih } = {}) {
         denyut.setAttribute('d', d);
         denyut.setAttribute('class', 'garis-denyut');
         denyut.style.animationDelay = `${-Math.random() * 3.6}s`;
-        gGaris.append(garis, denyut);
-        return { garis, denyut, dari };
+        gGaris.append(alas, garis, denyut);
+        return { alas, garis, denyut, dari };
     }
 
     function tumbuh(kode, info) {
@@ -114,6 +118,10 @@ export function buatPohon(ref, { onPilih } = {}) {
             p.style.strokeDasharray = `${len}`;
             p.style.strokeDashoffset = `${len}`;
             info.denyut.style.opacity = '0';
+            if (info.alas) {
+                info.alas.style.strokeDasharray = `${len}`;
+                animate(info.alas, { strokeDashoffset: [len, 0] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] }).then(() => (info.alas.style.strokeDasharray = 'none'));
+            }
             animate(p, { strokeDashoffset: [len, 0] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] }).then(() => {
                 p.style.strokeDasharray = info.el.classList.contains('hantu') ? '' : 'none';
                 info.denyut.style.opacity = '';
@@ -149,7 +157,7 @@ export function buatPohon(ref, { onPilih } = {}) {
         for (const [kode, info] of simpul) {
             if (!target.has(kode)) {
                 simpul.delete(kode);
-                const lepas = [info.el, info.garis, info.denyut].filter(Boolean);
+                const lepas = [info.el, info.alas, info.garis, info.denyut].filter(Boolean);
                 animate(lepas, { opacity: 0 }, { duration: 0.3 }).then(() => lepas.forEach((n) => n.remove()));
             }
         }
@@ -165,6 +173,7 @@ export function buatPohon(ref, { onPilih } = {}) {
                 simpul.set(kode, info);
             }
             // garis selalu dihitung ulang (induk bisa berubah)
+            info.alas?.remove();
             info.garis?.remove();
             info.denyut?.remove();
             Object.assign(info, buatGaris(kode, target));
@@ -176,6 +185,7 @@ export function buatPohon(ref, { onPilih } = {}) {
                 // muncul nanti, saat cahaya alur sampai di simpul ini
                 info.el.querySelector('.simpul-papan').style.opacity = '0';
                 info.garis.style.opacity = '0';
+                info.alas.style.opacity = '0';
                 info.denyut.style.opacity = '0';
             } else if (!adaSebelumnya || tumbuhkan.includes(kode)) tumbuh(kode, info);
         }
@@ -230,6 +240,7 @@ export function buatPohon(ref, { onPilih } = {}) {
             const papan = info.el.querySelector('.simpul-papan');
             if (tahan.has(k)) {
                 if (info.garis) animate(info.garis, { opacity: [0, 1] }, { duration: 0.3 });
+                if (info.alas) animate(info.alas, { opacity: [0, 1] }, { duration: 0.3 });
                 if (info.denyut) info.denyut.style.opacity = '';
                 animate(papan, { opacity: [0, 1], scale: [0.5, 1.08, 1], y: [-8, 0] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
             } else {
