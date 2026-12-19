@@ -1,10 +1,12 @@
-@props(['teks' => 'Mau manggil siapa hari ini?', 'sapa' => true, 'jeda' => 1800, 'gelembungKiri' => false])
+@props(['teks' => 'Mau manggil siapa hari ini?', 'sapa' => true, 'jeda' => 1800, 'gelembungKiri' => false, 'bayang' => true])
 {{-- Etek: pemandu. Dua pose (diam, melambai) bertukar mulus; suntiang berputar pelan dan berkilau. --}}
 <div x-data="etek({ teks: @js($teks), sapa: @js($sapa), jeda: @js($jeda) })" {{ $attributes->merge(['class' => 'relative select-none']) }}>
     <button type="button" class="group relative block w-full cursor-pointer focus-visible:outline-none" x-on:click="lambai()" x-on:mouseenter="lambai()" aria-label="Etek, pemandu SapoMinang. Sentuh untuk menyapa">
         <div class="etek-ambang relative" x-ref="badan">
-            {{-- bayangan di kaki --}}
-            <span class="absolute -bottom-1 left-1/2 h-4 w-2/3 -translate-x-1/2 rounded-[50%] bg-arang/15 blur-md" aria-hidden="true"></span>
+            @if ($bayang)
+                {{-- bayangan di kaki --}}
+                <span class="absolute -bottom-1 left-1/2 h-4 w-2/3 -translate-x-1/2 rounded-[50%] bg-arang/15 blur-md" aria-hidden="true"></span>
+            @endif
             <div class="relative" style="aspect-ratio: 598 / 955">
                 <template x-for="(src, nama) in POSE" :key="nama">
                     <img :src="src" alt="" draggable="false"

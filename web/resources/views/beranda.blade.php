@@ -38,18 +38,18 @@
         <div class="awan absolute left-[6%] top-[12%] -z-10 h-10 w-44 rounded-full bg-white/80 blur-md" aria-hidden="true"></div>
         <div class="awan absolute right-[12%] top-[20%] -z-10 h-8 w-36 rounded-full bg-white/70 blur-md" style="animation-delay: -25s" aria-hidden="true"></div>
 
-        {{-- Bukit Barisan 3 lapis (parallax), warna hijau-biru lembut supaya tidak sepia --}}
-        <svg data-kedalaman="0.4" class="absolute inset-x-[-4%] bottom-[20%] -z-10 h-[36%] w-[108%]" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 220 L120 120 L210 170 L330 60 L450 160 L560 90 L700 180 L820 70 L950 150 L1060 100 L1200 170 V300 H0z" fill="#b9c7b0" opacity=".55"/>
+        {{-- Bukit Barisan 3 lapis (parallax), semua rata bawah agar tidak ada garis potong mendatar --}}
+        <svg data-kedalaman="0.4" class="pointer-events-none absolute inset-x-[-4%] bottom-0 -z-10 h-[48%] w-[108%]" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 190 L120 90 L210 140 L330 35 L450 130 L560 60 L700 150 L820 45 L950 125 L1060 75 L1200 140 V360 H0z" fill="#b9c7b0" opacity=".5"/>
         </svg>
-        <svg data-kedalaman="0.8" class="absolute inset-x-[-4%] bottom-[10%] -z-10 h-[32%] w-[108%]" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 240 C150 120 260 200 380 140 S 600 60 720 150 S 960 110 1080 160 L1200 140 V300 H0z" fill="#8fab86" opacity=".55"/>
+        <svg data-kedalaman="0.8" class="pointer-events-none absolute inset-x-[-4%] bottom-0 -z-10 h-[34%] w-[108%]" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 160 C150 70 260 135 380 85 S 600 20 720 100 S 960 65 1080 110 L1200 95 V300 H0z" fill="#8fab86" opacity=".55"/>
         </svg>
-        <svg data-kedalaman="1.4" class="absolute inset-x-[-4%] bottom-0 -z-10 h-[22%] w-[108%]" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 120 C200 60 380 130 600 90 S 980 50 1200 100 V200 H0z" fill="#5f8a55" opacity=".6"/>
+        <svg data-kedalaman="1.4" class="pointer-events-none absolute inset-x-[-4%] bottom-0 -z-10 h-[20%] w-[108%]" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 95 C220 40 420 115 640 75 S 990 35 1200 85 V200 H0z" fill="#6d9661" opacity=".65"/>
         </svg>
 
-        <div class="mx-auto grid max-w-7xl items-end gap-6 px-5 pb-4 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-14">
+        <div class="mx-auto grid max-w-7xl items-end gap-6 px-5 pb-0 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-14">
             <div class="relative z-10 pb-6 md:pb-24">
                 <p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-marun shadow-sm ring-1 ring-emas/40">
                     <x-ikon-gonjong class="h-3.5 w-4" /> Kekerabatan Minangkabau, dihitung dengan aturan adat
@@ -73,22 +73,25 @@
                 </dl>
             </div>
 
-            <div class="relative h-[24rem] sm:h-[30rem] md:h-[36rem]">
-                <div data-kedalaman="1" class="absolute bottom-6 right-[-6%] w-[66%] md:right-[-8%]">
+            <div class="relative h-[24rem] sm:h-[30rem] md:h-[35rem]">
+                {{-- latar belakang kiri: Jam Gadang bertumpu di balik bukit depan --}}
+                <img data-kedalaman="0.6" src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="absolute bottom-[13%] left-[2%] z-0 w-[18%] opacity-85 drop-shadow-[0_12px_16px_rgba(40,50,20,.18)]">
+                {{-- tengah-kanan: Rumah Gadang --}}
+                <div data-kedalaman="1" class="absolute bottom-3 right-[-4%] z-[1] w-[66%] md:right-[-6%]">
                     <div class="relative">
                         <span class="gonjong-nyala absolute left-[8%] top-[0%] size-[18%] rounded-full" aria-hidden="true"></span>
                         <span class="gonjong-nyala absolute left-[33%] top-[5%] size-[16%] rounded-full" style="animation-delay: -1.6s" aria-hidden="true"></span>
                         <img src="/img/rumah-gadang.webp" alt="Rumah gadang" class="relative w-full drop-shadow-[0_18px_22px_rgba(40,50,20,.3)]">
                     </div>
                 </div>
-                <img data-kedalaman="0.6" src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="absolute bottom-[22%] left-[0%] w-[15%] opacity-75 drop-shadow-[0_10px_12px_rgba(40,50,20,.2)]">
-                <div class="absolute bottom-2 left-[18%] w-[40%] md:left-[14%]">
-                    <x-etek teks="Mau manggil siapa hari ini?" />
+                {{-- depan kiri: Etek menempel ke tepi bawah (ombak menutup potongan bawahnya) --}}
+                <div class="absolute -bottom-6 left-[12%] z-10 w-[40%] sm:-bottom-8 md:left-[10%]">
+                    <x-etek teks="Mau manggil siapa hari ini?" :bayang="false" />
                 </div>
             </div>
         </div>
-        {{-- sambungan lembut ke bagian gelap --}}
-        <svg class="sambung-ombak -mb-px text-arang" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-40 480-40 720 0s480 40 720 0v30H0z" fill="currentColor"/></svg>
+        {{-- sambungan lembut ke bagian gelap (di depan tepi bawah Etek) --}}
+        <svg class="sambung-ombak relative z-20 -mb-px text-arang" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-40 480-40 720 0s480 40 720 0v30H0z" fill="currentColor"/></svg>
     </section>
 
     {{-- ===== MASALAHNYA ===== --}}
