@@ -74,10 +74,10 @@
             </div>
 
             <div class="relative h-[24rem] sm:h-[30rem] md:h-[35rem]">
-                {{-- latar belakang kiri: Jam Gadang menempel di bukit dengan bayangan dasar --}}
-                <div data-kedalaman="0.6" class="absolute bottom-[13%] left-[0%] z-0 w-[16%]">
-                    <span class="absolute -bottom-1 left-1/2 h-3.5 w-[90%] -translate-x-1/2 rounded-[50%] bg-[#2a4524]/40 blur-[4px]" aria-hidden="true"></span>
-                    <img src="/img/jam-gadang.webp" alt="" aria-hidden="true" class="relative w-full opacity-90 drop-shadow-[0_6px_8px_rgba(30,45,20,.18)]">
+                {{-- latar belakang kiri: Rangkiang di halaman Rumah Gadang --}}
+                <div data-kedalaman="0.6" class="absolute bottom-[12%] -left-[2%] z-0 w-[26%]">
+                    <span class="absolute -bottom-1 left-1/2 h-4 w-[82%] -translate-x-1/2 rounded-[50%] bg-[#2a4524]/40 blur-[5px]" aria-hidden="true"></span>
+                    <img src="/img/rangkiang.webp" alt="Rangkiang" class="relative w-full opacity-95 drop-shadow-[0_10px_14px_rgba(30,45,20,.2)]">
                 </div>
                 {{-- tengah-kanan: Rumah Gadang --}}
                 <div data-kedalaman="1" class="absolute bottom-2 right-[-4%] z-[1] w-[62%] md:right-[-6%]">
