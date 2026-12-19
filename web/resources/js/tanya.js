@@ -48,12 +48,6 @@ export function tanya() {
 
         init() {
             this.penerima = this.akun.pohon[0] ?? 'teman';
-            this.pesan.push({
-                id: idBaru(),
-                peran: 'ai',
-                jenis_kartu: 'sambutan',
-                chip: ['suami etek aku panggil apa?', 'apa itu bako?', 'uwo itu siapa?', 'coba sapa mamak'],
-            });
             this.$nextTick(() => {
                 pohon = buatPohon(
                     {
@@ -87,6 +81,16 @@ export function tanya() {
                 { kode: 'teman', label: 'Teman sebaya' },
             ];
         },
+        /** saran awal hanya tampil sebelum user mulai bertanya atau mengetik */
+        get tampilSambutan() {
+            return !this.pesan.length && !this.teks.trim() && !this.modeSapa && !this.memuat;
+        },
+        SARAN: [
+            { teks: 'suami etek aku panggil apa?', ket: 'Kartu jalur + pohon', ikon: 'jalur' },
+            { teks: 'apa itu bako?', ket: 'Kartu adat bersumber', ikon: 'adat' },
+            { teks: 'uwo itu siapa?', ket: 'Sapaan yang ambigu', ikon: 'tanya' },
+            { teks: 'coba sapa mamak', ket: 'Nilai nada pesanmu', ikon: 'nada' },
+        ],
         get infoDipilih() {
             return this.dipilih ? HUBUNGAN[this.dipilih] : null;
         },
@@ -150,6 +154,9 @@ export function tanya() {
                 const a = el.getBoundingClientRect();
                 const b = kolom.getBoundingClientRect();
                 const klon = el.cloneNode(true);
+                // buang atribut Alpine supaya salinan tidak diinisialisasi ulang tanpa konteks x-for
+                [klon, ...klon.querySelectorAll('*')].forEach((n) => [...n.attributes].forEach((at) => /^(x-|:|@)/.test(at.name) && n.removeAttribute(at.name)));
+                klon.setAttribute('x-ignore', '');
                 Object.assign(klon.style, { position: 'fixed', left: `${a.left}px`, top: `${a.top}px`, margin: 0, zIndex: 70, pointerEvents: 'none' });
                 document.body.appendChild(klon);
                 el.style.visibility = 'hidden';
@@ -203,6 +210,16 @@ export function tanya() {
             this.penerima = penerima;
             this.modeSapa = true;
             this.$nextTick(() => this.$refs.kolom?.focus());
+        },
+
+        zoomPohon(f) {
+            pohon?.zoom(f);
+        },
+        resetKamera() {
+            pohon?.aturUlangKamera();
+        },
+        fokusAnggota(kode) {
+            pohon?.fokus(kode);
         },
 
         bukaPohon() {
@@ -262,7 +279,20 @@ export function kartu() {
             const el = this.$el;
             const jenis = el.dataset.jenis;
             if (jenis === 'adat') setTimeout(() => el.querySelector('.halaman-kipas')?.classList.add('terbuka'), 350);
-            gerak(el, { scale: [0.9, 1], opacity: [0, 1] }, PEGAS.kenyal);
+            gerak(el, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, { type: 'spring', bounce: 0.18, visualDuration: 0.55 });
+            // "mengintip": kartu sedikit berputar lalu kembali, tanda bisa dibalik
+            if ((jenis === 'jalur' || jenis === 'adat') && !kurangiGerak()) {
+                setTimeout(() => {
+                    const putar = this.$refs.putar;
+                    if (putar && !this.terbalik) animate(putar, { rotateY: [0, -22, 0] }, { duration: 1.1, ease: [0.45, 0, 0.25, 1] });
+                }, 1100);
+            }
+        },
+        /** ketuk di mana saja pada kartu (selain tombol/tautan) untuk membalik */
+        ketuk(e) {
+            if (e.target.closest('button, a, select, input, textarea')) return;
+            if (window.getSelection()?.toString()) return;
+            this.balik();
         },
         balik() {
             const putar = this.$refs.putar;
@@ -272,8 +302,8 @@ export function kartu() {
             if (kurangiGerak()) {
                 putar.style.transform = `rotateY(${sudut}deg)`;
             } else {
-                animate(putar, { rotateY: sudut }, { type: 'spring', bounce: 0.28, visualDuration: 0.42 });
-                setTimeout(() => percikDari(putar, 9), 160);
+                animate(putar, { rotateY: sudut }, { type: 'spring', bounce: 0.16, visualDuration: 0.65 });
+                setTimeout(() => percikDari(putar, 7), 260);
             }
             this.$nextTick(() => (this.terbalik ? this.$refs.belakang : this.$refs.depan)?.focus({ preventScroll: true }));
         },

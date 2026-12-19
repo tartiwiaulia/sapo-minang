@@ -4,7 +4,7 @@
 @source '../../storage/framework/views/*.php';
 
 /* =========================================================
-   SISTEM DESAIN · Panggil Apo?
+   SISTEM DESAIN · SapoMinang
    ========================================================= */
 @theme inline {
     --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
@@ -30,8 +30,9 @@
     --color-lain: #7d6c55;
     --color-lain-muda: #f3ece0;
 
-    --ease-pegas: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-pegas: cubic-bezier(0.34, 1.3, 0.64, 1);
     --ease-lembut: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-ombak: cubic-bezier(0.37, 0, 0.63, 1);
 }
 
 /* ---------- motif songket sebagai pola (SVG inline) ---------- */
@@ -99,9 +100,10 @@ html.jeda *::after {
     padding: 0.6rem 1.25rem;
     font-weight: 600;
     transition:
-        transform 220ms var(--ease-pegas),
-        box-shadow 220ms ease,
-        background-color 200ms ease;
+        transform 380ms var(--ease-lembut),
+        box-shadow 380ms var(--ease-lembut),
+        background-color 300ms ease,
+        color 300ms ease;
 }
 .tombol::after {
     content: '';
@@ -119,7 +121,8 @@ html.jeda *::after {
     transition: transform 700ms var(--ease-lembut);
 }
 .tombol:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
+    transition-duration: 120ms;
 }
 .tombol-utama {
     background: var(--color-marun);
@@ -170,7 +173,7 @@ html.jeda *::after {
     color: var(--color-arang);
     font-size: 0.875rem;
     font-weight: 500;
-    transition: transform 200ms var(--ease-pegas), background-color 200ms, box-shadow 200ms;
+    transition: transform 360ms var(--ease-lembut), background-color 300ms, box-shadow 360ms, border-color 300ms;
 }
 .chip:hover {
     background: #fff2d6;
@@ -178,11 +181,11 @@ html.jeda *::after {
     box-shadow: 0 6px 14px -8px rgba(183, 132, 26, 0.8);
 }
 .chip-mengambang {
-    animation: mengambang 5s ease-in-out infinite;
+    animation: mengambang 4.5s var(--ease-ombak) infinite alternate;
 }
 @keyframes mengambang {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
 }
 
 /* ---------- kartu bisa dibalik ---------- */
@@ -257,7 +260,7 @@ html.jeda *::after {
     box-shadow: 0 2px 6px rgba(60, 30, 10, 0.15);
     z-index: -1;
     transform-origin: left bottom;
-    transition: transform 600ms var(--ease-pegas);
+    transition: transform 900ms var(--ease-lembut);
 }
 .halaman-kipas.terbuka::before {
     transform: rotate(-3deg) translateX(-4px);
@@ -281,7 +284,7 @@ html.jeda *::after {
     display: grid;
     place-items: end center;
     transform-origin: 50% 50%;
-    will-change: transform;
+    /* will-change dipasang JS hanya saat kamera bergerak, supaya tetap tajam saat diam */
 }
 .pohon-bingkai {
     position: relative;
@@ -354,7 +357,7 @@ html.jeda *::after {
     position: absolute;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgba(255, 244, 200, 0.9), transparent);
-    animation: cahaya-geser 9s ease-in-out infinite alternate;
+    animation: cahaya-geser 9s var(--ease-ombak) infinite alternate;
 }
 @keyframes cahaya-geser {
     0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
@@ -396,18 +399,6 @@ html.jeda *::after {
     stroke-dasharray: 6 6;
     stroke: #e5a823;
 }
-.zona-rumah {
-    fill: rgba(47, 107, 63, 0.07);
-    stroke: rgba(47, 107, 63, 0.45);
-    stroke-width: 2;
-    stroke-dasharray: 7 7;
-}
-.zona-bako {
-    fill: rgba(180, 83, 9, 0.07);
-    stroke: rgba(180, 83, 9, 0.5);
-    stroke-width: 2;
-    stroke-dasharray: 7 7;
-}
 
 /* simpul: papan kayu kecil yang tergantung di dahan */
 /* titik (left/top) = tempat tali diikat di dahan; papan tergantung di bawahnya */
@@ -439,6 +430,7 @@ html.jeda *::after {
 }
 .simpul-papan {
     position: relative;
+    backface-visibility: hidden;
     display: flex;
     align-items: center;
     gap: 0.3rem;
@@ -454,7 +446,7 @@ html.jeda *::after {
     white-space: nowrap;
     color: var(--color-arang);
     cursor: pointer;
-    transition: transform 260ms var(--ease-pegas), box-shadow 260ms;
+    transition: transform 420ms var(--ease-lembut), box-shadow 420ms var(--ease-lembut);
 }
 .simpul-papan::before {
     content: '';
@@ -485,11 +477,11 @@ html.jeda *::after {
     background: rgba(255, 250, 240, 0.72);
     border-style: dashed;
     border-color: var(--color-emas);
-    animation: hantu-denyut 1.4s ease-in-out infinite;
+    animation: hantu-denyut 1.8s var(--ease-lembut) infinite;
 }
 @keyframes hantu-denyut {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.55); }
-    50% { box-shadow: 0 0 0 8px rgba(229, 168, 35, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.55); }
+    100% { box-shadow: 0 0 0 10px rgba(229, 168, 35, 0); }
 }
 .simpul.menyala .simpul-papan {
     box-shadow: 0 0 0 3px rgba(255, 207, 77, 0.9), 0 0 22px 6px rgba(255, 196, 60, 0.75);
@@ -520,7 +512,7 @@ html.jeda *::after {
     to { stroke-dashoffset: -16; }
 }
 .pelanduak {
-    animation: pelanduak 1.1s ease-in-out infinite alternate;
+    animation: pelanduak 1.3s var(--ease-ombak) infinite alternate;
 }
 @keyframes pelanduak {
     from { transform: translateX(0); }
@@ -554,21 +546,20 @@ html.jeda *::after {
 
 /* ---------- Etek ---------- */
 .etek-ambang {
-    animation: etek-ambang 4s ease-in-out infinite;
+    animation: etek-ambang 3.6s var(--ease-ombak) infinite alternate;
     transform-origin: 50% 100%;
 }
 @keyframes etek-ambang {
-    0%, 100% { translate: 0 0; rotate: 0deg; }
-    30% { translate: 0 -6px; rotate: -0.8deg; }
-    60% { translate: 0 -3px; rotate: 0.6deg; }
+    from { translate: 0 0; rotate: -0.4deg; }
+    to { translate: 0 -7px; rotate: 0.5deg; }
 }
 .suntiang {
-    animation: suntiang 6s ease-in-out infinite;
+    animation: suntiang 5s var(--ease-ombak) infinite alternate;
     pointer-events: none;
 }
 @keyframes suntiang {
-    0%, 100% { rotate: -4deg; }
-    50% { rotate: 4deg; }
+    from { rotate: -3deg; }
+    to { rotate: 3deg; }
 }
 .kilau-bintang {
     position: absolute;
@@ -582,37 +573,38 @@ html.jeda *::after {
     opacity: 0;
 }
 @keyframes kerlip {
-    0%, 70%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
-    80% { opacity: 1; scale: 1.15; rotate: 45deg; }
-    90% { opacity: 0.4; scale: 0.7; rotate: 80deg; }
+    0%, 62% { opacity: 0; scale: 0.3; rotate: 0deg; }
+    78% { opacity: 1; scale: 1; rotate: 45deg; }
+    100% { opacity: 0; scale: 0.4; rotate: 90deg; }
 }
 
 /* ---------- maskot kerbau ---------- */
 .kerbau-badan {
     transform-origin: 50% 100%;
-    animation: kerbau-napas 3.4s ease-in-out infinite;
+    animation: kerbau-napas 2.8s var(--ease-ombak) infinite alternate;
 }
 @keyframes kerbau-napas {
-    0%, 100% { scale: 1 1; }
-    50% { scale: 1.012 1.028; }
+    from { scale: 1 1; }
+    to { scale: 1.012 1.028; }
 }
 .kerbau[data-gaya='senang'] .kerbau-badan {
-    animation: kerbau-lompat 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+    animation: kerbau-lompat 0.9s var(--ease-lembut) 2;
 }
 @keyframes kerbau-lompat {
     0%, 100% { translate: 0 0; scale: 1 1; }
-    30% { translate: 0 0; scale: 1.08 0.9; }
-    60% { translate: 0 -22%; scale: 0.95 1.06; }
+    20% { translate: 0 0; scale: 1.05 0.94; }
+    50% { translate: 0 -16%; scale: 0.97 1.04; }
+    80% { translate: 0 0; scale: 1.02 0.98; }
 }
 .kerbau[data-gaya='bingung'] .kerbau-badan {
-    animation: kerbau-miring 1.2s ease-in-out forwards;
+    animation: kerbau-miring 1.4s var(--ease-lembut) forwards;
     transform-origin: 40% 70%;
 }
 @keyframes kerbau-miring {
     40%, 100% { rotate: -9deg; }
 }
 .kerbau[data-gaya='geleng'] .kerbau-badan {
-    animation: geleng 0.9s ease-in-out 1;
+    animation: geleng 1.1s var(--ease-ombak) 1;
     transform-origin: 30% 60%;
 }
 .kerbau-geleng {
@@ -620,10 +612,10 @@ html.jeda *::after {
 }
 @keyframes geleng {
     0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(-8deg); }
-    40% { transform: rotate(7deg); }
-    60% { transform: rotate(-5deg); }
-    80% { transform: rotate(3deg); }
+    18% { transform: rotate(-6deg); }
+    42% { transform: rotate(5deg); }
+    66% { transform: rotate(-3deg); }
+    86% { transform: rotate(1.5deg); }
 }
 
 /* ---------- XP ---------- */
@@ -650,7 +642,7 @@ html.jeda *::after {
 /* ---------- api pelita ---------- */
 .api-pelita {
     transform-origin: 50% 100%;
-    animation: api 1.6s ease-in-out infinite alternate;
+    animation: api 1.4s var(--ease-ombak) infinite alternate;
 }
 @keyframes api {
     0% { transform: scale(var(--besar, 1)) rotate(-3deg); }
@@ -707,19 +699,19 @@ html.jeda *::after {
     100% { transform: translateY(-85vh) translateX(30px) rotate(40deg); opacity: 0; }
 }
 .awan {
-    animation: awan 70s ease-in-out infinite alternate;
+    animation: awan 60s var(--ease-ombak) infinite alternate;
 }
 @keyframes awan {
     to { transform: translateX(120px); }
 }
 .gonjong-nyala {
     background: radial-gradient(closest-side, rgba(255, 213, 106, 0.85), rgba(255, 213, 106, 0));
-    animation: napas-gonjong 3.2s ease-in-out infinite;
+    animation: napas-gonjong 3.2s var(--ease-ombak) infinite alternate;
     filter: blur(4px);
 }
 @keyframes napas-gonjong {
-    0%, 100% { opacity: 0.15; transform: scale(0.85); }
-    50% { opacity: 0.85; transform: scale(1.1); }
+    from { opacity: 0.15; transform: scale(0.85); }
+    to { opacity: 0.85; transform: scale(1.1); }
 }
 .pratinjau-balik {
     animation: pratinjau-balik 5s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
@@ -782,4 +774,390 @@ html.jeda *::after {
     0%, 20%, 100% { transform: translateX(0) rotate(0); }
     40%, 55% { transform: translateX(-46px) rotate(-7deg); box-shadow: 0 0 0 3px rgba(200, 40, 30, 0.6); }
     70% { transform: translateX(0) rotate(0); }
+}
+
+/* =========================================================
+   REVISI 2: transisi halaman, merek, navbar, pohon, komponen
+   ========================================================= */
+
+/* perpindahan halaman: cross-fade + geser halus dari browser (tanpa kedip putih) */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root) {
+    animation: vt-keluar 260ms var(--ease-lembut) both;
+}
+::view-transition-new(root) {
+    animation: vt-masuk 480ms var(--ease-lembut) both;
+}
+@keyframes vt-keluar {
+    to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-masuk {
+    from { opacity: 0; transform: translateY(14px); }
+}
+.vt-kepala {
+    view-transition-name: kepala;
+}
+.vt-tab-bawah {
+    view-transition-name: tab-bawah;
+}
+::view-transition-group(kepala),
+::view-transition-group(tab-bawah) {
+    animation: none;
+}
+
+/* merek SapoMinang: ruang atas-bawah cukup supaya ekor huruf (p, g) tidak terpotong */
+.merek {
+    display: inline-block;
+    padding: 0.06em 0.04em 0.18em;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+}
+.merek .kilau-emas {
+    padding: 0.06em 0.06em 0.2em 0.02em;
+    margin: -0.06em -0.06em -0.2em -0.02em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* penanda pucuak rabuang di bawah menu: lebar tetap 3 segitiga utuh */
+.pucuak-penanda {
+    position: absolute;
+    left: 50%;
+    width: 60px;
+    height: 12px;
+    margin-left: -30px;
+    pointer-events: none;
+}
+.pucuak-penanda > span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--motif-pucuak) repeat-x left top / 20px 12px;
+    filter: drop-shadow(0 1px 1px rgba(120, 60, 10, 0.25));
+}
+
+/* ---------- pohon: aura zona (pengganti garis putus-putus) ---------- */
+.aura-zona {
+    position: absolute;
+    top: 3%;
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(28px);
+    opacity: 0.55;
+    animation: aura-napas 7s var(--ease-ombak) infinite alternate;
+}
+.aura-zona.rumah { left: -2%; background: radial-gradient(closest-side, rgba(47, 107, 63, 0.38), transparent); }
+.aura-zona.bako { right: -2%; background: radial-gradient(closest-side, rgba(200, 100, 20, 0.34), transparent); animation-delay: -3.5s; }
+@keyframes aura-napas {
+    from { opacity: 0.4; transform: scale(0.96); }
+    to { opacity: 0.62; transform: scale(1.04); }
+}
+
+/* mahkota gonjong: atap rumah gadang yang menandai zona kaum */
+.mahkota-gonjong {
+    position: absolute;
+    top: 5%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24%;
+    transform: translate(-50%, 0);
+    pointer-events: none;
+    filter: drop-shadow(0 8px 10px rgba(50, 25, 8, 0.35));
+}
+.mahkota-gonjong svg {
+    width: 100%;
+    overflow: visible;
+}
+.mahkota-gonjong .ujung-emas {
+    animation: ujung-kilau 3.4s var(--ease-ombak) infinite alternate;
+}
+@keyframes ujung-kilau {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+.mahkota-gonjong .papan-nama {
+    margin-top: -2px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+}
+
+/* kontrol zoom pohon */
+.kontrol-pohon {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6px 18px -8px rgba(60, 30, 10, 0.45);
+    backdrop-filter: blur(6px);
+}
+.kontrol-pohon button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--color-arang);
+    transition: background-color 200ms;
+}
+.kontrol-pohon button:hover {
+    background: #fff4dc;
+}
+.pohon-panggung {
+    cursor: grab;
+}
+.pohon-panggung.menggeser {
+    cursor: grabbing;
+}
+
+/* garis keturunan: seperti sulur emas, bukan garis tipis */
+.garis-dasar {
+    stroke: rgba(255, 248, 226, 0.92);
+    stroke-width: 3.5;
+}
+.garis-bayangan {
+    stroke: #f0b93a;
+    stroke-dasharray: 2 7;
+    stroke-width: 4;
+}
+
+/* ---------- kartu: tombol balik yang jelas ---------- */
+.tombol-balik {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-marun);
+    background: #fff3d9;
+    border: 1.5px solid rgba(229, 168, 35, 0.6);
+    transition: transform 360ms var(--ease-lembut), background-color 300ms;
+}
+.tombol-balik:hover {
+    background: #ffe9b8;
+}
+.tombol-balik svg {
+    transition: transform 600ms var(--ease-lembut);
+}
+.tombol-balik:hover svg {
+    transform: rotate(180deg);
+}
+/* sudut kartu terlipat sebagai isyarat bisa dibalik */
+.sudut-lipat {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 0 0 19px 0;
+    background: linear-gradient(315deg, transparent 50%, rgba(229, 168, 35, 0.35) 50%, #f6dc9c 70%, #fff4d6);
+    box-shadow: -2px -2px 6px -2px rgba(90, 50, 10, 0.3);
+    transition: width 400ms var(--ease-lembut), height 400ms var(--ease-lembut);
+    pointer-events: none;
+}
+.kartu-3d:hover .sudut-lipat {
+    width: 44px;
+    height: 44px;
+}
+
+/* ---------- panel umum ---------- */
+.panel {
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 40px -28px rgba(90, 40, 10, 0.45);
+    border: 1px solid rgba(229, 168, 35, 0.18);
+    backdrop-filter: blur(8px);
+}
+.panel-gelap {
+    border-radius: 28px;
+    color: var(--color-krem);
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(229, 168, 35, 0.22), transparent 55%),
+        linear-gradient(160deg, #2a1c16, #1a1512);
+    box-shadow: 0 20px 44px -26px rgba(26, 21, 18, 0.9);
+}
+.panel-marun {
+    border-radius: 28px;
+    color: var(--color-krem);
+    background:
+        radial-gradient(110% 90% at 0% 0%, rgba(255, 213, 106, 0.25), transparent 50%),
+        linear-gradient(150deg, #b42323, #7d1414);
+    box-shadow: 0 20px 44px -26px rgba(125, 20, 20, 0.9);
+}
+
+/* latar halaman yang hangat dengan gradasi lembut (tanpa garis pembatas keras) */
+.latar-hangat {
+    background:
+        radial-gradient(60% 40% at 10% 0%, rgba(229, 168, 35, 0.14), transparent 70%),
+        radial-gradient(50% 40% at 100% 20%, rgba(200, 40, 30, 0.08), transparent 70%),
+        linear-gradient(180deg, #fbf6ec, #f8efdc);
+}
+
+/* sambungan antar bagian: gelombang lembut, bukan garis */
+.sambung-ombak {
+    display: block;
+    width: 100%;
+    height: 70px;
+}
+
+/* tingkat (mudah/sedang/sulit) */
+.pil-tingkat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    background: #fffaf0;
+    text-align: left;
+    transition: transform 360ms var(--ease-lembut), border-color 300ms, box-shadow 360ms, background-color 300ms;
+}
+.pil-tingkat:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+.pil-tingkat[aria-pressed='true'] {
+    border-color: var(--color-emas);
+    background: #fff;
+    box-shadow: 0 10px 24px -14px rgba(183, 132, 26, 0.9);
+}
+.pil-tingkat:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* nyawa (hati) */
+.nyawa {
+    transition: transform 400ms var(--ease-lembut), opacity 400ms, filter 400ms;
+}
+.nyawa.hilang {
+    transform: scale(0.6);
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+/* kombo */
+.kombo-pop {
+    animation: kombo-pop 600ms var(--ease-lembut);
+}
+@keyframes kombo-pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* bintang hasil */
+.bintang-hasil {
+    animation: bintang-masuk 700ms var(--ease-lembut) both;
+}
+@keyframes bintang-masuk {
+    from { transform: scale(0.2) rotate(-60deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+/* peti songket */
+.peti-goyang {
+    animation: peti-goyang 2.2s var(--ease-ombak) infinite;
+    transform-origin: 50% 90%;
+}
+@keyframes peti-goyang {
+    0%, 70%, 100% { transform: rotate(0); }
+    76% { transform: rotate(-6deg); }
+    84% { transform: rotate(5deg); }
+    92% { transform: rotate(-2deg); }
+}
+
+/* heatmap aktivitas */
+.sel-aktivitas {
+    aspect-ratio: 1;
+    border-radius: 5px;
+    transition: transform 300ms var(--ease-lembut);
+}
+.sel-aktivitas:hover {
+    transform: scale(1.25);
+}
+
+/* captcha */
+.captcha-gambar {
+    image-rendering: auto;
+    border-radius: 14px;
+    border: 1.5px solid rgba(229, 168, 35, 0.5);
+    background: #fffaf0;
+}
+
+/* kolom isian */
+.isian {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    border: 1.5px solid rgba(155, 28, 28, 0.15);
+    background: #fff;
+    font-size: 15px;
+    transition: border-color 250ms, box-shadow 250ms;
+}
+.isian:focus {
+    outline: none;
+    border-color: var(--color-emas);
+    box-shadow: 0 0 0 4px rgba(229, 168, 35, 0.2);
+}
+.isian.salah {
+    border-color: var(--color-merah);
+}
+
+/* langkah cara kerja di beranda */
+.langkah-garis {
+    stroke-dasharray: 6 8;
+    animation: langkah-alir 1.6s linear infinite;
+}
+@keyframes langkah-alir {
+    to { stroke-dashoffset: -28; }
+}
+
+/* kartu kato nan ampek di beranda */
+.ubin-nada {
+    transition: transform 500ms var(--ease-lembut), box-shadow 500ms var(--ease-lembut);
+}
+.ubin-nada:hover {
+    transform: translateY(-6px) rotate(-0.6deg);
+    box-shadow: 0 24px 40px -24px rgba(90, 40, 10, 0.55);
+}
+
+/* pratinjau kepala kartu game */
+.pratinjau-pilihan {
+    background: #2f6b3f;
+    color: #fff;
+    box-shadow: 0 0 0 2px #e5a823;
+    animation: pratinjau-benar 3.2s var(--ease-ombak) infinite;
+}
+@keyframes pratinjau-benar {
+    0%, 30% { background: rgba(255, 255, 255, 0.85); color: #1a1512; box-shadow: 0 0 0 0 transparent; transform: none; }
+    45%, 85% { background: #e5a823; color: #1a1512; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6); transform: translateX(4px); }
+    100% { background: rgba(255, 255, 255, 0.85); color: #1a1512; box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+.pratinjau-geser {
+    animation: pratinjau-geser 4.8s var(--ease-ombak) infinite;
+}
+@keyframes pratinjau-geser {
+    0%, 15%, 100% { transform: translateX(0) rotate(0); }
+    35%, 45% { transform: translateX(34px) rotate(4deg); }
+    65%, 75% { transform: translateX(-34px) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pratinjau-pilihan, .pratinjau-geser { animation: none; }
 }

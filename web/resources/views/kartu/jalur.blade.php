@@ -5,7 +5,7 @@
 
         {{-- DEPAN --}}
         <div class="sisi bingkai-songket" :inert="terbalik">
-            <article x-ref="depan" tabindex="0" class="kilat-petunjuk tekstur-tenun relative rounded-[19px] bg-[#fffaf0] p-5 outline-none"
+            <article x-ref="depan" tabindex="0" x-on:click="ketuk($event)" class="kilat-petunjuk relative h-full cursor-pointer rounded-[19px] bg-[#fffaf0] p-5 pb-6 outline-none"
                      :aria-label="`Kartu jawaban: panggil dia ${p.kartu.depan.sapaan}. Tekan Enter untuk melihat alasannya.`">
                 <div class="relative z-[3] flex items-start justify-between gap-3">
                     <div>
@@ -30,22 +30,30 @@
                     <span x-show="p.tersimpan" class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-suku-muda px-4 text-sm font-semibold text-suku">✓ Sudah di pohonmu</span>
                     <span x-show="!p.tersimpan && p.alasan_tidak_simpan === 'sudah_ada'" class="text-sm text-arang/60">Sudah ada di pohonmu</span>
                     <span x-show="!p.tersimpan && p.alasan_tidak_simpan === 'pohon_penuh'" class="text-sm text-arang/60">Pohon penuh (maks 15 orang)</span>
-                    <button type="button" x-on:click="balik()" class="tombol tombol-garis text-sm">Kenapa?</button>
+                    <button type="button" x-on:click="balik()" class="tombol-balik" aria-label="Balik kartu untuk melihat alasan">
+                        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
+                        Balik kartu · Kenapa?
+                    </button>
                 </div>
                 <div class="relative z-[3] mt-3 flex flex-wrap gap-1.5 text-[11px]">
                     <span class="rounded-full bg-arang/5 px-2 py-0.5 text-arang/60">Datanya belum dicek penutur asli</span>
                     <span x-show="p.kartu.belakang.perlu_revisi" class="rounded-full bg-oranye/15 px-2 py-0.5 font-semibold text-bako">Sumber terbatas</span>
                 </div>
+                <span class="tekstur-tenun pointer-events-none absolute inset-0 rounded-[19px] opacity-[.18]" aria-hidden="true"></span>
+                <span class="sudut-lipat" aria-hidden="true"></span>
             </article>
         </div>
 
         {{-- BELAKANG --}}
         <div class="sisi sisi-belakang bingkai-songket" :inert="!terbalik">
-            <article x-ref="belakang" tabindex="-1" class="relative h-full overflow-hidden rounded-[19px] bg-arang p-5 text-krem outline-none">
+            <article x-ref="belakang" tabindex="-1" x-on:click="ketuk($event)" class="relative h-full cursor-pointer overflow-hidden rounded-[19px] bg-arang p-5 text-krem outline-none">
                 <div class="tekstur-tenun pointer-events-none absolute inset-0 opacity-[.07]" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between">
                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-krem/55">Kenapa <span x-text="p.kartu.depan.sapaan"></span>?</p>
-                    <button type="button" x-on:click="balik()" class="min-h-11 rounded-full px-3 text-sm font-semibold text-emas hover:bg-krem/10">Kembali</button>
+                    <button type="button" x-on:click="balik()" class="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-emas transition hover:bg-krem/10">
+                        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M18 3v4h-4"/></svg>
+                        Balik lagi
+                    </button>
                 </div>
 
                 {{-- langkah muncul satu per satu, garis penghubung tergambar --}}
@@ -78,5 +86,5 @@
             </article>
         </div>
     </div>
-    <p class="mt-1.5 pl-2 text-[11px] text-arang/40 md:hidden">Geser kartu ke atas atau bawah untuk membalik</p>
+    <p class="mt-1.5 pl-2 text-[11px] text-arang/45">Ketuk kartu atau geser ke atas untuk membalik</p>
 </div>

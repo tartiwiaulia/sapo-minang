@@ -5,9 +5,9 @@ import { animate, inView, stagger } from 'motion';
 export const kurangiGerak = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const PEGAS = {
-    lembut: { type: 'spring', bounce: 0.25, visualDuration: 0.45 },
-    kenyal: { type: 'spring', bounce: 0.45, visualDuration: 0.5 },
-    cepat: { type: 'spring', bounce: 0.2, visualDuration: 0.3 },
+    lembut: { type: 'spring', bounce: 0.15, visualDuration: 0.6 },
+    kenyal: { type: 'spring', bounce: 0.3, visualDuration: 0.6 },
+    cepat: { type: 'spring', bounce: 0.1, visualDuration: 0.35 },
 };
 
 /** Jalankan animasi, atau langsung lompat ke akhir kalau gerak dikurangi. */
@@ -55,7 +55,7 @@ export function xpApung(teks, el) {
     t.style.top = `${r.top}px`;
     document.body.appendChild(t);
     percikEmas(r.left + r.width / 2, r.top + 6, 6);
-    animate(t, { x: ['-50%', '-50%'], y: [0, -56], opacity: [0, 1, 1, 0], scale: [0.7, 1.1, 1, 1] }, { duration: kurangiGerak() ? 0.6 : 1.4, ease: 'easeOut' }).then(() => t.remove());
+    animate(t, { x: ['-50%', '-50%'], y: [0, -56], opacity: [0, 1, 1, 0], scale: [0.7, 1.1, 1, 1] }, { duration: kurangiGerak() ? 0.6 : 1.6, ease: [0.22, 1, 0.36, 1] }).then(() => t.remove());
 }
 
 /** Konfeti belah ketupat songket + kelopak bunga emas. */
@@ -106,11 +106,11 @@ function pasangUngkap() {
     document.querySelectorAll('[data-ungkap-grup]').forEach((grup) => {
         inView(grup, () => {
             const anak = grup.querySelectorAll('.ungkap');
-            gerak(anak, { opacity: [0, 1], y: [18, 0] }, { ...PEGAS.lembut, delay: stagger(0.08) });
+            gerak(anak, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: stagger(0.09) });
         }, { amount: 0.2 });
     });
     document.querySelectorAll('.ungkap:not([data-ungkap-grup] .ungkap)').forEach((el) => {
-        inView(el, () => gerak(el, { opacity: [0, 1], y: [18, 0] }), { amount: 0.2 });
+        inView(el, () => gerak(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.8, ease: [0.22, 1, 0.36, 1] }), { amount: 0.2 });
     });
     document.querySelectorAll('.garis-ukir').forEach((svg) => {
         const jalur = svg.querySelectorAll('path');
@@ -128,27 +128,15 @@ function pasangJeda() {
     atur();
 }
 
-/** Transisi halaman: garis emas menyapu lalu pindah. */
+/** Transisi halaman ditangani View Transitions bawaan browser (lihat app.css).
+    Di sini hanya garis emas tipis di atas yang menyapu saat tautan diklik. */
 function pasangTransisi() {
     document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[data-pindah]');
-        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || kurangiGerak()) return;
-        e.preventDefault();
+        const a = e.target.closest('a[href^="/"], a[href^="http://127"], a[href^="' + location.origin + '"]');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download') || kurangiGerak()) return;
         const sapu = document.getElementById('sapu-emas');
-        const isi = document.getElementById('isi-halaman');
-        sessionStorage.setItem('pa:arah', a.dataset.pindah);
-        const arah = a.dataset.pindah === 'kiri' ? 1 : -1;
-        if (sapu) animate(sapu, { scaleX: [0, 1], opacity: [1, 1] }, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
-        if (isi) animate(isi, { x: [0, arah * -40], opacity: [1, 0] }, { duration: 0.22, ease: 'easeIn' });
-        setTimeout(() => (window.location.href = a.href), 230);
+        if (sapu) animate(sapu, { scaleX: [0, 0.85], opacity: [1, 1] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
     });
-    // masuk
-    const isi = document.getElementById('isi-halaman');
-    const arah = sessionStorage.getItem('pa:arah');
-    sessionStorage.removeItem('pa:arah');
-    if (isi && arah && !kurangiGerak()) {
-        animate(isi, { x: [arah === 'kiri' ? 40 : -40, 0], opacity: [0, 1] }, PEGAS.lembut);
-    }
 }
 
 export function pasangGerakGlobal() {

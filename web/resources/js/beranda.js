@@ -1,6 +1,6 @@
 // Beranda: tirai songket, parallax Bukit Barisan, judul ditenun, jejak benang emas.
 import { animate, stagger } from 'motion';
-import { gerak, kurangiGerak, PEGAS } from './gerak.js';
+import { gerak, kurangiGerak } from './gerak.js';
 
 export function beranda() {
     return {
@@ -14,23 +14,23 @@ export function beranda() {
             });
         },
         bukaTirai() {
-            const sudah = sessionStorage.getItem('pa:tirai');
+            const sudah = sessionStorage.getItem('sm:tirai');
             const kiri = this.$refs.tiraiKiri;
             const kanan = this.$refs.tiraiKanan;
             if (sudah || kurangiGerak() || !kiri) {
                 this.tiraiTerbuka = true;
                 return;
             }
-            sessionStorage.setItem('pa:tirai', '1');
+            sessionStorage.setItem('sm:tirai', '1');
             animate(this.$refs.kilauTirai, { x: ['-100%', '100%'] }, { duration: 0.6, ease: 'easeInOut' });
             setTimeout(() => {
-                animate(kiri, { x: '-101%' }, { type: 'spring', bounce: 0.12, visualDuration: 0.7 });
-                animate(kanan, { x: '101%' }, { type: 'spring', bounce: 0.12, visualDuration: 0.7 }).then(() => (this.tiraiTerbuka = true));
+                animate(kiri, { x: '-101%' }, { duration: 1.1, ease: [0.65, 0, 0.35, 1] });
+                animate(kanan, { x: '101%' }, { duration: 1.1, ease: [0.65, 0, 0.35, 1] }).then(() => (this.tiraiTerbuka = true));
             }, 450);
         },
         tenunJudul() {
             const huruf = this.$el.querySelectorAll('[data-huruf]');
-            gerak(huruf, { opacity: [0, 1], y: [14, 0], rotateX: [70, 0] }, { type: 'spring', bounce: 0.35, visualDuration: 0.5, delay: stagger(0.04, { startDelay: sessionStorage.getItem('pa:tirai') ? 0.9 : 0.1 }) });
+            gerak(huruf, { opacity: [0, 1], y: [18, 0], rotateX: [55, 0] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: stagger(0.04, { startDelay: sessionStorage.getItem('sm:tirai') ? 0.9 : 0.1 }) });
         },
         pasangParallax() {
             if (kurangiGerak()) return;
@@ -135,9 +135,9 @@ export function etek(opsi = {}) {
             this.pose = 'lambai';
             if (denganGelembung) this.gelembung = true;
             const badan = this.$refs.badan;
-            if (badan && !kurangiGerak()) animate(badan, { y: [0, -10, 0], rotate: [0, -2, 1.5, 0] }, { duration: 0.7, ease: [0.34, 1.56, 0.64, 1] });
-            if (this.$refs.gelembungEl && denganGelembung) gerak(this.$refs.gelembungEl, { scale: [0.6, 1], opacity: [0, 1] }, PEGAS.kenyal);
-            setTimeout(() => (this.pose = 'diam'), 1700);
+            if (badan && !kurangiGerak()) animate(badan, { y: [0, -8, 0], rotate: [0, -1.5, 1, 0] }, { duration: 1.1, ease: [0.37, 0, 0.63, 1] });
+            if (this.$refs.gelembungEl && denganGelembung) gerak(this.$refs.gelembungEl, { scale: [0.85, 1], opacity: [0, 1], y: [6, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+            setTimeout(() => (this.pose = 'diam'), 1900);
             setTimeout(() => (this.gelembung = false), 3200);
         },
         destroy() {

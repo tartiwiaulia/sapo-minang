@@ -1,28 +1,62 @@
-@extends('layouts.app', ['judul' => 'Tanya'])
+@extends('layouts.app', ['judul' => 'Tanya', 'polos' => true])
 
 @section('isi')
-<div x-data="tanya" class="mx-auto grid w-full max-w-[1500px] flex-1 md:h-[calc(100dvh-4rem)] lg:grid-cols-[2fr_3fr]">
+{{-- tinggi dikunci ke layar: hanya riwayat chat yang bergulir, kolom ketik selalu terlihat --}}
+<div x-data="tanya" class="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] min-h-0 md:h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 
-    {{-- ================= CHAT (40%) ================= --}}
-    <section class="flex h-[calc(100dvh-4rem-4rem)] min-h-0 flex-col md:h-auto lg:border-r lg:border-marun/10" aria-label="Percakapan">
-        <div class="flex items-center gap-2 border-b border-marun/10 bg-emas/12 px-4 py-2 text-xs text-arang/75">
-            <span class="size-2 shrink-0 rounded-full bg-emas" aria-hidden="true"></span>
+    {{-- ================= CHAT ================= --}}
+    <section class="relative flex min-h-0 flex-col lg:border-r lg:border-marun/10" aria-label="Percakapan">
+        <div class="flex shrink-0 items-center gap-2 bg-emas/10 px-4 py-2 text-xs text-arang/75">
+            <span class="relative flex size-2 shrink-0"><span class="absolute inset-0 animate-ping rounded-full bg-emas/70"></span><span class="relative size-2 rounded-full bg-emas"></span></span>
             <span><b>Mode contoh:</b> jawaban dari data contoh, belum dari AI.</span>
             <a href="{{ route('kesehatan') }}" class="ml-auto shrink-0 font-semibold text-marun hover:underline">Mode demo</a>
         </div>
 
-        <div x-ref="riwayat" class="flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-6" aria-live="polite">
+        <div x-ref="riwayat" class="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain scroll-smooth px-4 py-6" aria-live="polite">
+
+            {{-- sambutan: hilang begitu user mengetik atau memilih saran --}}
+            <div x-show="tampilSambutan"
+                 x-transition:enter="transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-3 opacity-0"
+                 x-transition:leave="transition duration-300 ease-in" x-transition:leave-end="-translate-y-3 opacity-0"
+                 class="mx-auto max-w-lg pt-2">
+                <div class="flex items-end gap-4">
+                    <x-kerbau class="w-24 shrink-0" />
+                    <div class="panel relative !rounded-3xl !rounded-bl-md p-5">
+                        <p class="font-display text-2xl font-semibold leading-tight">Assalamualaikum! <span class="text-marun">Mau manggil siapa?</span></p>
+                        <p class="mt-1.5 text-sm leading-relaxed text-arang/70">Tulis bebas, boleh campur Indonesia dan Minang. Jawabannya muncul sebagai kartu, dan orangnya tumbuh di pohonmu.</p>
+                    </div>
+                </div>
+                <p class="mb-2 mt-6 text-xs font-bold uppercase tracking-[0.16em] text-arang/45">Coba salah satu</p>
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                    <template x-for="(s, i) in SARAN" :key="s.teks">
+                        <button type="button" x-on:click="pilihChip(s.teks, $el)"
+                                class="group flex items-center gap-3 rounded-2xl bg-white/90 p-3 text-left shadow-sm ring-1 ring-emas/25 transition duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 hover:shadow-md hover:ring-emas/60"
+                                x-init="$el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 200 + i * 90, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' })">
+                            <span class="grid size-10 shrink-0 place-items-center rounded-xl transition duration-500 group-hover:scale-110"
+                                  :class="{ jalur: 'bg-suku-muda text-suku', adat: 'bg-[#f3e6d3] text-kayu', tanya: 'bg-emas/20 text-emas-tua', nada: 'bg-merah/10 text-merah' }[s.ikon]">
+                                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path x-show="s.ikon === 'jalur'" d="M6 4v6a4 4 0 0 0 4 4h8M14 10l4 4-4 4"/>
+                                    <path x-show="s.ikon === 'adat'" d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 8h6"/>
+                                    <path x-show="s.ikon === 'tanya'" d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7M12 17h.01"/>
+                                    <path x-show="s.ikon === 'nada'" d="M4 16a8 8 0 0 1 16 0M12 16l4-5"/>
+                                </svg>
+                            </span>
+                            <span class="min-w-0"><span class="block truncate text-sm font-semibold" x-text="s.teks"></span><span class="block text-xs text-arang/55" x-text="s.ket"></span></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
             <template x-for="p in pesan" :key="p.id">
                 <div>
                     <template x-if="p.peran === 'user'">
-                        <div class="flex flex-col items-end" x-init="$el.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' })">
+                        <div class="flex flex-col items-end" x-init="$el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' })">
                             <span x-show="p.untuk" class="mb-1 text-xs text-arang/50" x-text="'Pesan untuk ' + p.untuk"></span>
-                            <p class="max-w-[85%] rounded-2xl rounded-br-sm bg-marun px-4 py-2.5 text-[15px] text-krem shadow-sm" x-text="p.teks"></p>
+                            <p class="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-merah to-marun px-4 py-2.5 text-[15px] text-krem shadow-[0_8px_20px_-12px_rgba(155,28,28,.8)]" x-text="p.teks"></p>
                         </div>
                     </template>
                     <template x-if="p.peran === 'ai'">
                         <div class="flex max-w-full">
-                            <template x-if="p.jenis_kartu === 'sambutan'">@include('kartu.sambutan')</template>
                             <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
                             <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
                             <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
@@ -32,16 +66,16 @@
                     </template>
                 </div>
             </template>
-            <div x-show="memuat" x-cloak x-transition.opacity class="max-w-md">
+            <div x-show="memuat" x-cloak x-transition.opacity.duration.400ms class="max-w-md">
                 <x-pemuat-tenun />
             </div>
         </div>
 
-        {{-- kolom ketik --}}
-        <form class="border-t border-marun/10 bg-krem/95 px-4 pb-4 pt-3" x-on:submit.prevent="modeSapa ? kirimSapa() : kirim()">
+        {{-- kolom ketik (selalu terlihat) --}}
+        <form class="shrink-0 bg-krem/95 px-4 pb-4 pt-3 shadow-[0_-10px_24px_-20px_rgba(90,40,10,.5)]" x-on:submit.prevent="modeSapa ? kirimSapa() : kirim()">
             <div x-show="modeSapa" x-cloak x-transition class="mb-2 flex items-center gap-2">
-                <label for="penerima" class="shrink-0 text-xs font-semibold text-arang/70">Coba sapa:</label>
-                <select id="penerima" x-model="penerima" class="min-h-10 flex-1 rounded-full border border-marun/20 bg-white px-3 text-sm focus:border-marun focus:outline-none">
+                <label for="penerima" class="shrink-0 text-xs font-semibold text-arang/70">Kirim ke:</label>
+                <select id="penerima" x-model="penerima" class="min-h-10 flex-1 rounded-full border border-marun/20 bg-white px-3 text-sm focus:border-emas focus:outline-none">
                     <template x-for="r in daftarPenerima" :key="r.kode">
                         <option :value="r.kode" x-text="r.label" :selected="r.kode === penerima"></option>
                     </template>
@@ -52,7 +86,7 @@
                 <div class="relative flex-1">
                     <label for="kolom" class="sr-only" x-text="modeSapa ? 'Tulis pesan untuk kerabatmu' : 'Tanya soal keluarga Minang'"></label>
                     <textarea id="kolom" rows="1" x-ref="kolom"
-                              class="block max-h-32 min-h-[3.25rem] w-full resize-none rounded-[1.4rem] border-2 border-marun/15 bg-white px-4 py-3.5 pr-14 text-[15px] shadow-sm transition placeholder:text-arang/40 focus:border-emas focus:outline-none focus:ring-4 focus:ring-emas/20"
+                              class="block max-h-32 min-h-[3.25rem] w-full resize-none rounded-[1.4rem] border-2 border-marun/12 bg-white px-4 py-3.5 pr-14 text-[15px] shadow-sm transition duration-300 placeholder:text-arang/40 focus:border-emas focus:outline-none focus:ring-4 focus:ring-emas/20"
                               :placeholder="modeSapa ? 'Tulis pesanmu, misal: Mak, ambo pulang minggu muko yo' : 'Tanya apa saja soal keluarga Minang…'"
                               :value="modeSapa ? teksSapa : teks"
                               x-on:input="modeSapa ? (teksSapa = $event.target.value) : (teks = $event.target.value)"
@@ -66,52 +100,55 @@
             </div>
             <div class="mt-2 flex items-center gap-2">
                 <button type="button" x-on:click="modeSapa = !modeSapa; $nextTick(() => $refs.kolom.focus())"
-                        class="min-h-9 rounded-full border px-3.5 text-xs font-semibold transition"
+                        class="min-h-9 rounded-full border px-3.5 text-xs font-semibold transition duration-300"
                         :class="modeSapa ? 'border-marun bg-marun text-krem' : 'border-marun/25 text-marun hover:bg-marun/10'">Coba sapa dia</button>
-                <span class="text-[11px] text-arang/45">Enter untuk kirim</span>
+                <span class="text-[11px] text-arang/45">Enter untuk kirim · Shift+Enter baris baru</span>
             </div>
         </form>
     </section>
 
-    {{-- tombol pohon mengambang (ponsel), berdenyut kalau ada simpul baru --}}
-    <button type="button" x-on:click="bukaPohon()" class="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full bg-suku text-krem shadow-lg lg:hidden"
-            :class="adaHantu && 'tombol-nyala ring-4 ring-emas/60'" aria-label="Lihat pohon keluarga">
+    {{-- tombol pohon mengambang (ponsel) --}}
+    <button type="button" x-on:click="bukaPohon()" class="fixed bottom-24 right-4 z-30 grid size-14 place-items-center rounded-full bg-suku text-krem shadow-lg transition duration-500 lg:hidden"
+            :class="adaHantu && 'tombol-nyala scale-110 ring-4 ring-emas/60'" aria-label="Lihat pohon keluarga">
         <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7M12 14c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6zM9 21h6"/></svg>
         <span x-show="adaHantu" class="absolute -right-0.5 -top-0.5 size-4 rounded-full border-2 border-krem bg-emas"></span>
     </button>
 
-    {{-- ================= POHON (60%) ================= --}}
-    <section class="fixed inset-0 z-50 flex-col bg-krem lg:static lg:z-auto lg:flex"
+    {{-- ================= POHON ================= --}}
+    <section class="fixed inset-0 z-50 min-h-0 flex-col bg-krem lg:static lg:z-auto lg:flex"
              :class="panelPohon ? 'flex' : 'hidden lg:flex'"
              x-on:keydown.escape.window="panelPohon = false"
              aria-label="Pohon keluarga">
-        <div class="flex items-center gap-3 border-b border-marun/10 px-4 py-3">
+        <div class="flex shrink-0 items-center gap-3 px-4 py-3 shadow-[0_8px_20px_-18px_rgba(90,40,10,.5)]">
             <div>
                 <h2 class="font-display text-xl font-semibold">Pohon keluargaku</h2>
                 <p class="text-xs text-arang/60"><span x-text="akun.pohon.length + 1"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
             </div>
             <div class="ml-auto flex items-center gap-1">
-                <button type="button" x-on:click="aturUlangPohon()" class="min-h-10 rounded-full px-3 text-xs text-arang/60 hover:bg-marun/10 hover:text-arang">Atur ulang</button>
+                <button type="button" x-on:click="aturUlangPohon()" class="min-h-10 rounded-full px-3 text-xs text-arang/60 transition hover:bg-marun/10 hover:text-arang">Atur ulang</button>
                 <button type="button" x-on:click="panelPohon = false" class="tombol tombol-utama !min-h-10 text-xs lg:!hidden">Tutup</button>
             </div>
         </div>
 
-        <div x-ref="panggung" class="pohon-panggung relative flex-1" role="img" aria-label="Pohon keluarga. Kiri pihak ibu, kanan pihak ayah, atas generasi lebih tua.">
-            {{-- bukit jauh & awan --}}
+        <div x-ref="panggung" class="pohon-panggung relative min-h-0 flex-1" role="img" aria-label="Pohon keluarga. Kiri pihak ibu, kanan pihak ayah, atas generasi lebih tua.">
+            {{-- langit, bukit, awan --}}
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#fdf3dc] via-[#fbf3e1] to-[#f1e0b9]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute right-[12%] top-[8%] size-24 rounded-full bg-[radial-gradient(closest-side,rgba(255,228,150,.9),rgba(255,228,150,0))]" aria-hidden="true"></div>
             <svg class="pointer-events-none absolute inset-x-0 bottom-[7%] h-[38%] w-full" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 120 C120 60 200 90 300 70 S 480 20 560 60 S 720 50 800 80 V200 H0z" fill="#e9d9b5" opacity=".55"/>
-                <path d="M0 150 C140 110 260 140 380 120 S 600 100 800 130 V200 H0z" fill="#e3cfa2" opacity=".6"/>
+                <path d="M0 120 C120 60 200 90 300 70 S 480 20 560 60 S 720 50 800 80 V200 H0z" fill="#d9c9a0" opacity=".45"/>
+                <path d="M0 150 C140 110 260 140 380 120 S 600 100 800 130 V200 H0z" fill="#cdb98a" opacity=".5"/>
             </svg>
-            <div class="awan pointer-events-none absolute left-[8%] top-[9%] h-8 w-32 rounded-full bg-white/70 blur-[2px]" aria-hidden="true"></div>
-            <div class="awan pointer-events-none absolute right-[10%] top-[18%] h-6 w-24 rounded-full bg-white/60 blur-[2px]" style="animation-delay:-20s" aria-hidden="true"></div>
-            {{-- tanah --}}
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[9%] bg-gradient-to-b from-[#dcc391] to-[#cdb07a]" aria-hidden="true"></div>
+            <div class="awan pointer-events-none absolute left-[8%] top-[9%] h-8 w-32 rounded-full bg-white/70 blur-[3px]" aria-hidden="true"></div>
+            <div class="awan pointer-events-none absolute right-[10%] top-[20%] h-6 w-24 rounded-full bg-white/60 blur-[3px]" style="animation-delay:-20s" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[9%] bg-gradient-to-b from-[#d6bc88] to-[#c4a56f]" aria-hidden="true"></div>
 
             <div x-ref="kamera" class="pohon-kamera">
                 <div x-ref="bingkai" class="pohon-bingkai">
                     <div x-ref="bayangJatuh" class="pohon-bayang-jatuh" aria-hidden="true"><img src="/img/pohon.webp" alt=""></div>
                     <div x-ref="bayangDasar" class="pohon-bayang-dasar" aria-hidden="true"></div>
                     <div x-ref="goyang" class="pohon-goyang">
+                        <div class="aura-zona rumah" aria-hidden="true"></div>
+                        <div class="aura-zona bako" aria-hidden="true"></div>
                         <img src="/img/pohon.webp" alt="" class="pohon-img">
                         <img x-ref="mahkota" src="/img/pohon.webp" alt="" class="pohon-mahkota" aria-hidden="true">
                         <div class="cahaya-daun" aria-hidden="true">
@@ -120,32 +157,37 @@
                             <span style="left:38%;top:34%;width:16%;height:12%;animation-delay:-6s"></span>
                         </div>
                         <svg x-ref="svgPohon" class="pohon-garis" viewBox="0 0 789 977" preserveAspectRatio="none" aria-hidden="true">
-                            <path class="zona-rumah" d="M45 470 L45 250 C 40 180 25 120 20 55 C 70 135 120 170 170 175 C 190 135 200 85 205 30 C 212 85 222 135 245 175 C 290 170 340 135 380 55 C 376 120 370 180 368 250 L368 470 Z"/>
-                            <path class="zona-bako" d="M421 470 L421 250 C 419 180 413 120 409 55 C 449 135 499 170 544 175 C 569 135 579 85 589 30 C 597 85 607 135 629 175 C 679 170 729 135 769 55 C 764 120 757 180 754 250 L754 470 Z"/>
                             <g data-garis></g>
                         </svg>
-                        <span class="pointer-events-none absolute left-[26%] top-[4.5%] -translate-x-1/2 whitespace-nowrap rounded-full bg-suku px-2.5 py-1 text-[10px] font-bold text-white shadow">Rumah gadang · garis ibu</span>
-                        <span class="pointer-events-none absolute left-[74.6%] top-[4.5%] -translate-x-1/2 whitespace-nowrap rounded-full bg-bako px-2.5 py-1 text-[10px] font-bold text-white shadow">Rumah bako · pihak ayah</span>
+                        <x-atap-gonjong id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
+                        <x-atap-gonjong id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
                         <div x-ref="lapisSimpul" class="absolute inset-0"></div>
                     </div>
                     <div x-ref="lapisDaun" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true"></div>
                 </div>
             </div>
 
-            {{-- legenda: warna + ikon + label --}}
-            <div class="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded-xl bg-white/85 p-2.5 text-[11px] font-medium shadow-sm backdrop-blur">
+            {{-- kontrol zoom --}}
+            <div class="kontrol-pohon absolute right-3 top-1/2 -translate-y-1/2" data-kontrol>
+                <button type="button" x-on:click="zoomPohon(1.45)" aria-label="Perbesar"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></button>
+                <button type="button" x-on:click="zoomPohon(1 / 1.45)" aria-label="Perkecil" class="border-y border-arang/10"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+                <button type="button" x-on:click="resetKamera()" aria-label="Lihat seluruh pohon"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+
+            {{-- legenda --}}
+            <div class="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded-2xl bg-white/85 p-3 text-[11px] font-medium shadow-sm backdrop-blur">
                 <p class="flex items-center gap-1.5 text-suku"><x-ikon-gonjong class="h-3.5 w-4" /> <span class="text-arang">Satu suku (garis ibu)</span></p>
                 <p class="flex items-center gap-1.5 text-bako"><svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true"><path d="M3 13C3 7 7 3 13 3c0 6-4 10-10 10zM3 13l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> <span class="text-arang">Bako (keluarga ayah)</span></p>
                 <p class="flex items-center gap-1.5 text-lain"><svg viewBox="0 0 16 16" class="size-3.5" aria-hidden="true"><circle cx="8" cy="9.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> <span class="text-arang">Suku lain (lewat nikah)</span></p>
-                <p class="flex items-center gap-1.5"><span class="size-3.5 rounded border-2 border-dashed border-emas"></span> Belum disimpan</p>
+                <p class="flex items-center gap-1.5"><span class="size-3.5 rounded border-2 border-dashed border-emas"></span> Baru, belum disimpan</p>
             </div>
-            <p class="pointer-events-none absolute bottom-3 right-3 hidden text-[11px] text-arang/45 sm:block">Gulir untuk perbesar · seret untuk geser · klik dua kali untuk kembali</p>
+            <p class="pointer-events-none absolute bottom-3 right-3 hidden rounded-full bg-white/70 px-3 py-1 text-[11px] text-arang/55 backdrop-blur sm:block">Gulir untuk zoom · seret untuk geser · klik dua kali untuk melihat semua</p>
 
             {{-- detail simpul --}}
             <div x-show="infoDipilih" x-cloak
-                 x-transition:enter="transition duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]" x-transition:enter-start="translate-y-4 opacity-0"
-                 x-transition:leave="transition duration-150" x-transition:leave-end="opacity-0"
-                 class="absolute inset-x-3 top-3 z-10 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-emas/30 sm:left-auto sm:right-3 sm:w-80">
+                 x-transition:enter="transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-4 opacity-0"
+                 x-transition:leave="transition duration-200" x-transition:leave-end="opacity-0"
+                 class="absolute inset-x-3 top-3 z-10 rounded-3xl bg-white p-4 shadow-xl ring-1 ring-emas/30 sm:left-auto sm:right-16 sm:w-80" data-kontrol>
                 <template x-if="infoDipilih">
                     <div>
                         <div class="flex items-start justify-between gap-3">
@@ -169,7 +211,6 @@
         </div>
     </section>
 
-    {{-- notifikasi --}}
-    <div x-show="notifikasi" x-cloak x-transition.opacity class="fixed bottom-28 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-arang px-5 py-2.5 text-sm text-krem shadow-lg md:bottom-8" role="status" x-text="notifikasi"></div>
+    <div x-show="notifikasi" x-cloak x-transition.opacity.duration.300ms class="fixed bottom-28 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-arang px-5 py-2.5 text-sm text-krem shadow-lg md:bottom-8" role="status" x-text="notifikasi"></div>
 </div>
 @endsection

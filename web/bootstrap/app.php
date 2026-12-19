@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // tamu yang membuka halaman khusus akun diarahkan ke /masuk; yang sudah masuk tidak perlu ke /masuk lagi
+        $middleware->redirectGuestsTo('/masuk');
+        $middleware->redirectUsersTo('/tanya');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

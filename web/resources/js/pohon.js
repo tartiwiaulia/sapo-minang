@@ -3,7 +3,7 @@
 // embusan angin sesekali, daun berjatuhan, dan bayangan yang ikut bergerak.
 import { animate } from 'motion';
 import { HUBUNGAN, JALUR_KE_KODE, POSISI } from './data/hubungan.js';
-import { kurangiGerak, percikDari, PEGAS } from './gerak.js';
+import { kurangiGerak, percikDari } from './gerak.js';
 
 const LEBAR = 789;
 const TINGGI = 977;
@@ -107,16 +107,16 @@ export function buatPohon(ref, { onPilih } = {}) {
             p.style.strokeDasharray = `${len}`;
             p.style.strokeDashoffset = `${len}`;
             info.denyut.style.opacity = '0';
-            animate(p, { strokeDashoffset: [len, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] }).then(() => {
+            animate(p, { strokeDashoffset: [len, 0] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] }).then(() => {
                 p.style.strokeDasharray = info.el.classList.contains('hantu') ? '' : 'none';
                 info.denyut.style.opacity = '';
             });
             const papan = info.el.querySelector('.simpul-papan');
             papan.style.opacity = '0';
             setTimeout(() => {
-                animate(papan, { scale: [0, 1], opacity: [0, 1] }, PEGAS.kenyal);
+                animate(papan, { scale: [0.4, 1], opacity: [0, 1], y: [-10, 0] }, { type: 'spring', bounce: 0.3, visualDuration: 0.6 });
                 pakis(info.el);
-            }, 520);
+            }, 700);
         }
     }
 
@@ -202,8 +202,11 @@ export function buatPohon(ref, { onPilih } = {}) {
     let terlihat = true;
     let rafId = null;
 
+    let tLalu = performance.now();
     function langkahAngin(now) {
         const t = (now - t0) / 1000;
+        langkahKamera(Math.min(0.05, (now - tLalu) / 1000));
+        tLalu = now;
         // embusan angin sesekali: naik pelan, turun pelan
         if (t > embusanBerikut) {
             const u = t - embusanBerikut;
@@ -215,7 +218,7 @@ export function buatPohon(ref, { onPilih } = {}) {
             if (u < 0.05) for (let i = 0; i < 3; i++) setTimeout(jatuhkanDaun, i * 380);
         }
         const dasar = 0.62 * Math.sin(t * 0.55) + 0.28 * Math.sin(t * 1.27 + 1.3) + 0.1 * Math.sin(t * 2.9 + 0.4);
-        const sudut = dasar * (0.9 + embusan * 1.7) + embusan * 0.9; // derajat
+        const sudut = dasar * (0.7 + embusan * 1.3) + embusan * 0.7; // derajat
         const desir = Math.sin(t * 2.3) * (0.6 + embusan * 1.2);
 
         goyang.style.transform = `skewX(${sudut.toFixed(3)}deg)`;
@@ -225,8 +228,8 @@ export function buatPohon(ref, { onPilih } = {}) {
 
         for (const [kode, info] of simpul) {
             if (kode === 'aku') continue;
-            const ayun = -sudut * 2.4 * info.panjang + Math.sin(t * 1.6 + info.fase) * (1 + embusan * 2.5);
-            const naik = Math.sin(t * 1.1 + info.fase) * 1.5;
+            const ayun = -sudut * 2 * info.panjang + Math.sin(t * 1.25 + info.fase) * (0.8 + embusan * 2);
+            const naik = Math.sin(t * 0.9 + info.fase) * 1.2;
             info.el.style.transform = `translate(-50%, ${naik.toFixed(2)}px) skewX(${(-sudut).toFixed(3)}deg) rotate(${ayun.toFixed(2)}deg)`;
         }
         rafId = jalan && terlihat && !document.hidden ? requestAnimationFrame(langkahAngin) : null;
@@ -234,6 +237,7 @@ export function buatPohon(ref, { onPilih } = {}) {
 
     function mulai() {
         if (kurangiGerak() || rafId) return;
+        tLalu = performance.now();
         rafId = requestAnimationFrame(langkahAngin);
     }
 
@@ -291,58 +295,159 @@ export function buatPohon(ref, { onPilih } = {}) {
         if (!document.hidden) mulai();
     });
 
-    // ---------- geser & cubit-perbesar ----------
+    // ---------- kamera: geser, cubit, gulir (halus, mengejar target) ----------
     const kam = { x: 0, y: 0, s: 1 };
-    const terapkanKamera = () => (kamera.style.transform = `translate(${kam.x}px, ${kam.y}px) scale(${kam.s})`);
-    const batas = (s) => Math.min(2.2, Math.max(0.85, s));
+    const tuju = { x: 0, y: 0, s: 1 };
+    const S_MIN = 0.85;
+    const S_MAKS = 2.6;
+    const batasS = (s) => Math.min(S_MAKS, Math.max(S_MIN, s));
+    function batasGeser(o) {
+        const w = panggung.clientWidth;
+        const h = panggung.clientHeight;
+        const mx = Math.max(0, (o.s - 0.6) * w * 0.5);
+        const my = Math.max(0, (o.s - 0.6) * h * 0.5);
+        o.x = Math.min(mx, Math.max(-mx, o.x));
+        o.y = Math.min(my, Math.max(-my, o.y));
+    }
+    const terapkanKamera = () => (kamera.style.transform = `translate3d(${kam.x.toFixed(2)}px, ${kam.y.toFixed(2)}px, 0) scale(${kam.s.toFixed(4)})`);
+    // selama kamera bergerak, lapisan dijadikan satu tekstur GPU (tidak digambar ulang tiap frame);
+    // setelah diam, will-change dilepas supaya browser menggambar ulang dengan tajam
+    let tDiam = null;
+    function tandaiBergerak() {
+        if (!kamera.style.willChange) kamera.style.willChange = 'transform';
+        clearTimeout(tDiam);
+    }
+    function tandaiDiam() {
+        clearTimeout(tDiam);
+        tDiam = setTimeout(() => (kamera.style.willChange = ''), 180);
+    }
+    let langsung = false; // saat digeser, kamera menempel ke jari tanpa mengejar
+    function langkahKamera(dt) {
+        const k = 1 - Math.exp(-dt * 20);
+        let gerakLagi = false;
+        for (const c of ['x', 'y', 's']) {
+            const beda = tuju[c] - kam[c];
+            if (Math.abs(beda) > (c === 's' ? 0.0005 : 0.05)) {
+                kam[c] += langsung && c !== 's' ? beda : beda * k;
+                gerakLagi = true;
+            } else kam[c] = tuju[c];
+        }
+        terapkanKamera();
+        if (gerakLagi) tandaiBergerak();
+        else if (kamera.style.willChange) tandaiDiam();
+        return gerakLagi;
+    }
+    // kalau loop angin berhenti (gerak dikurangi), kamera tetap jalan lewat loop kecil ini
+    let rafKam = null;
+    let tKamLalu = 0;
+    function gerakKamera() {
+        if (kurangiGerak()) {
+            Object.assign(kam, tuju);
+            return terapkanKamera();
+        }
+        if (rafId || rafKam) return; // loop angin sudah mengurus kamera
+        tKamLalu = performance.now();
+        const jalan = (now) => {
+            const lagi = langkahKamera(Math.min(0.05, (now - tKamLalu) / 1000));
+            tKamLalu = now;
+            rafKam = lagi && !rafId ? requestAnimationFrame(jalan) : null;
+        };
+        rafKam = requestAnimationFrame(jalan);
+    }
+    /** perbesar ke titik layar (cx, cy) relatif pusat panggung */
+    function zoomKe(sBaru, cx = 0, cy = 0) {
+        sBaru = batasS(sBaru);
+        const px = (cx - tuju.x) / tuju.s;
+        const py = (cy - tuju.y) / tuju.s;
+        tuju.s = sBaru;
+        tuju.x = cx - sBaru * px;
+        tuju.y = cy - sBaru * py;
+        if (sBaru <= 1.001) Object.assign(tuju, { x: tuju.x * 0.6, y: tuju.y * 0.6 });
+        batasGeser(tuju);
+        gerakKamera();
+    }
+    const relatifPusat = (e) => {
+        const r = panggung.getBoundingClientRect();
+        return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2];
+    };
+    /** arahkan kamera ke satu simpul (dipakai saat anggota baru muncul) */
+    function fokus(kode, s = 1.75) {
+        const [x, y] = POS[kode] ?? POS.aku;
+        const px = bingkai.offsetLeft + (bingkai.offsetWidth * x) / LEBAR - panggung.clientWidth / 2;
+        const py = bingkai.offsetTop + (bingkai.offsetHeight * y) / TINGGI + 22 - panggung.clientHeight / 2;
+        tuju.s = batasS(s);
+        tuju.x = -tuju.s * px;
+        tuju.y = -tuju.s * py;
+        batasGeser(tuju);
+        gerakKamera();
+    }
+    function aturUlangKamera() {
+        Object.assign(tuju, { x: 0, y: 0, s: 1 });
+        gerakKamera();
+    }
+
     const titik = new Map();
     let awalCubit = null;
     let geserAwal = null;
     let bergeser = false;
 
     panggung.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button, a')) return;
+        if (e.target.closest('button, a, [data-kontrol]')) return;
         panggung.setPointerCapture(e.pointerId);
         titik.set(e.pointerId, { x: e.clientX, y: e.clientY });
         bergeser = false;
-        if (titik.size === 1) geserAwal = { x: e.clientX - kam.x, y: e.clientY - kam.y };
+        if (titik.size === 1) geserAwal = { x: e.clientX, y: e.clientY, tx: tuju.x, ty: tuju.y };
+        langsung = true;
         if (titik.size === 2) {
             const [a, b] = [...titik.values()];
-            awalCubit = { jarak: Math.hypot(a.x - b.x, a.y - b.y), s: kam.s };
+            awalCubit = { jarak: Math.hypot(a.x - b.x, a.y - b.y), s: tuju.s };
         }
+        panggung.classList.add('menggeser');
     });
     panggung.addEventListener('pointermove', (e) => {
         if (!titik.has(e.pointerId)) return;
         titik.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (titik.size === 2 && awalCubit) {
             const [a, b] = [...titik.values()];
-            kam.s = batas(awalCubit.s * (Math.hypot(a.x - b.x, a.y - b.y) / awalCubit.jarak));
-            terapkanKamera();
-        } else if (titik.size === 1 && geserAwal && kam.s > 1) {
-            const nx = e.clientX - geserAwal.x;
-            const ny = e.clientY - geserAwal.y;
-            if (Math.abs(nx - kam.x) + Math.abs(ny - kam.y) > 3) bergeser = true;
-            kam.x = nx;
-            kam.y = ny;
-            terapkanKamera();
+            const r = panggung.getBoundingClientRect();
+            zoomKe(awalCubit.s * (Math.hypot(a.x - b.x, a.y - b.y) / awalCubit.jarak), (a.x + b.x) / 2 - r.left - r.width / 2, (a.y + b.y) / 2 - r.top - r.height / 2);
+            bergeser = true;
+        } else if (titik.size === 1 && geserAwal) {
+            const dx = e.clientX - geserAwal.x;
+            const dy = e.clientY - geserAwal.y;
+            if (Math.abs(dx) + Math.abs(dy) > 4) bergeser = true;
+            if (!bergeser) return;
+            tuju.x = geserAwal.tx + dx;
+            tuju.y = geserAwal.ty + dy;
+            batasGeser(tuju);
+            gerakKamera();
         }
     });
     const lepas = (e) => {
         titik.delete(e.pointerId);
         if (titik.size < 2) awalCubit = null;
-        if (titik.size === 0 && !bergeser && !e.target.closest('button')) onPilih?.(null);
+        if (titik.size === 1) {
+            const [a] = [...titik.values()];
+            geserAwal = { x: a.x, y: a.y, tx: tuju.x, ty: tuju.y };
+        }
+        if (titik.size === 0) {
+            langsung = false;
+            panggung.classList.remove('menggeser');
+            if (!bergeser && !e.target.closest('button')) onPilih?.(null);
+        }
     };
     panggung.addEventListener('pointerup', lepas);
     panggung.addEventListener('pointercancel', lepas);
     panggung.addEventListener('wheel', (e) => {
         e.preventDefault();
-        kam.s = batas(kam.s * (e.deltaY < 0 ? 1.08 : 0.93));
-        if (kam.s <= 1) Object.assign(kam, { x: 0, y: 0 });
-        terapkanKamera();
+        const [cx, cy] = relatifPusat(e);
+        // trackpad mengirim deltaY kecil dan sering, mouse mengirim ~100 per klik roda
+        const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+        zoomKe(tuju.s * Math.exp(-Math.max(-160, Math.min(160, d)) * (e.ctrlKey ? 0.01 : 0.003)), cx, cy);
     }, { passive: false });
-    panggung.addEventListener('dblclick', () => {
-        Object.assign(kam, { x: 0, y: 0, s: 1 });
-        animate(kamera, { transform: 'translate(0px, 0px) scale(1)' }, PEGAS.lembut);
+    panggung.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button, [data-kontrol]')) return;
+        aturUlangKamera();
     });
 
     // mulai
@@ -361,8 +466,12 @@ export function buatPohon(ref, { onPilih } = {}) {
         pratinjau(kode) {
             hantu = anggota.includes(kode) ? null : kode;
             render();
-            setTimeout(() => nyalakanJalur(kode), hantu ? 700 : 0);
+            fokus(kode);
+            setTimeout(() => nyalakanJalur(kode), hantu ? 900 : 200);
         },
+        fokus,
+        zoom: (faktor) => zoomKe(tuju.s * faktor),
+        aturUlangKamera,
         hapusPratinjau() {
             if (!hantu) return;
             hantu = null;
@@ -377,7 +486,7 @@ export function buatPohon(ref, { onPilih } = {}) {
             if (info) {
                 info.garis.style.strokeDasharray = 'none';
                 const papan = info.el.querySelector('.simpul-papan');
-                animate(papan, { scale: [1, 1.25, 1] }, PEGAS.kenyal);
+                animate(papan, { scale: [1, 1.18, 1] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
                 percikDari(papan, 10);
             }
             return info?.el.querySelector('.simpul-papan');
@@ -386,6 +495,7 @@ export function buatPohon(ref, { onPilih } = {}) {
         elemen: (kode) => simpul.get(kode)?.el.querySelector('.simpul-papan'),
         ukurUlang() {
             Object.assign(kam, { x: 0, y: 0, s: 1 });
+            Object.assign(tuju, kam);
             terapkanKamera();
         },
         hentikan() {
