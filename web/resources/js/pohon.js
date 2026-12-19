@@ -2,7 +2,7 @@
 // Gerak dibuat dari beberapa gelombang angin yang ditumpuk (tidak berulang kaku),
 // embusan angin sesekali, daun berjatuhan, dan bayangan yang ikut bergerak.
 import { animate } from 'motion';
-import { HUBUNGAN, JALUR_KE_KODE, POSISI } from './data/hubungan.js';
+import { HUBUNGAN, JALUR_KE_KODE, POSISI, BUKAN_SAPAAN } from './data/hubungan.js';
 import { kurangiGerak, percikDari } from './gerak.js';
 
 const LEBAR = 789;
@@ -18,6 +18,10 @@ const POS = {
     saudara_pr: [298, 545], saudara_lk: [492, 545], suami_saudara_pr: [196, 606], istri_saudara_lk: [594, 606],
     anak_saudara_lk_ibu: [96, 528], anak_saudara_pr_ibu: [70, 625], anak_saudara_pr_ayah: [700, 540],
     anak_saudara_pr: [300, 905], anak_saudara_lk: [490, 905],
+    // hubungan baru: sepupu dan istri dari pihak ayah di kanan; mertua di batang (keluarga pasangan); menantu dan cucu di akar
+    anak_saudara_lk_ayah: [730, 625], istri_saudara_lk_ayah: [712, 280],
+    mertua_lk: [345, 410], mertua_pr: [445, 410],
+    menantu: [395, 840], cucu: [395, 950],
 };
 
 const IKON = {
@@ -71,10 +75,12 @@ export function buatPohon(ref, { onPilih } = {}) {
             el.innerHTML = '<div class="simpul-papan" role="img" aria-label="Aku">Aku</div>';
         } else {
             const h = HUBUNGAN[kode];
+            // yang disapa dengan nama saja ditampilkan dengan nama hubungannya di papan
+            const label = BUKAN_SAPAAN.includes(h.sapaan[0]) ? h.pendek : h.sapaan[0];
             el.className = `simpul ${h.posisi}`;
             el.innerHTML = `<span class="simpul-tali"></span>
-                <button type="button" class="simpul-papan" style="color:var(--warna)" aria-label="${h.sapaan[0]}, ${h.nama}, ${POSISI[h.posisi].nama}">
-                    ${IKON[h.posisi]}<span class="text-arang">${h.sapaan[0]}</span>
+                <button type="button" class="simpul-papan" style="color:var(--warna)" aria-label="${label}, ${h.nama}, ${POSISI[h.posisi].nama}">
+                    ${IKON[h.posisi]}<span class="text-arang">${label}</span>
                 </button>`;
             el.querySelector('button').addEventListener('click', (e) => {
                 e.stopPropagation();

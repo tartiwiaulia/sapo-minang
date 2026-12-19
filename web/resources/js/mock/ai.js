@@ -3,7 +3,7 @@
 // Bentuk keluarannya mengikuti kontrak kartu JSON di PANGGIL-APO-LENGKAP.md (Bagian B, nomor 6).
 // Ganti fungsi di sini dengan fetch ke Laravel (/api/tanya, /api/nada) saat API asli sudah ada.
 
-import { HUBUNGAN, POSISI, MAKS_ANGGOTA } from '../data/hubungan.js';
+import { HUBUNGAN, POSISI, MAKS_ANGGOTA, BUKAN_SAPAAN } from '../data/hubungan.js';
 import { KARTU_ADAT } from './adat.js';
 
 // jeda singkat supaya animasi "sedang berpikir" sempat terlihat, tapi tidak terasa lambat
@@ -123,11 +123,13 @@ const ATURAN = [
 ];
 
 // ---------- kamus kebalikan: sapaan -> hubungan ("uwo itu siapa?") ----------
+const KATA_UMUM = ['apa', 'adi', 'ama', 'mak', 'yuang'];
 const SAPAAN_KE_KODE = {};
 for (const [kode, h] of Object.entries(HUBUNGAN)) {
     for (const s of h.sapaan) {
         const k = s.toLowerCase();
-        if (k === 'sebut nama' || k.length < 3) continue;
+        // lewati yang bukan panggilan dan kata yang terlalu umum dalam kalimat biasa
+        if (BUKAN_SAPAAN.includes(k) || k.length < 3 || KATA_UMUM.includes(k)) continue;
         (SAPAAN_KE_KODE[k] ??= []).push(kode);
     }
 }

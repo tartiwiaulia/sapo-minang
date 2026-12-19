@@ -4,7 +4,7 @@ import { animate } from 'motion';
 import { percikDari, kurangiGerak, konfeti } from './gerak.js';
 import { KALIMAT_SOPAN } from './mock/sopan.js';
 import { LABEL_NADA } from './mock/ai.js';
-import { HUBUNGAN, POSISI } from './data/hubungan.js';
+import { HUBUNGAN, POSISI, BUKAN_SAPAAN } from './data/hubungan.js';
 import { TINGKAT_NAMA } from './akun.js';
 
 const acak = (arr) => arr.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -24,7 +24,8 @@ const KELOMPOK = {
 };
 // hubungan berstatus "Perlu revisi" (istri mamak, nenek dari ibu) tidak dipakai sebagai jawaban
 const BISA = Object.keys(HUBUNGAN).filter((k) => !HUBUNGAN[k].revisi);
-const sapaanJelas = (k) => HUBUNGAN[k].sapaan.filter((s) => s !== 'sebut nama');
+for (const t of Object.keys(KELOMPOK)) KELOMPOK[t] = KELOMPOK[t].filter((k) => BISA.includes(k));
+const sapaanJelas = (k) => HUBUNGAN[k].sapaan.filter((s) => !BUKAN_SAPAAN.includes(s));
 const SEMUA_SAPAAN = [...new Set(BISA.flatMap(sapaanJelas))];
 // sapaan yang hanya dimiliki satu hubungan (aman untuk soal kebalikan)
 const PEMILIK = {};
@@ -42,10 +43,12 @@ const ISTILAH = [
 
 function soalSapaan(k) {
     const h = HUBUNGAN[k];
+    // hubungan yang disapa dengan nama saja (kamanakan, anak pisang) diberi soal posisi suku
+    if (!sapaanJelas(k).length) return soalPosisi(k);
     const benar = ambil(sapaanJelas(k).slice(0, 2));
     const salah = acak(SEMUA_SAPAAN.filter((s) => !h.sapaan.includes(s))).slice(0, 3);
     const tanya = ambil([`${h.nama} kamu panggil apa?`, `Bagaimana kamu menyapa ${h.nama.toLowerCase()}?`, `Sapaan untuk ${h.nama.toLowerCase()} adalah…`]);
-    return { jenis: 'Sapaan', soal: tanya, benar, salah, kode: k, jelas: `${h.nama}: ${h.sapaan.filter((s) => s !== 'sebut nama').join(', ')}. ${h.catatan ?? ''}`.trim() };
+    return { jenis: 'Sapaan', soal: tanya, benar, salah, kode: k, jelas: `${h.nama}: ${sapaanJelas(k).join(', ')}. ${h.catatan ?? ''}`.trim() };
 }
 
 function soalKebalikan(tingkat) {
