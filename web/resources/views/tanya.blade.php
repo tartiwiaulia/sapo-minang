@@ -19,10 +19,11 @@
                  x-transition:enter="transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-3 opacity-0"
                  x-transition:leave="transition duration-300 ease-in" x-transition:leave-end="-translate-y-3 opacity-0"
                  class="mx-auto max-w-lg pt-2">
-                <div class="flex items-end gap-4">
-                    <x-kerbau class="w-24 shrink-0" />
-                    <div class="panel relative !rounded-3xl !rounded-bl-md p-5">
-                        <p class="font-display text-2xl font-semibold leading-tight">Assalamualaikum! <span class="text-marun">Mau manggil siapa?</span></p>
+                <div class="panel-komik flex items-end gap-2 !pb-0 pl-2 pt-4">
+                    <div class="h-40 w-28 shrink-0 overflow-hidden sm:w-32"><img src="/img/etek-lambai.webp" alt="Etek melambai" class="tokoh-masuk w-full" width="128" height="200"></div>
+                    <div class="balon-komik mb-6 flex-1">
+                        <span class="bunyi-komik -top-4 right-3">Assalamualaikum!</span>
+                        <p class="font-display text-2xl font-semibold leading-tight">Ambo Etek. <span class="text-marun">Mau manggil siapa?</span></p>
                         <p class="mt-1.5 text-sm leading-relaxed text-arang/70">Tulis bebas, boleh campur Indonesia dan Minang. Jawabannya muncul sebagai kartu, dan orangnya tumbuh di pohonmu.</p>
                     </div>
                 </div>
@@ -52,22 +53,39 @@
                     <template x-if="p.peran === 'user'">
                         <div class="flex flex-col items-end" x-init="$el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' })">
                             <span x-show="p.untuk" class="mb-1 text-xs text-arang/50" x-text="'Pesan untuk ' + p.untuk"></span>
-                            <p class="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-merah to-marun px-4 py-2.5 text-[15px] text-krem shadow-[0_8px_20px_-12px_rgba(155,28,28,.8)]" x-text="p.teks"></p>
+                            <div class="flex max-w-[88%] items-end gap-2">
+                                <p class="balon-komik balon-aku text-[15px]" x-text="p.teks"></p>
+                                <span class="mb-1 grid size-9 shrink-0 place-items-center rounded-full border-2 border-arang bg-marun font-display text-xs font-bold text-krem">Aku</span>
+                            </div>
                         </div>
                     </template>
                     <template x-if="p.peran === 'ai'">
-                        <div class="flex max-w-full">
+                        <div class="panel-komik" x-data="{ a: adegan(p) }">
+                            <span class="bunyi-komik -top-3 left-24" x-text="a.bunyi"></span>
+                            <div class="flex items-end gap-1">
+                                <img :src="a.mimik" alt="" class="tokoh-masuk -mb-1 -ml-1 w-24 shrink-0 self-end sm:w-28" width="112" height="150">
+                                <p class="balon-komik balon-etek mb-4 flex-1 text-[15px] font-medium" x-text="a.ucapan"></p>
+                                <template x-if="a.tamu">
+                                    <div class="flex w-24 shrink-0 flex-col items-center self-end sm:w-28">
+                                        <p class="balon-komik balon-tamu mb-2.5 w-full !px-2.5 !py-1.5 text-center text-xs font-semibold leading-snug" x-text="a.tamu.ucapan"></p>
+                                        <img :src="a.tamu.img" alt="" class="tokoh-tamu -mb-1 w-20 sm:w-24" width="96" height="120">
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="relative flex max-w-full pt-3">
                             <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
                             <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
                             <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
                             <template x-if="p.jenis_kartu === 'nada'">@include('kartu.nada')</template>
                             <template x-if="p.jenis_kartu === 'tolak'">@include('kartu.tolak')</template>
                         </div>
+                        </div>
                     </template>
                 </div>
             </template>
-            <div x-show="memuat" x-cloak x-transition.opacity.duration.400ms class="max-w-md">
-                <x-pemuat-tenun />
+            <div x-show="memuat" x-cloak x-transition.opacity.duration.300ms class="panel-komik flex items-end gap-1">
+                <img src="/img/komik/etek-pikir.webp" alt="Etek sedang berpikir" class="-mb-1 -ml-1 w-24 shrink-0 sm:w-28" width="112" height="150">
+                <div class="balon-komik balon-pikir mb-4 flex-1"><x-pemuat-tenun /></div>
             </div>
         </div>
 

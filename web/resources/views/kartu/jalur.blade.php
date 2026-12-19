@@ -5,7 +5,7 @@
 
         {{-- DEPAN --}}
         <div class="sisi bingkai-songket" :inert="terbalik">
-            <article x-ref="depan" tabindex="0" x-on:click="ketuk($event)" class="kilat-petunjuk relative h-full cursor-pointer rounded-[19px] bg-[#fffaf0] p-5 pb-6 outline-none"
+            <article x-ref="depan" tabindex="0" x-on:click="ketuk($event)" class="kilat-petunjuk relative flex h-full cursor-pointer flex-col rounded-[19px] bg-[#fffaf0] p-5 pb-6 outline-none"
                      :aria-label="`Kartu jawaban: panggil dia ${p.kartu.depan.sapaan}. Tekan Enter untuk melihat alasannya.`">
                 <div class="relative z-[3] flex items-start justify-between gap-3">
                     <div>
@@ -34,6 +34,19 @@
                         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
                         Balik kartu · Kenapa?
                     </button>
+                </div>
+                {{-- jalur singkat di sisi depan, supaya kartu tidak kosong --}}
+                <div class="relative z-[3] mt-auto pt-4">
+                    <p class="mb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-arang/40">Jalurnya</p>
+                    <div class="flex flex-wrap items-center gap-1 text-xs font-semibold">
+                        <span class="rounded-full bg-marun px-2.5 py-1 text-krem">Aku</span>
+                        <template x-for="(l, i) in p.kartu.belakang.langkah" :key="i">
+                            <span class="flex items-center gap-1">
+                                <svg viewBox="0 0 24 24" class="size-3.5 text-emas" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                <span class="rounded-full px-2.5 py-1" :class="i === p.kartu.belakang.langkah.length - 1 ? 'bg-emas/25 text-arang' : 'bg-arang/[.06] text-arang/70'" x-text="l"></span>
+                            </span>
+                        </template>
+                    </div>
                 </div>
                 <div class="relative z-[3] mt-3 flex flex-wrap gap-1.5 text-[11px]">
                     <span class="rounded-full bg-arang/5 px-2 py-0.5 text-arang/60">Datanya belum dicek penutur asli</span>

@@ -1214,3 +1214,114 @@ html.jeda *::after {
     transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .demo-simpul-baru.tumbuh { opacity: 1; transform: none; }
+
+/* ================= panel komik di Tanya ================= */
+.panel-komik {
+    position: relative;
+    border: 2.5px solid #1a1512;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 1px 1px, rgba(155, 28, 28, 0.13) 1.1px, transparent 1.4px) 0 0 / 9px 9px,
+        linear-gradient(160deg, #fffdf7, #fbf1de);
+    box-shadow: 5px 5px 0 #1a1512;
+    padding: 0.75rem 0.9rem 0.9rem;
+    overflow: visible;
+}
+.balon-komik {
+    position: relative;
+    border: 2.5px solid #1a1512;
+    border-radius: 18px;
+    background: #fff;
+    padding: 0.6rem 0.95rem;
+    line-height: 1.4;
+}
+/* ekor balon menunjuk ke Etek (kiri bawah) */
+.balon-etek::before,
+.balon-pikir::before,
+.balon-komik.mb-6::before {
+    content: '';
+    position: absolute;
+    left: -13px;
+    bottom: 12px;
+    border-width: 8px 14px 8px 0;
+    border-style: solid;
+    border-color: transparent #1a1512 transparent transparent;
+}
+.balon-etek::after,
+.balon-pikir::after,
+.balon-komik.mb-6::after {
+    content: '';
+    position: absolute;
+    left: -8.5px;
+    bottom: 14.5px;
+    border-width: 5.5px 10px 5.5px 0;
+    border-style: solid;
+    border-color: transparent #fff transparent transparent;
+}
+/* balon pikiran: ekornya gelembung */
+.balon-pikir { border-radius: 26px; }
+.balon-pikir::before { border: 2.5px solid #1a1512; background: #fff; border-radius: 50%; width: 13px; height: 13px; left: -16px; bottom: 6px; }
+.balon-pikir::after { border: 2.5px solid #1a1512; background: #fff; border-radius: 50%; width: 7px; height: 7px; left: -27px; bottom: 0; }
+/* balon kata pengguna */
+.balon-aku {
+    background: linear-gradient(135deg, #c8281e, #9b1c1c);
+    color: #fbf6ec;
+    box-shadow: 3px 3px 0 #1a1512;
+}
+.balon-aku::after {
+    content: '';
+    position: absolute;
+    right: -13px;
+    bottom: 10px;
+    border-width: 7px 0 7px 13px;
+    border-style: solid;
+    border-color: transparent transparent transparent #1a1512;
+}
+.balon-tamu { background: #fff6dc; }
+.balon-tamu::after {
+    content: '';
+    position: absolute;
+    right: 50%;
+    margin-right: -6px;
+    bottom: -10px;
+    border-width: 10px 6px 0 6px;
+    border-style: solid;
+    border-color: #1a1512 transparent transparent transparent;
+}
+/* tulisan bunyi khas komik */
+.bunyi-komik {
+    position: absolute;
+    z-index: 3;
+    transform: rotate(-6deg);
+    border: 2px solid #1a1512;
+    border-radius: 6px;
+    background: #e5a823;
+    padding: 0.05rem 0.5rem;
+    font-family: var(--font-display, serif);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #1a1512;
+    box-shadow: 2px 2px 0 #1a1512;
+    animation: bunyi-masuk 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.15s;
+}
+.tokoh-masuk {
+    filter: drop-shadow(0 6px 6px rgba(60, 25, 10, 0.25));
+    animation: tokoh-masuk 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    transform-origin: bottom center;
+}
+.tokoh-tamu {
+    filter: drop-shadow(0 6px 6px rgba(60, 25, 10, 0.25));
+    animation: tamu-masuk 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both 0.5s;
+    transform-origin: bottom center;
+}
+.panel-komik .balon-etek,
+.panel-komik .balon-tamu { animation: balon-masuk 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.2s; transform-origin: left bottom; }
+.panel-komik .balon-tamu { animation-delay: 0.85s; transform-origin: right bottom; }
+@keyframes tokoh-masuk { from { opacity: 0; transform: translateY(18px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes tamu-masuk { from { opacity: 0; transform: translateX(24px) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes balon-masuk { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes bunyi-masuk { from { opacity: 0; transform: rotate(-6deg) scale(0.4); } to { opacity: 1; transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .tokoh-masuk, .tokoh-tamu, .bunyi-komik, .panel-komik .balon-etek, .panel-komik .balon-tamu { animation: none; }
+}

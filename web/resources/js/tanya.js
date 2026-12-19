@@ -21,6 +21,51 @@ const api = {
 let nomor = 0;
 const idBaru = () => ++nomor;
 
+// ---------- panel komik: mimik Etek, balon kata, dan tokoh tamu ----------
+// Kalimat Minang di balon sengaja pendek; belum dicek penutur asli.
+const IMG = (n) => `/img/komik/${n}.webp`;
+const TOKOH_TAMU = {
+    ibu: 'tokoh-amak',
+    ayah: 'tokoh-apak',
+    saudara_lk_ibu: 'tokoh-mamak',
+    suami_saudara_pr_ibu: 'tokoh-paketek',
+    suami_saudara_pr_ayah: 'tokoh-paketek',
+    saudara_lk_ayah: 'tokoh-paketek',
+    suami_saudara_pr: 'tokoh-paketek',
+    saudara_lk: 'tokoh-paketek',
+    nenek_ibu: 'tokoh-uwo',
+    nenek_ayah: 'tokoh-uwo',
+    kakek_ibu: 'tokoh-inyiak',
+    kakek_ayah: 'tokoh-inyiak',
+};
+
+export function adeganKomik(p) {
+    const k = p.kartu?.depan ?? {};
+    switch (p.jenis_kartu) {
+        case 'jalur': {
+            const sendiri = p.kode_hubungan === 'saudara_pr_ibu';
+            return {
+                mimik: IMG('etek-tunjuk'),
+                bunyi: 'Ndeh!',
+                ucapan: sendiri ? `Itu ambo! Saudara perempuan ibumu dipanggil ${k.sapaan}.` : `Itu ${k.sapaan} namonyo!`,
+                tamu: TOKOH_TAMU[p.kode_hubungan] ? { img: IMG(TOKOH_TAMU[p.kode_hubungan]), ucapan: `Iyo, ambo ${k.sapaan}-mu!` } : null,
+            };
+        }
+        case 'tanya_balik':
+            return { mimik: IMG('etek-pikir'), bunyi: 'Hmm…', ucapan: 'Nan mano dulu, yo? Pilih salah satu.', tamu: null };
+        case 'adat':
+            return p.ditemukan
+                ? { mimik: IMG('etek-jelaskan'), bunyi: 'Oo…', ucapan: 'Iko caritonyo. Balik kartunya untuk baca lengkap.', tamu: null }
+                : { mimik: IMG('etek-maaf'), bunyi: 'Maaf…', ucapan: 'Alun ado sumbernyo. Etek indak namuah manebak.', tamu: null };
+        case 'nada':
+            return p.cocok
+                ? { mimik: IMG('etek-kaget'), bunyi: 'Rancak!', ucapan: `Nadanyo pas untuak ${p.penerima_sapaan}.`, tamu: null }
+                : { mimik: IMG('etek-sedih'), bunyi: 'Waduh…', ucapan: `Agak kurang pas untuak ${p.penerima_sapaan}. Caliak sarannyo.`, tamu: null };
+        default:
+            return { mimik: IMG('etek-maaf'), bunyi: 'Maaf yo', ucapan: 'Etek cuma tahu soal keluarga jo adat Minang.', tamu: null };
+    }
+}
+
 export function tanya() {
     let pohon = null; // instance pohon di luar data reaktif Alpine
 
@@ -44,6 +89,9 @@ export function tanya() {
         notifikasi: '',
         get akun() {
             return this.$store.akun;
+        },
+        adegan(p) {
+            return adeganKomik(p);
         },
 
         init() {

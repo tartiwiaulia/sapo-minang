@@ -3,7 +3,6 @@
      x-on:touchstart.passive="mulaiGeser($event)" x-on:touchend="p.ditemukan && akhirGeser($event)">
     <template x-if="!p.ditemukan">
         <div class="flex items-end gap-3">
-            <x-kerbau gaya="bingung" class="w-16 shrink-0" />
             <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-arang/10">
                 <p class="font-display text-lg font-semibold" x-text="p.kartu.depan.judul"></p>
                 <p class="mt-1 text-sm text-arang/70" x-text="p.kartu.depan.ringkas"></p>
