@@ -2157,3 +2157,11 @@ html.jeda *::after {
 .garis-dasar, .garis-bayangan { stroke-width: 3; }
 .garis-denyut { stroke-width: 3; }
 .garis-alur { stroke-width: 4.5; }
+
+/* tirai bioskop v2: kain benar-benar tersibak keluar layar (bukan menyusut di tempat) */
+.tirai {
+    transition: transform 1.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.tirai-kiri.tirai-buka { transform: translate3d(-100%, 0, 0) scaleX(0.6); opacity: 1; }
+.tirai-kanan.tirai-buka { transform: translate3d(100%, 0, 0) scaleX(0.6); opacity: 1; }
+.tirai-valance { transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1s; }

@@ -8,7 +8,7 @@
             <h1 class="ungkap mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">Satu sapaan, bisa untuk banyak orang</h1>
             <p class="ungkap mt-3 max-w-2xl text-arang/70">Banyak sapaan Minang dipakai untuk lebih dari satu orang. <b>Uda</b> misalnya bisa untuk kakak laki-laki, suami kakak perempuan, atau sepupu yang lebih tua. Ketuk kartu untuk melihat semuanya.</p>
         </div>
-        <x-kerbau class="ungkap hidden w-24 shrink-0 md:block" />
+        <x-kerbau class="ungkap hidden w-40 shrink-0 -my-4 md:block lg:w-48" />
     </section>
 
     <div class="sticky top-16 z-20 -mx-4 mt-6 bg-krem/85 px-4 py-3 backdrop-blur-xl">

@@ -33,7 +33,7 @@ export function beranda() {
                     // gambar hero di-decode dulu, supaya tidak ada jeda saat halaman tersingkap
                     ...[...this.$el.querySelectorAll('section img')].slice(0, 12).map((img) => img.decode?.().catch(() => {})),
                 ]),
-                new Promise((r) => setTimeout(r, 1200)),
+                new Promise((r) => setTimeout(r, 700)),
             ]);
             return siap.then(
                 () =>
@@ -45,8 +45,8 @@ export function beranda() {
                                 kanan.classList.add('tirai-buka');
                                 kanan.parentElement.querySelector('.tirai-valance')?.classList.add('tirai-buka');
                                 // judul mulai muncul saat tirai setengah terbuka
-                                setTimeout(selesai, 750);
-                                setTimeout(() => (this.tiraiTerbuka = true), 1900);
+                                setTimeout(selesai, 650);
+                                setTimeout(() => (this.tiraiTerbuka = true), 1850);
                             }),
                         );
                     }),
