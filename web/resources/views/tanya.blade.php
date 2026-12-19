@@ -83,17 +83,10 @@
                         </div>
                     </template>
                     <template x-if="p.peran === 'ai'">
-                        <div class="panel-komik !pb-0" x-data="{ a: adegan(p) }">
-                            <div class="relative flex max-w-full">
-                                <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
-                                <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
-                                <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
-                                <template x-if="p.jenis_kartu === 'nada'">@include('kartu.nada')</template>
-                                <template x-if="p.jenis_kartu === 'tolak'">@include('kartu.tolak')</template>
-                            </div>
-                            {{-- adegan komik di bawah kartu: satu tokoh (balon di samping) atau dua tokoh saling berhadapan --}}
-                            <div class="relative mt-3 pt-2">
-                                <span class="bunyi-komik -top-1 left-24" x-text="a.bunyi"></span>
+                        <div class="panel-komik" x-data="{ a: adegan(p) }">
+                            {{-- adegan komik di atas kartu: satu tokoh (balon di samping) atau dua tokoh saling berhadapan --}}
+                            <div class="relative pt-1">
+                                <span class="bunyi-komik -top-3 left-24" x-text="a.bunyi"></span>
                                 <template x-if="!a.tamu">
                                     <div class="flex items-end gap-1.5">
                                         <div class="sosok-komik -ml-1 w-24 shrink-0 self-end sm:w-28">
@@ -114,6 +107,13 @@
                                         </div>
                                     </div>
                                 </template>
+                            </div>
+                            <div class="relative flex max-w-full pt-3">
+                                <template x-if="p.jenis_kartu === 'jalur'">@include('kartu.jalur')</template>
+                                <template x-if="p.jenis_kartu === 'tanya_balik'">@include('kartu.tanya-balik')</template>
+                                <template x-if="p.jenis_kartu === 'adat'">@include('kartu.adat')</template>
+                                <template x-if="p.jenis_kartu === 'nada'">@include('kartu.nada')</template>
+                                <template x-if="p.jenis_kartu === 'tolak'">@include('kartu.tolak')</template>
                             </div>
                         </div>
                     </template>
