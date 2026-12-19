@@ -164,7 +164,7 @@ export function tanya() {
                 );
                 pohon.setAnggota(this.akun.pohon);
                 if (typeof ResizeObserver !== 'undefined' && this.$refs.panggung) {
-                    new ResizeObserver(() => pohon?.ukurUlang()).observe(this.$refs.panggung);
+                    new ResizeObserver(() => pohon?.ukurUlang(false)).observe(this.$refs.panggung);
                 }
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);

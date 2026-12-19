@@ -590,9 +590,14 @@ export function buatPohon(ref, { onPilih } = {}) {
         },
         sorot,
         elemen: (kode) => simpul.get(kode)?.el.querySelector('.simpul-papan'),
-        ukurUlang() {
-            Object.assign(kam, { x: 0, y: 0, s: 1 });
-            Object.assign(tuju, kam);
+        ukurUlang(reset = true) {
+            if (reset) {
+                Object.assign(kam, { x: 0, y: 0, s: 1 });
+                Object.assign(tuju, kam);
+            } else {
+                batasGeser(tuju);
+                batasGeser(kam);
+            }
             terapkanKamera();
         },
         hentikan() {

@@ -279,6 +279,7 @@ html.jeda *::after {
     touch-action: none;
 }
 .pohon-kamera {
+    container-type: size;
     position: absolute;
     inset: 0;
     display: grid;
@@ -289,8 +290,8 @@ html.jeda *::after {
 .pohon-bingkai {
     position: relative;
     aspect-ratio: 789 / 977;
-    height: min(100%, 860px);
-    max-width: 100%;
+    height: min(96cqh, 860px, calc(100cqw * 977 / 789));
+    width: auto;
     margin-bottom: 2%;
 }
 .pohon-goyang {
