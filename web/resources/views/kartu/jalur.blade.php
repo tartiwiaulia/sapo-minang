@@ -87,9 +87,22 @@
                     </template>
                 </ol>
 
-                <p class="relative mt-3 text-sm leading-relaxed" x-text="p.kartu.belakang.alasan"></p>
-                <p class="relative mt-2 text-sm leading-relaxed text-krem/75" x-text="p.kartu.belakang.peran"></p>
-                <p x-show="p.kartu.belakang.catatan" class="relative mt-2 text-sm leading-relaxed text-krem/75" x-text="p.kartu.belakang.catatan"></p>
+                {{-- jawaban "kenapa sapaannya begitu" dulu, baru posisi adat sebagai tambahan --}}
+                <template x-if="kenapa(p).jawab">
+                    <div class="relative mt-3">
+                        <p class="text-sm leading-relaxed" x-text="kenapa(p).jawab"></p>
+                        <p x-show="kenapa(p).variasi.length" class="mt-2 text-xs leading-relaxed text-krem/70">
+                            Sapaan lain yang juga dipakai: <span class="font-semibold text-emas" x-text="kenapa(p).variasi.join(', ')"></span>
+                        </p>
+                    </div>
+                </template>
+                <template x-if="!kenapa(p).jawab && p.kartu.belakang.catatan">
+                    <p class="relative mt-3 text-sm leading-relaxed" x-text="p.kartu.belakang.catatan"></p>
+                </template>
+                <div class="relative mt-3 rounded-xl bg-krem/[.06] px-3 py-2.5 text-xs leading-relaxed text-krem/75">
+                    <p><span class="font-semibold text-krem/90">Posisinya dalam adat:</span> <span x-text="p.kartu.belakang.alasan"></span></p>
+                    <p class="mt-1" x-text="p.kartu.belakang.peran"></p>
+                </div>
                 <div class="relative mt-3 flex flex-wrap items-center gap-1.5 text-xs">
                     <span class="text-krem/55">Sumber:</span>
                     <template x-for="s in p.kartu.belakang.sumber" :key="s">

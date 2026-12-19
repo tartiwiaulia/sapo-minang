@@ -4,6 +4,7 @@
 import { tanya as tanyaMock, nilaiNada as nadaMock, basaBasi, LABEL_NADA } from './mock/ai.js';
 import { buatPohon } from './pohon.js';
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA, BUKAN_SAPAAN, sapaanUtama } from './data/hubungan.js';
+import { kenapaSapaan } from './data/kenapa.js';
 import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
 import { bagikanPohon, pohonDariUrl } from './bagikan.js';
 import { buatPengenalSuara, dukungRekam, dukungSuara, genderUntukPenerima, hentikanSuara, ucapkanEtek } from './suara.js';
@@ -592,6 +593,10 @@ export function tanya() {
         },
 
         // kodePenerima: kode hubungan tokoh yang berbicara (null = Etek). Suara Etek diubah sesuai tokoh.
+        kenapa(p) {
+            return kenapaSapaan(p.kode_hubungan, p.kartu?.depan?.sapaan);
+        },
+
         bacakan(id, teks, kodePenerima = null, tokohPaksa = null) {
             if (!this.bisaSuara) return this.tampilkan('Browser ini belum mendukung suara.');
             if (this.suaraAktifId === id) {
