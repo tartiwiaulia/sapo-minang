@@ -22,11 +22,22 @@ export function beranda() {
                 return;
             }
             sessionStorage.setItem('sm:tirai', '1');
-            animate(this.$refs.kilauTirai, { x: ['-100%', '100%'] }, { duration: 0.4, ease: 'easeInOut' });
-            setTimeout(() => {
-                animate(kiri, { x: '-101%' }, { duration: 0.7, ease: [0.65, 0, 0.35, 1] });
-                animate(kanan, { x: '101%' }, { duration: 0.7, ease: [0.65, 0, 0.35, 1] }).then(() => (this.tiraiTerbuka = true));
-            }, 200);
+            // tunggu gambar dan huruf siap supaya animasi tidak tersendat, maksimal 700 ms
+            const siap = Promise.race([
+                Promise.all([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })))]),
+                new Promise((r) => setTimeout(r, 700)),
+            ]);
+            siap.then(() => {
+                if (this.$refs.kilauTirai) animate(this.$refs.kilauTirai, { x: ['-100%', '100%'] }, { duration: 0.55, ease: 'easeInOut' });
+                const halus = { duration: 1.15, ease: [0.76, 0, 0.24, 1] };
+                setTimeout(() => {
+                    // tirai tersibak: bergeser sambil sedikit menyempit, lalu memudar di akhir
+                    animate(kiri, { x: ['0%', '-101%'], scaleX: [1, 0.92] }, halus);
+                    animate(kanan, { x: ['0%', '101%'], scaleX: [1, 0.92] }, halus).then(() => {
+                        this.tiraiTerbuka = true;
+                    });
+                }, 250);
+            });
         },
         tenunJudul() {
             const huruf = this.$el.querySelectorAll('[data-huruf]');

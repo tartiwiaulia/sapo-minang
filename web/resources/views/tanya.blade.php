@@ -1,4 +1,4 @@
-@extends('layouts.app', ['judul' => 'Tanya', 'polos' => true])
+@extends('layouts.app', ['judul' => 'Batanyo', 'polos' => true])
 
 @section('isi')
 {{-- tinggi dikunci ke layar: hanya riwayat chat yang bergulir, kolom ketik selalu terlihat --}}
@@ -8,15 +8,10 @@
 
     {{-- ================= CHAT ================= --}}
     <section class="relative flex min-h-0 flex-col" aria-label="Percakapan">
-        <div class="flex shrink-0 items-center gap-2 bg-emas/10 px-4 py-2 text-xs text-arang/75">
-            <span class="relative flex size-2 shrink-0"><span class="absolute inset-0 animate-ping rounded-full bg-emas/70"></span><span class="relative size-2 rounded-full bg-emas"></span></span>
-            <span><b>AI aktif:</b> jawaban dari model AI 1, AI 3, AI 4 dan data adat.</span>
-            <a href="{{ route('kesehatan') }}" class="ml-auto shrink-0 font-semibold text-marun hover:underline">Mode demo</a>
-        </div>
 
         <div x-ref="riwayat" class="tanpa-gulir min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain scroll-smooth px-4 py-4" aria-live="polite">
 
-            {{-- sambutan: hilang begitu user mengetik atau memilih saran --}}
+            {{-- sambutan: hilang setelah pesan pertama dikirim --}}
             <div x-show="tampilSambutan"
                  x-transition:enter="transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-3 opacity-0"
                  x-transition:leave="transition duration-300 ease-in" x-transition:leave-end="-translate-y-3 opacity-0"
@@ -86,7 +81,7 @@
                         <div class="panel-komik" x-data="{ a: adegan(p) }">
                             {{-- adegan komik di atas kartu: satu tokoh (balon di samping) atau dua tokoh saling berhadapan --}}
                             <div class="relative pt-1">
-                                <span class="bunyi-komik -top-3 left-24" x-text="a.bunyi"></span>
+                                <span class="bunyi-komik" :class="a.tamu ? 'left-24 top-[6.25rem]' : 'left-24 top-1'" x-text="a.bunyi"></span>
                                 <template x-if="!a.tamu">
                                     <div class="flex items-end gap-1.5">
                                         <div class="sosok-komik -ml-1 w-24 shrink-0 self-end sm:w-28">
@@ -226,13 +221,24 @@
              aria-label="Pohon keluarga">
         <div class="flex shrink-0 items-center gap-3 px-4 py-3 shadow-[0_8px_20px_-18px_rgba(90,40,10,.5)]">
             <div>
-                <h2 class="font-display text-xl font-semibold">Pohon keluargaku</h2>
-                <p class="text-xs text-arang/60"><span x-text="akun.pohon.length ? akun.pohon.length + 1 : 0"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
+                <h2 class="font-display text-xl font-semibold" x-text="pohonTeman ? 'Pohon kiriman teman' : 'Pohon keluargaku'"></h2>
+                <p class="text-xs text-arang/60"><span x-text="isiPohon.length ? isiPohon.length + 1 : 0"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
             </div>
             <div class="ml-auto flex items-center gap-1">
-                <button type="button" x-on:click="aturUlangPohon()" class="min-h-10 rounded-full px-3 text-xs text-arang/60 transition hover:bg-marun/10 hover:text-arang">Atur ulang</button>
+                <button type="button" x-on:click="bagikanPohon()" class="flex min-h-10 items-center gap-1.5 rounded-full bg-[#25d366]/12 px-3 text-xs font-semibold text-[#128c4a] transition hover:bg-[#25d366]/20" title="Bagikan pohon lewat WhatsApp">
+                    <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+                    <span class="hidden sm:inline">Bagikan</span>
+                </button>
+                <button type="button" x-show="!pohonTeman" x-on:click="aturUlangPohon()" class="whitespace-nowrap min-h-10 rounded-full px-3 text-xs text-arang/60 transition hover:bg-marun/10 hover:text-arang">Atur ulang</button>
                 <button type="button" x-on:click="panelPohon = false" class="tombol tombol-utama !min-h-10 text-xs lg:!hidden">Tutup</button>
             </div>
+        </div>
+        <div x-show="pohonTeman" x-cloak x-transition class="flex flex-wrap items-center gap-2 bg-emas/15 px-4 py-2 text-xs text-arang/80">
+            <span>Ini pohon yang dibagikan temanmu. Pohonmu sendiri tidak berubah.</span>
+            <span class="ml-auto flex gap-1.5">
+                <button type="button" x-on:click="pakaiPohonTeman()" class="rounded-full bg-marun px-3 py-1.5 font-semibold text-krem hover:bg-merah">Salin ke pohonku</button>
+                <button type="button" x-on:click="lihatPohonku()" class="rounded-full px-3 py-1.5 font-semibold text-marun ring-1 ring-marun/30 hover:bg-marun/5">Lihat pohonku</button>
+            </span>
         </div>
 
         <div x-ref="panggung" class="pohon-panggung relative min-h-0 flex-1" role="img" aria-label="Pohon keluarga. Kiri pihak ibu, kanan pihak ayah, atas generasi lebih tua.">
@@ -264,8 +270,8 @@
                         <svg x-ref="svgPohon" class="pohon-garis" viewBox="0 0 789 977" preserveAspectRatio="none" aria-hidden="true">
                             <g data-garis></g>
                         </svg>
-                        <x-atap-gonjong x-show="akun.pohon.length || adaHantu" x-transition.opacity id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
-                        <x-atap-gonjong x-show="akun.pohon.length || adaHantu" x-transition.opacity id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
+                        <x-atap-gonjong x-show="isiPohon.length || adaHantu" x-transition.opacity id="rumah" warna="#2f6b3f" label="Rumah gadang · garis ibu" style="left: 25%" />
+                        <x-atap-gonjong x-show="isiPohon.length || adaHantu" x-transition.opacity id="bako" warna="#b45309" label="Rumah bako · pihak ayah" style="left: 75%" />
                         <div x-ref="lapisSimpul" class="absolute inset-0 z-[3]"></div>
                     </div>
                     <div x-ref="lapisDaun" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true"></div>
@@ -273,7 +279,7 @@
             </div>
 
             {{-- pohon masih kosong (pengguna baru) --}}
-            <div x-show="!akun.pohon.length && !pesan.length && !memuat" x-cloak x-transition.opacity.duration.400ms
+            <div x-show="!isiPohon.length && !pesan.length && !memuat" x-cloak x-transition.opacity.duration.400ms
                  class="pointer-events-none absolute inset-x-0 top-[18%] z-[5] mx-auto w-[min(20rem,85%)] rounded-3xl bg-white/90 p-4 text-center shadow-lg ring-1 ring-emas/30 backdrop-blur">
                 <p class="font-display text-lg font-semibold">Pohonmu masih kosong</p>
                 <p class="mt-1 text-sm text-arang/65">Tanyakan satu orang keluargamu. Jalurnya akan menyala di sini, lalu tekan <b>Simpan ke pohon</b>.</p>

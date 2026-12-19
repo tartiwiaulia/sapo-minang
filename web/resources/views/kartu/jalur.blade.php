@@ -39,7 +39,7 @@
                 <div class="relative z-[3] mt-auto pt-4">
                     <p class="mb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-arang/40">Jalurnya</p>
                     <div class="flex flex-wrap items-center gap-1 text-xs font-semibold">
-                        <span class="rounded-full bg-marun px-2.5 py-1 text-krem">Aku</span>
+                        <span class="rounded-full bg-marun px-2.5 py-1 text-krem">Kamu</span>
                         <template x-for="(l, i) in p.kartu.belakang.langkah" :key="i">
                             <span class="flex items-center gap-1">
                                 <svg viewBox="0 0 24 24" class="size-3.5 text-emas" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

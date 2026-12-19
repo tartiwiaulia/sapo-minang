@@ -904,11 +904,15 @@ html.jeda *::after {
 
 /* ---------- beranda ---------- */
 .tirai {
+    will-change: transform;
+    backface-visibility: hidden;
     background:
         var(--motif-saluak) 0 0 / 28px 28px,
         repeating-linear-gradient(90deg, rgba(229, 168, 35, 0.18) 0 2px, transparent 2px 22px),
         linear-gradient(180deg, #8f1919, #6e1212);
 }
+.tirai.left-0 { transform-origin: left center; box-shadow: 18px 0 40px -10px rgba(0, 0, 0, 0.45); }
+.tirai.right-0 { transform-origin: right center; box-shadow: -18px 0 40px -10px rgba(0, 0, 0, 0.45); }
 
 .benang-emas {
     position: absolute;
@@ -2007,4 +2011,53 @@ html.jeda *::after {
     border-width: 6px 3.5px 0 3.5px;
     border-style: solid;
     border-color: #fff6dc transparent transparent transparent;
+}
+/* ===== revisi 20 Des: kontras dan kerapian ===== */
+/* garis pohon lebih menyala dan tetap terbaca di atas kayu (garis tepi gelap tipis + cahaya emas) */
+.garis-dasar {
+    stroke: #ffc93c;
+    stroke-width: 3.2;
+    filter: drop-shadow(0 0 1.2px rgba(55, 25, 5, 0.95)) drop-shadow(0 0 5px rgba(255, 205, 70, 0.55));
+}
+.garis-bayangan {
+    stroke: #ffd95e;
+    stroke-width: 3.4;
+    stroke-dasharray: 7 5;
+    filter: drop-shadow(0 0 1.2px rgba(55, 25, 5, 0.95)) drop-shadow(0 0 5px rgba(255, 205, 70, 0.6));
+}
+.garis-alur {
+    filter: drop-shadow(0 0 1.5px rgba(55, 25, 5, 0.9)) drop-shadow(0 0 7px rgba(255, 196, 60, 0.95));
+}
+/* simpul baru (belum disimpan): papan tetap cerah, bukan transparan pucat */
+.simpul.hantu .simpul-papan {
+    background: #fffaf0;
+    border-color: #e5a823;
+    box-shadow: 0 0 0 2px rgba(255, 217, 94, 0.55), 0 8px 16px -6px rgba(60, 30, 10, 0.55);
+}
+.simpul.jejak .simpul-papan {
+    filter: none;
+    background: #fff6e2;
+}
+
+/* label bunyi komik ("Hmm…", "Ndeh!") tidak lagi menempel di garis atas panel */
+.panel-komik {
+    padding-top: 1.1rem;
+}
+
+/* halaman di belakang kartu adat: tipis dan senada, hanya mengintip sedikit di tepi */
+.halaman-kipas::before,
+.halaman-kipas::after {
+    inset: 6px 4px 2px 4px;
+    background: #f5e8cc;
+    border: 1.5px solid rgba(110, 66, 30, 0.28);
+    box-shadow: 0 2px 6px -2px rgba(60, 30, 10, 0.18);
+}
+.halaman-kipas::after {
+    background: #efdfbd;
+}
+.halaman-kipas.terbuka::before {
+    transform: rotate(-1deg) translateX(-2px);
+}
+.halaman-kipas.terbuka::after {
+    transform: rotate(-2deg) translateX(-4px);
 }

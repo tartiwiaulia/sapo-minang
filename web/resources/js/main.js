@@ -1,3 +1,4 @@
+import { tantangTeman, tantanganDariUrl } from './bagikan.js';
 // Tab Main: Tebak Sapaan dan Sopan atau Tidak?
 // Keduanya punya 3 tingkat (Mudah/Sedang/Sulit), 3 nyawa, kombo, bintang, dan hadiah XP.
 import { animate } from 'motion';
@@ -152,7 +153,11 @@ export function tebakSapaan() {
         pilihTingkat(t) {
             if (this.$store.akun.terbuka('tebak', t)) this.tingkat = t;
         },
+        tantang() {
+            tantangTeman('tebak', this.skor, `${this.skor} poin (${this.benarJumlah}/${this.soal.length} benar)`);
+        },
         mulai() {
+            if (!this.$store.akun.pakaiKuota('main')) return;
             this.soal = buatSoalTebak(this.tingkat);
             Object.assign(this, { layar: 'main', i: 0, skor: 0, skorTampil: 0, benarJumlah: 0, xpSesi: 0, nyawa: 3, kombo: 0, komboTerbaik: 0, petunjuk: 1, bintang: 0 });
             this.muatSoal();
@@ -290,6 +295,7 @@ export function sopanTidak() {
                 this.aturan = true;
                 return;
             }
+            if (!akun.pakaiKuota('main')) return;
             const n = ATURAN_SOPAN[this.tingkat].kartu;
             const kolam = KALIMAT_SOPAN.filter((x) => x.tingkat === this.tingkat);
             // seimbangkan: kira-kira setengah sopan, setengah tidak
@@ -298,6 +304,9 @@ export function sopanTidak() {
             this.dek = acak([...tidak, ...ya]);
             Object.assign(this, { layar: 'main', i: 0, hasil: null, benarJumlah: 0, dx: 0, nyawa: 3, kombo: 0, xpSesi: 0, bintang: 0 });
             this.masukKartu();
+        },
+        tantang() {
+            tantangTeman('sopan', this.benarJumlah, `${this.benarJumlah}/${this.dek.length} jawaban benar`);
         },
         tutupAturan() {
             this.aturan = false;
@@ -411,3 +420,5 @@ export function sopanTidak() {
         },
     };
 }
+
+window.tantanganWA = tantanganDariUrl();

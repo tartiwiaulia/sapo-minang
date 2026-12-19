@@ -1,10 +1,13 @@
 @php
     $menu = [
-        ['rute' => 'tanya', 'label' => 'Tanya', 'ikon' => 'M4 5h16v10H9l-5 4z'],
-        ['rute' => 'main', 'label' => 'Main', 'ikon' => 'M7 9h10a4 4 0 0 1 0 8c-1.5 0-2.3-1-3-2h-4c-.7 1-1.5 2-3 2a4 4 0 0 1 0-8zM9 11v3M7.5 12.5h3M15.5 12h.01M17 14h.01'],
+        ['rute' => 'tanya', 'label' => 'Batanyo', 'ikon' => 'M4 5h16v10H9l-5 4z'],
+        ['rute' => 'main', 'label' => 'Bamain', 'ikon' => 'M7 9h10a4 4 0 0 1 0 8c-1.5 0-2.3-1-3-2h-4c-.7 1-1.5 2-3 2a4 4 0 0 1 0-8zM9 11v3M7.5 12.5h3M15.5 12h.01M17 14h.01'],
         ['rute' => 'kamus', 'label' => 'Kamus', 'ikon' => 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10M9 8h6'],
         ['rute' => 'profil', 'label' => 'Profil', 'ikon' => 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-6 8-6s6.5 2 8 6'],
     ];
+    if (! auth()->check()) {
+        $menu = array_values(array_filter($menu, fn ($m) => $m['rute'] !== 'profil')); // tamu: tanpa Profil
+    }
     $aktif = collect($menu)->search(fn ($m) => request()->routeIs($m['rute']));
     $pengguna = auth()->user();
     $polos = $polos ?? false; // halaman tanpa footer (Tanya)
@@ -81,6 +84,25 @@
 
     <div x-show="!online" x-cloak x-transition class="bg-arang px-4 py-2 text-center text-sm text-krem">Kamu sedang luring. Jawaban contoh tetap bisa dicoba.</div>
 
+    {{-- tamu kehabisan jatah harian: ajak daftar --}}
+    <div x-data="{ buka: false, jenis: 'tanya', batas: 5 }" x-on:batas-tamu.window="jenis = $event.detail.jenis; batas = $event.detail.batas; buka = true"
+         x-show="buka" x-cloak x-transition.opacity.duration.250ms x-on:keydown.escape.window="buka = false"
+         class="fixed inset-0 z-[90] grid place-items-center bg-arang/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="judul-batas">
+        <div x-show="buka" x-transition:enter="transition duration-300 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-4 scale-95 opacity-0"
+             x-on:click.outside="buka = false" class="w-full max-w-sm rounded-3xl bg-krem p-6 text-center shadow-2xl ring-1 ring-emas/40">
+            <img src="/img/komik/etek-senang.webp" alt="" class="mx-auto -mt-16 w-24 drop-shadow-lg" width="96" height="128">
+            <h2 id="judul-batas" class="mt-2 font-display text-2xl font-semibold text-marun">Jatah tamu hari ini habis</h2>
+            <p class="mt-2 text-sm leading-relaxed text-arang/70">
+                Tamu bisa <span x-text="jenis === 'tanya' ? 'batanyo' : 'bamain'"></span> <b x-text="batas"></b> kali sehari.
+                Daftar gratis supaya bebas bertanya, main sepuasnya, dan pohon keluargamu tersimpan.
+            </p>
+            <div class="mt-5 flex flex-col gap-2">
+                <a href="{{ route('daftar') }}" class="tombol tombol-utama justify-center">Daftar gratis</a>
+                <a href="{{ route('login') }}" class="rounded-full py-2 text-sm font-semibold text-marun hover:bg-marun/5">Sudah punya akun? Masuk</a>
+            </div>
+        </div>
+    </div>
+
     <main id="isi-halaman" class="flex min-h-0 flex-1 flex-col {{ $polos ? '' : 'pb-20 md:pb-0' }}">
         @yield('isi')
     </main>
@@ -96,14 +118,13 @@
                     </div>
                     <div class="text-sm">
                         <p class="mb-2 font-semibold text-krem">Jelajahi</p>
-                        <a href="{{ route('tanya') }}" class="block py-1 hover:text-emas">Tanya</a>
-                        <a href="{{ route('main') }}" class="block py-1 hover:text-emas">Main</a>
+                        <a href="{{ route('tanya') }}" class="block py-1 hover:text-emas">Batanyo</a>
+                        <a href="{{ route('main') }}" class="block py-1 hover:text-emas">Bamain</a>
                         <a href="{{ route('kamus') }}" class="block py-1 hover:text-emas">Kamus sapaan</a>
                     </div>
                     <div class="text-sm">
                         <p class="mb-2 font-semibold text-krem">Tentang</p>
                         <a href="{{ route('sumber') }}" class="block py-1 hover:text-emas">Sumber &amp; Lisensi</a>
-                        <a href="{{ route('kesehatan') }}" class="block py-1 hover:text-emas">Mode Demo</a>
                         <p class="pt-1 text-xs text-krem/45">Tekinfo Hackathon 2026 · data belum dicek penutur asli</p>
                     </div>
                 </div>

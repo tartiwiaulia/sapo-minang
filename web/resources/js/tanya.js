@@ -5,6 +5,7 @@ import { tanya as tanyaMock, nilaiNada as nadaMock, LABEL_NADA } from './mock/ai
 import { buatPohon } from './pohon.js';
 import { HUBUNGAN, POSISI, MAKS_ANGGOTA, sapaanUtama } from './data/hubungan.js';
 import { animate, gerak, PEGAS, percikDari, kurangiGerak } from './gerak.js';
+import { bagikanPohon, pohonDariUrl } from './bagikan.js';
 import { buatPengenalSuara, dukungRekam, dukungSuara, genderUntukPenerima, hentikanSuara, ucapkanEtek } from './suara.js';
 
 const BATAS = 200;
@@ -27,14 +28,41 @@ const panggilApi = async (jalur, data) => {
     return j;
 };
 
+// Pertanyaan yang sama selalu mendapat jawaban yang sama dalam satu sesi browser
+// (kalau tidak, jawaban model dan jawaban cadangan bisa bergantian dan membingungkan).
+const kunciTanya = (teks) => 'sm-tanya:' + teks.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+const ingatTanya = {
+    ambil(teks) {
+        try { return JSON.parse(sessionStorage.getItem(kunciTanya(teks)) || 'null'); } catch { return null; }
+    },
+    simpan(teks, hasil) {
+        try { sessionStorage.setItem(kunciTanya(teks), JSON.stringify(hasil)); } catch { /* penuh: abaikan */ }
+    },
+};
+
 const api = {
     tanya: async (teks, pohon) => {
-        try {
-            return await denganBatasWaktu(panggilApi('tanya', { teks, pohon }));
-        } catch (e) {
-            console.warn('API tanya gagal, pakai mock:', e.message);
-            return denganBatasWaktu(tanyaMock(teks, pohon));
+        const lama = ingatTanya.ambil(teks);
+        let hasil;
+        if (lama) {
+            // status "sudah ada di pohon" tetap dihitung ulang dari pohon sekarang
+            hasil = lama;
+            if (hasil.jenis_kartu === 'jalur' && hasil.kode_hubungan) {
+                const ada = pohon.includes(hasil.kode_hubungan);
+                hasil.boleh_simpan = !ada && pohon.length < MAKS_ANGGOTA;
+                hasil.alasan_tidak_simpan = ada ? 'sudah_ada' : pohon.length >= MAKS_ANGGOTA ? 'pohon_penuh' : null;
+            }
+            await new Promise((r) => setTimeout(r, 350));
+            return hasil;
         }
+        try {
+            hasil = await denganBatasWaktu(panggilApi('tanya', { teks, pohon }));
+        } catch (e) {
+            console.warn('API tanya gagal, pakai cadangan:', e.message);
+            hasil = await denganBatasWaktu(tanyaMock(teks, pohon));
+        }
+        ingatTanya.simpan(teks, hasil);
+        return hasil;
     },
     nada: async (teks, penerima) => {
         try {
@@ -195,15 +223,48 @@ export function tanya() {
                     { onPilih: (kode) => (this.dipilih = kode) },
                 );
                 pohon.setAnggota(this.akun.pohon);
+                // tautan dari WhatsApp: tampilkan pohon kiriman teman (tidak menimpa pohon sendiri)
+                const kiriman = pohonDariUrl(MAKS_ANGGOTA - 1);
+                if (kiriman) {
+                    this.pohonTeman = kiriman;
+                    pohon.setAnggota(kiriman);
+                    if (window.innerWidth < 1024) this.panelPohon = true;
+                }
                 if (typeof ResizeObserver !== 'undefined' && this.$refs.panggung) {
                     new ResizeObserver(() => pohon?.ukurUlang(false)).observe(this.$refs.panggung);
                 }
                 // user login: pohon disimpan di server (tabel pohon/anggota_pohon)
-                if (this.akun.masuk) this.muatPohonServer();
+                if (this.akun.masuk) this.muatPohonServer().then(() => this.pohonTeman && pohon?.setAnggota(this.pohonTeman));
                 const q = new URLSearchParams(location.search).get('q');
                 if (q) setTimeout(() => this.kirim(q), 250);
             });
             this.$watch('dipilih', (k) => pohon?.sorot(k));
+        },
+
+        pohonTeman: null,
+        /** anggota yang sedang tampil di pohon (milik teman kalau sedang melihat kiriman) */
+        get isiPohon() {
+            return this.pohonTeman ?? this.akun.pohon;
+        },
+        bagikanPohon() {
+            const isi = this.pohonTeman ?? this.akun.pohon;
+            if (!isi.length) return this.tampilkan('Simpan dulu minimal satu orang ke pohonmu, baru bisa dibagikan.');
+            bagikanPohon(isi);
+        },
+        lihatPohonku() {
+            this.pohonTeman = null;
+            history.replaceState(null, '', location.pathname);
+            pohon?.setAnggota(this.akun.pohon);
+        },
+        /** salin anggota pohon teman ke pohon sendiri (yang belum ada saja) */
+        pakaiPohonTeman() {
+            const baru = this.pohonTeman.filter((k) => !this.akun.pohon.includes(k));
+            const muat = baru.slice(0, Math.max(0, MAKS_ANGGOTA - 1 - this.akun.pohon.length));
+            this.akun.pohon = [...this.akun.pohon, ...muat];
+            this.akun.simpan();
+            muat.forEach((k) => this.kirimPohonServer('simpan', k));
+            this.lihatPohonku();
+            this.tampilkan(muat.length ? `${muat.length} orang ditambahkan ke pohonmu.` : 'Semua orang di pohon itu sudah ada di pohonmu.');
         },
 
         /** Ambil pohon milik user dari server (kalau login); gagal -> tetap pakai localStorage. */
@@ -244,9 +305,9 @@ export function tanya() {
                 { kode: 'teman', label: 'Teman sebaya' },
             ];
         },
-        /** saran awal hanya tampil sebelum user mulai bertanya atau mengetik */
+        /** saran awal tampil sampai pesan pertama dikirim (mengetik saja tidak menyembunyikannya) */
         get tampilSambutan() {
-            return !this.pesan.length && !this.teks.trim() && !this.modeSapa && !this.memuat;
+            return !this.pesan.length && !this.memuat;
         },
         SARAN: [
             { teks: 'suami etek aku panggil apa?', ket: 'Kartu jalur + pohon', ikon: 'jalur' },
@@ -267,6 +328,7 @@ export function tanya() {
                 this.bukaSapa(teks);
                 return;
             }
+            if (!this.akun.pakaiKuota('tanya')) return;
             this.teks = '';
             this.tambahPesan({ peran: 'user', teks });
             this.akun.hitung.tanya++;
@@ -300,6 +362,7 @@ export function tanya() {
             const teks = this.teksSapa.trim();
             if (!teks || this.memuat) return;
             if (teks.length > BATAS) return this.tampilkan(`Maksimal ${BATAS} karakter, ya.`);
+            if (!this.akun.pakaiKuota('tanya')) return;
             const r = this.daftarPenerima.find((x) => x.kode === this.penerima);
             this.tambahPesan({ peran: 'user', teks, untuk: r?.label });
             this.teksSapa = '';
@@ -333,6 +396,7 @@ export function tanya() {
         // ---------- pohon ----------
         simpan(p, el) {
             if (!p.boleh_simpan || p.tersimpan) return;
+            if (this.pohonTeman) this.lihatPohonku();
             if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan('Pohonmu sudah penuh (maks 15 orang).');
             this.akun.pohon = [...this.akun.pohon, p.kode_hubungan];
             this.akun.simpan();

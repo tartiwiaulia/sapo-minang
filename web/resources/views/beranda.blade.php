@@ -18,7 +18,7 @@
 <div x-data="beranda" class="overflow-x-clip">
 
     {{-- ===== TIRAI SONGKET (sekali per sesi) ===== --}}
-    <div x-show="!tiraiTerbuka" class="pointer-events-none fixed inset-0 z-[100] overflow-hidden" aria-hidden="true">
+    <div x-show="!tiraiTerbuka" x-transition:leave="transition-opacity duration-300" x-transition:leave-end="opacity-0" class="pointer-events-none fixed inset-0 z-[100] overflow-hidden" aria-hidden="true">
         <div x-ref="tiraiKiri" class="tirai absolute inset-y-0 left-0 w-1/2 border-r-4 border-emas"></div>
         <div x-ref="tiraiKanan" class="tirai absolute inset-y-0 right-0 w-1/2 border-l-4 border-emas"></div>
         <div x-ref="kilauTirai" class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#ffe7a6]/50 to-transparent"></div>
@@ -61,10 +61,10 @@
                     Bingung harus memanggil siapa dengan apa? Tanya saja. SapoMinang <b class="text-arang">menghitung hubunganmu</b> dengan aturan adat, menjelaskan alasannya, lalu menumbuhkannya di <b class="text-suku">pohon keluargamu</b>.
                 </p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('tanya') }}" class="tombol tombol-utama tombol-nyala px-7 text-base">Mulai Tanya
+                    <a href="{{ route('tanya') }}" class="tombol tombol-utama tombol-nyala px-7 text-base">Mulai Batanyo
                         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
-                    <a href="{{ route('main') }}" class="tombol tombol-garis px-7 text-base">Coba Main</a>
+                    <a href="{{ route('main') }}" class="tombol tombol-garis px-7 text-base">Coba Bamain</a>
                 </div>
                 <dl class="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-sm">
                     <div><dt class="text-arang/55">Hubungan keluarga</dt><dd class="font-display text-2xl font-semibold text-marun">22</dd></div>
@@ -182,7 +182,7 @@
                     <div x-show="langkah === 1" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6">
                         <p class="text-xs font-bold uppercase tracking-[0.2em] text-arang/45">Jalur yang dikenali</p>
                         <div class="flex flex-wrap items-center justify-center gap-2">
-                            @foreach (['Aku', 'Ibu', 'Saudara perempuan', 'Suaminya'] as $k => $simpul)
+                            @foreach (['Kamu', 'Ibu', 'Saudara perempuan', 'Suaminya'] as $k => $simpul)
                                 @if ($k > 0)
                                     <svg viewBox="0 0 24 24" class="size-5 transition duration-300" :class="nyala >= {{ $k }} ? 'text-emas' : 'text-arang/15'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                                 @endif
@@ -235,7 +235,7 @@
                             <path d="M152 82 Q152 96 112 108" stroke="#e5a823" stroke-width="2.5" fill="none" opacity=".9"/>
                             <path d="M112 108 Q95 84 76 130" class="demo-garis-baru" :class="tumbuh && 'tumbuh'" stroke="#ffcf4d" stroke-width="3" stroke-dasharray="160" fill="none"/>
                             <g font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle">
-                                <rect x="160" y="204" width="40" height="20" rx="6" fill="#9b1c1c" stroke="#e5a823" stroke-width="1.5"/><text x="180" y="218" fill="#fbf6ec">Aku</text>
+                                <rect x="160" y="204" width="40" height="20" rx="6" fill="#9b1c1c" stroke="#e5a823" stroke-width="1.5"/><text x="180" y="218" fill="#fbf6ec">Kamu</text>
                                 <rect x="128" y="72" width="48" height="20" rx="6" fill="#fff" stroke="#2f6b3f" stroke-width="1.5"/><text x="152" y="86" fill="#1a1512">Amak</text>
                                 <rect x="90" y="98" width="44" height="20" rx="6" fill="#fff" stroke="#2f6b3f" stroke-width="1.5"/><text x="112" y="112" fill="#1a1512">Etek</text>
                                 <g class="demo-simpul-baru" :class="tumbuh && 'tumbuh'">
@@ -297,12 +297,12 @@
                             <span class="rounded-xl bg-krem px-3 py-2.5 text-center ring-1 ring-emas/30">Uni</span>
                         </div>
                     </div>
-                    <div class="panel-marun absolute -bottom-10 -right-4 w-48 rotate-[4deg] p-4 sm:-right-10">
+                    <div class="panel-marun absolute -bottom-16 -right-4 w-44 rotate-[4deg] p-4 sm:-right-12">
                         <p class="text-xs text-krem/70">Kombo</p>
                         <p class="font-display text-3xl font-semibold">×3 <span class="text-emas">kombo</span></p>
                         <p class="text-xs text-krem/70">+24 XP</p>
                     </div>
-                    <x-kerbau gaya="senang" class="absolute -left-8 -top-10 w-24" />
+                    <x-kerbau gaya="senang" class="absolute -left-14 -top-20 w-24 drop-shadow-md" />
                 </div>
             </div>
             <div class="ungkap order-1 md:order-2">

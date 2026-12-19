@@ -1,4 +1,4 @@
-@extends('layouts.app', ['judul' => 'Main'])
+@extends('layouts.app', ['judul' => 'Bamain'])
 
 @php
     $hati = '<svg viewBox="0 0 24 24" class="size-6" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 4.5 6.8 4.5c2.1 0 3.7 1.2 5.2 3 1.5-1.8 3.1-3 5.2-3 3.8 0 5.8 3.9 4.4 7.2C19.5 16.4 12 21 12 21z" fill="#c8281e"/><path d="M7 7.5c-1.3.3-2.2 1.4-2.3 2.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".6"/></svg>';
@@ -7,6 +7,13 @@
 
 @section('isi')
 <div class="mx-auto w-full max-w-6xl px-4 py-8 md:py-12" x-data>
+
+    {{-- dibuka dari tautan tantangan WhatsApp --}}
+    <div x-data="{ t: window.tantanganWA }" x-show="t" x-cloak class="mb-5 flex items-center gap-3 rounded-2xl bg-[#25d366]/12 p-4 ring-1 ring-[#25d366]/30">
+        <span class="text-2xl" aria-hidden="true">⚔️</span>
+        <p class="text-sm"><b>Kamu ditantang!</b> Temanmu dapat <b x-text="t?.skor"></b> <span x-text="t?.game === 'tebak' ? 'poin di Tebak Sapaan' : 'jawaban benar di Sopan atau Tidak?'"></span>. Bisa kalahkan?</p>
+        <a :href="t?.game === 'tebak' ? '#tebak-sapaan' : '#sopan-tidak'" class="tombol tombol-utama ml-auto !min-h-10 shrink-0 text-sm">Terima</a>
+    </div>
 
     {{-- ===== SAPAAN & PROGRES ===== --}}
     <section class="panel-marun relative overflow-hidden p-6 md:p-8" data-ungkap-grup>
@@ -103,7 +110,7 @@
     <section class="mt-8 grid gap-6 md:grid-cols-2">
 
         {{-- ---------------- TEBAK SAPAAN ---------------- --}}
-        <div x-data="tebakSapaan" x-on:keydown.escape.window="layar !== 'pilih' && keluar()">
+        <div id="tebak-sapaan" class="scroll-mt-24" x-data="tebakSapaan" x-on:keydown.escape.window="layar !== 'pilih' && keluar()">
             <article class="ungkap group flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_20px_44px_-30px_rgba(90,40,10,.6)] ring-1 ring-emas/20">
                 <div class="relative h-44 overflow-hidden bg-gradient-to-br from-[#2f6b3f] to-[#1f4a2b]" aria-hidden="true">
                     <div class="tekstur-tenun absolute inset-0 opacity-20"></div>
@@ -214,6 +221,7 @@
                         <div class="mt-6 flex flex-wrap justify-center gap-2">
                             <button type="button" x-on:click="mulai()" class="tombol tombol-utama">Main lagi</button>
                             <button type="button" x-on:click="keluar()" class="tombol tombol-garis">Selesai</button>
+                            <button type="button" x-on:click="tantang()" class="tombol !bg-[#25d366] !text-white hover:!bg-[#1ebe5a]"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Tantang teman</button>
                         </div>
                     </div>
                 </div>
@@ -221,7 +229,7 @@
         </div>
 
         {{-- ---------------- SOPAN ATAU TIDAK? ---------------- --}}
-        <div x-data="sopanTidak" x-on:keydown.window="tombolKey($event)" x-on:keydown.escape.window="aturan ? (aturan = false) : (layar !== 'pilih' && keluar())">
+        <div id="sopan-tidak" class="scroll-mt-24" x-data="sopanTidak" x-on:keydown.window="tombolKey($event)" x-on:keydown.escape.window="aturan ? (aturan = false) : (layar !== 'pilih' && keluar())">
             <article class="ungkap group flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_20px_44px_-30px_rgba(90,40,10,.6)] ring-1 ring-emas/20">
                 <div class="relative grid h-44 place-items-center overflow-hidden bg-gradient-to-br from-[#c8601a] to-[#8f3a0c]" aria-hidden="true">
                     <div class="tekstur-tenun absolute inset-0 opacity-20"></div>
@@ -264,21 +272,19 @@
                 <div class="w-full max-w-lg rounded-[28px] bg-[#fffaf0] p-6 shadow-2xl md:p-7" x-show="aturan"
                      x-transition:enter="transition duration-500 ease-[cubic-bezier(.22,1,.36,1)]" x-transition:enter-start="translate-y-6 scale-95 opacity-0">
                     <h3 id="judul-aturan" class="font-display text-3xl font-semibold">Aturan main</h3>
-                    <ol class="mt-4 space-y-3 text-sm">
-                        <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-marun font-bold text-white">1</span><span>Baca <b>pesannya</b> dan lihat <b>kepada siapa</b> pesan itu dikirim (kotak “Kamu mengirim pesan ini kepada”).</span></li>
-                        <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-marun font-bold text-white">2</span><span>Kalau gaya bertuturnya <b>pas</b> untuk orang itu, geser ke <b class="text-suku">kanan</b> atau tekan <b>Sopan</b>. Kalau terlalu santai, geser ke <b class="text-merah">kiri</b>.</span></li>
-                        <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-marun font-bold text-white">3</span><span>Ingat kato nan ampek:</span></li>
-                    </ol>
-                    <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
-                        <div class="rounded-xl bg-[#b42323]/10 p-2.5"><b class="text-marun">Mandaki</b> ke yang lebih tua (Amak, Mamak, Etek)</div>
-                        <div class="rounded-xl bg-suku-muda p-2.5"><b class="text-suku">Manurun</b> ke yang lebih muda (adiak, kamanakan)</div>
-                        <div class="rounded-xl bg-emas/15 p-2.5"><b class="text-emas-tua">Mandata</b> ke yang sebaya (kawan, sepupu)</div>
-                        <div class="rounded-xl bg-[#7a4a2a]/10 p-2.5"><b class="text-kayu">Malereang</b> halus ke yang disegani (mertua, ipar, sumando)</div>
+                    <p class="mt-2 text-sm text-arang/70">Baca pesannya, lihat <b>untuk siapa</b>, lalu putuskan.</p>
+                    <div class="mt-4 grid grid-cols-2 gap-2 text-sm">
+                        <div class="rounded-2xl bg-merah/10 p-3 text-center"><b class="text-merah">← Tidak</b><p class="text-xs text-arang/60">kurang sopan untuknya</p></div>
+                        <div class="rounded-2xl bg-suku-muda p-3 text-center"><b class="text-suku">Sopan →</b><p class="text-xs text-arang/60">gayanya sudah pas</p></div>
                     </div>
-                    <ol start="4" class="mt-3 space-y-3 text-sm">
-                        <li class="flex gap-3"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-marun font-bold text-white">4</span><span>Salah atau kehabisan waktu = <b>nyawa berkurang</b> (ada 3). Benar 5 kali beruntun = <b>XP ganda</b>.</span></li>
-                    </ol>
-                    <p class="mt-4 rounded-xl bg-krem-tua p-3 text-xs text-arang/65">Di keyboard: tombol ← untuk Tidak, → untuk Sopan, Enter untuk lanjut. Penilaian “pas” memakai aturan usulan tim yang belum dicek penutur asli.</p>
+                    <p class="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-arang/45">Kato nan ampek</p>
+                    <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                        <div class="rounded-xl bg-[#b42323]/10 p-2.5"><b class="text-marun">Mandaki</b> · ke yang lebih tua</div>
+                        <div class="rounded-xl bg-suku-muda p-2.5"><b class="text-suku">Manurun</b> · ke yang lebih muda</div>
+                        <div class="rounded-xl bg-emas/15 p-2.5"><b class="text-emas-tua">Mandata</b> · ke yang sebaya</div>
+                        <div class="rounded-xl bg-[#7a4a2a]/10 p-2.5"><b class="text-kayu">Malereang</b> · halus, ke yang disegani</div>
+                    </div>
+                    <p class="mt-4 text-xs text-arang/60">3 nyawa · 5 benar beruntun = XP ganda · bisa pakai tombol ← →</p>
                     <button type="button" x-on:click="tutupAturan()" class="tombol tombol-utama mt-5 w-full" x-text="$store.akun.sudahAturanSopan ? 'Mengerti' : 'Mengerti, mulai main'"></button>
                 </div>
             </div>
@@ -364,6 +370,7 @@
                         <div class="mt-6 flex flex-wrap justify-center gap-2">
                             <button type="button" x-on:click="mulai()" class="tombol tombol-utama">Main lagi</button>
                             <button type="button" x-on:click="keluar()" class="tombol tombol-garis">Selesai</button>
+                            <button type="button" x-on:click="tantang()" class="tombol !bg-[#25d366] !text-white hover:!bg-[#1ebe5a]"><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Tantang teman</button>
                         </div>
                     </div>
                 </div>
@@ -371,6 +378,6 @@
         </div>
     </section>
 
-    <p class="mt-8 text-center text-xs text-arang/45">Soal Tebak Sapaan disusun dari 22 hubungan di tab AI 2; kalimat Sopan atau Tidak? dari 540 kalimat tab AI 3 (sebagian dipasangkan ulang dengan penerima lain). Data belum dicek penutur asli.</p>
+    <p class="mt-8 text-center text-xs text-arang/45">Soal disusun dari 22 hubungan keluarga dan ratusan kalimat sehari-hari yang dikumpulkan tim. Semua masih menunggu dicek penutur asli.</p>
 </div>
 @endsection

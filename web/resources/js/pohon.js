@@ -72,7 +72,7 @@ export function buatPohon(ref, { onPilih } = {}) {
         el.style.top = `${(y / TINGGI) * 100}%`;
         if (kode === 'aku') {
             el.className = 'simpul aku';
-            el.innerHTML = '<div class="simpul-papan" role="img" aria-label="Aku">Aku</div>';
+            el.innerHTML = '<div class="simpul-papan" role="img" aria-label="Kamu">Kamu</div>';
         } else {
             const h = HUBUNGAN[kode];
             // yang disapa dengan nama saja ditampilkan dengan nama hubungannya di papan

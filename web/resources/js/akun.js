@@ -5,6 +5,15 @@ import { xpApung, konfeti } from './gerak.js';
 const idUser = document.querySelector('meta[name="pengguna"]')?.content || 'tamu';
 const KUNCI = `sapominang:akun:${idUser}`;
 
+function bacaKuotaTamu() {
+    const h = new Date().toLocaleDateString('sv');
+    try {
+        const k = JSON.parse(localStorage.getItem('sm-kuota-tamu') || '{}');
+        if (k.tanggal === h) return k;
+    } catch { /* rusak: mulai baru */ }
+    return { tanggal: h, tanya: 0, main: 0 };
+}
+
 export const LENCANA = [
     { kode: 'pohon_pertama', nama: 'Pohon Pertama', syarat: 'Simpan 1 orang ke pohon', ikon: 'pohon', target: 1, dari: (a) => a.pohon.length },
     { kode: 'keluarga_lengkap', nama: 'Keluarga Lengkap', syarat: 'Isi pohon sampai 10 orang', ikon: 'rumah', target: 10, dari: (a) => a.pohon.length },
@@ -21,11 +30,11 @@ export const LENCANA = [
 const KUMPULAN_MISI = [
     { jenis: 'tanya', judul: (n) => `Tanya ${n} hal soal keluarga`, target: (lv) => 2 + Math.min(lv, 4), xp: 15 },
     { jenis: 'simpan', judul: (n) => `Simpan ${n} orang ke pohon`, target: (lv) => (lv < 4 ? 1 : 2), xp: 15 },
-    { jenis: 'benar', judul: (n) => `Jawab benar ${n} soal di Main`, target: (lv) => 4 + lv * 2, xp: 20 },
+    { jenis: 'benar', judul: (n) => `Jawab benar ${n} soal di Bamain`, target: (lv) => 4 + lv * 2, xp: 20 },
     { jenis: 'tebak', judul: (n, lv) => `Selesaikan Tebak Sapaan tingkat ${TINGKAT_NAMA[tingkatUntuk(lv)]}`, target: () => 1, xp: 20, tingkat: true },
     { jenis: 'sopan', judul: (n, lv) => `Selesaikan Sopan atau Tidak? tingkat ${TINGKAT_NAMA[tingkatUntuk(lv)]}`, target: () => 1, xp: 20, tingkat: true },
     { jenis: 'kombo', judul: (n) => `Raih kombo ${n} beruntun`, target: (lv) => 3 + Math.min(lv, 5), xp: 20 },
-    { jenis: 'sapa', judul: () => 'Coba sapa 1 kerabat di Tanya', target: () => 1, xp: 15 },
+    { jenis: 'sapa', judul: () => 'Coba sapa 1 kerabat di Batanyo', target: () => 1, xp: 15 },
     { jenis: 'adat', judul: () => 'Baca 1 kartu adat', target: () => 1, xp: 10 },
     { jenis: 'kamus', judul: (n) => `Balik ${n} kartu di Kamus`, target: (lv) => 3 + Math.min(lv, 3), xp: 10 },
 ];
@@ -91,6 +100,28 @@ export function buatStore() {
         TINGKAT_NAMA,
         SYARAT_LEVEL,
         masuk: idUser !== 'tamu',
+
+        /**
+         * Batas harian untuk tamu (belum login): 5 pertanyaan dan 3 kali main.
+         * Mengembalikan true kalau boleh lanjut. Kalau habis, munculkan ajakan daftar.
+         */
+        BATAS_TAMU: { tanya: 5, main: 3 },
+        sisaTamu(jenis) {
+            if (this.masuk) return Infinity;
+            const k = bacaKuotaTamu();
+            return Math.max(0, this.BATAS_TAMU[jenis] - (k[jenis] ?? 0));
+        },
+        pakaiKuota(jenis) {
+            if (this.masuk) return true;
+            const k = bacaKuotaTamu();
+            if ((k[jenis] ?? 0) >= this.BATAS_TAMU[jenis]) {
+                window.dispatchEvent(new CustomEvent('batas-tamu', { detail: { jenis, batas: this.BATAS_TAMU[jenis] } }));
+                return false;
+            }
+            k[jenis] = (k[jenis] ?? 0) + 1;
+            localStorage.setItem('sm-kuota-tamu', JSON.stringify(k));
+            return true;
+        },
 
         init() {
             const h = hariIni();
