@@ -6,7 +6,7 @@
 @endphp
 
 @section('isi')
-<div class="mx-auto w-full max-w-6xl px-4 py-8 md:py-12" x-data="profil">
+<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12" x-data="profil">
 
     {{-- ===== IDENTITAS ===== --}}
     <section class="panel relative overflow-hidden p-6 md:p-8" data-ungkap-grup>

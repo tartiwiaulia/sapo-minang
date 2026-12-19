@@ -6,7 +6,7 @@
 @endphp
 
 @section('isi')
-<div class="mx-auto w-full max-w-6xl px-4 py-8 md:py-12" x-data>
+<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12" x-data>
 
     {{-- dibuka dari tautan tantangan WhatsApp --}}
     <div x-data="{ t: window.tantanganWA }" x-show="t" x-cloak class="mb-5 flex items-center gap-3 rounded-2xl bg-[#25d366]/12 p-4 ring-1 ring-[#25d366]/30">

@@ -26,7 +26,7 @@
 @endphp
 
 @section('isi')
-<div class="mx-auto w-full max-w-5xl px-4 py-8 md:py-12" x-data x-init="$store.akun.beriLencana('pencari_sumber')">
+<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12" x-data x-init="$store.akun.beriLencana('pencari_sumber')">
     <h1 class="font-display text-4xl font-semibold">Sumber &amp; Lisensi</h1>
     <p class="mt-2 max-w-2xl text-arang/70">Semua isi ditulis ulang dengan kata sendiri. Ketuk kode sumber di kartu jawaban untuk langsung ke baris sumbernya di sini. Isi yang belum dicek penutur asli diberi tanda di kartunya.</p>
 

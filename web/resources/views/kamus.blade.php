@@ -1,7 +1,7 @@
 @extends('layouts.app', ['judul' => 'Kamus sapaan'])
 
 @section('isi')
-<div x-data="kamus" class="mx-auto w-full max-w-7xl px-4 py-8 md:py-12">
+<div x-data="kamus" class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12">
     <section class="grid items-end gap-6 md:grid-cols-[1fr_auto]" data-ungkap-grup>
         <div>
             <p class="ungkap text-xs font-bold uppercase tracking-[0.2em] text-marun">Kamus sapaan</p>
