@@ -88,7 +88,7 @@
                 </template>
             </ul>
             {{-- saran orang berikutnya, supaya pohon terus bertambah --}}
-            <div x-show="$store.akun.pohon.length < 15" class="mt-5 border-t border-arang/10 pt-4">
+            <div x-show="$store.akun.pohon.length < 28" class="mt-5 border-t border-arang/10 pt-4">
                 <p class="text-xs font-semibold text-arang/60" x-text="$store.akun.pohon.length ? 'Belum ada di pohonmu:' : 'Mulai dari sini:'"></p>
                 <div class="mt-2 flex flex-wrap gap-2">
                     <template x-for="k in ['ibu', 'ayah', 'saudara_lk_ibu', 'saudara_pr_ibu', 'saudara_pr_ayah', 'nenek_ibu', 'kakek_ibu', 'saudara_lk_ayah'].filter((x) => !$store.akun.pohon.includes(x)).slice(0, 4)" :key="k">

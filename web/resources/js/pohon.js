@@ -11,17 +11,21 @@ const TINGGI = 977;
 // Titik gantung tiap hubungan, dalam piksel gambar pohon (789 x 977).
 // Kiri = pihak ibu, kanan = pihak ayah. Atas = generasi lebih tua. Akar = generasi lebih muda.
 const POS = {
+    // ditata ulang untuk 28 orang (papan ±140 x 66 px gambar, digantung 26 px di bawah titiknya) supaya tidak bertumpuk
     aku: [395, 700],
-    nenek_ibu: [250, 105], kakek_ibu: [338, 62], kakek_ayah: [452, 62], nenek_ayah: [540, 105],
-    ibu: [302, 262], saudara_lk_ibu: [190, 222], istri_saudara_lk_ibu: [92, 290], saudara_pr_ibu: [172, 352], suami_saudara_pr_ibu: [62, 418],
-    ayah: [488, 262], saudara_lk_ayah: [600, 222], saudara_pr_ayah: [628, 345], suami_saudara_pr_ayah: [722, 425],
-    saudara_pr: [298, 545], saudara_lk: [492, 545], suami_saudara_pr: [196, 606], istri_saudara_lk: [594, 606],
-    anak_saudara_lk_ibu: [96, 528], anak_saudara_pr_ibu: [70, 625], anak_saudara_pr_ayah: [700, 540],
-    anak_saudara_pr: [300, 905], anak_saudara_lk: [490, 905],
-    // hubungan baru: sepupu dan istri dari pihak ayah di kanan; mertua di batang (keluarga pasangan); menantu dan cucu di akar
-    anak_saudara_lk_ayah: [730, 625], istri_saudara_lk_ayah: [712, 280],
-    mertua_lk: [345, 410], mertua_pr: [445, 410],
-    menantu: [395, 840], cucu: [395, 950],
+    // kakek-nenek di bawah atap gonjong
+    nenek_ibu: [100, 146], kakek_ibu: [290, 146], kakek_ayah: [500, 146], nenek_ayah: [690, 146],
+    // generasi orang tua: kiri pihak ibu, kanan pihak ayah
+    saudara_lk_ibu: [130, 228], ibu: [305, 228], ayah: [488, 228], saudara_lk_ayah: [660, 228],
+    istri_saudara_lk_ibu: [75, 312], saudara_pr_ibu: [215, 312], saudara_pr_ayah: [415, 312], istri_saudara_lk_ayah: [640, 312],
+    suami_saudara_pr_ibu: [95, 396], mertua_lk: [322, 396], mertua_pr: [466, 396], suami_saudara_pr_ayah: [694, 396],
+    // generasi kamu: sepupu di tepi, saudara kandung di tengah
+    anak_saudara_lk_ibu: [70, 490], anak_saudara_pr_ibu: [205, 490], saudara_pr: [330, 490],
+    saudara_lk: [462, 490], anak_saudara_pr_ayah: [590, 490], anak_saudara_lk_ayah: [722, 490],
+    suami_saudara_pr: [230, 590], istri_saudara_lk: [560, 590],
+    // generasi lebih muda di akar
+    anak_saudara_pr: [180, 778], anak_saudara_lk: [610, 778],
+    menantu: [300, 852], cucu: [490, 852],
 };
 
 const IKON = {

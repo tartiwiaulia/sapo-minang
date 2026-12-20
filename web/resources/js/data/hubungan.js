@@ -44,7 +44,7 @@ export const HUBUNGAN = {
 // jalur "ibu > saudara_pr" -> kode hubungan
 export const JALUR_KE_KODE = Object.fromEntries(Object.entries(HUBUNGAN).map(([kode, h]) => [h.jalur, kode]));
 
-export const MAKS_ANGGOTA = 15;
+export const MAKS_ANGGOTA = 28; // satu orang untuk tiap hubungan yang didukung
 
 // Sapaan yang bukan kata panggilan (tidak dipakai sebagai soal game atau kata kunci).
 export const BUKAN_SAPAAN = ['sebut nama', 'sebut gelar', '[?]'];

@@ -29,7 +29,7 @@
                     </button>
                     <span x-show="p.tersimpan" class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-suku-muda px-4 text-sm font-semibold text-suku">✓ Sudah di pohonmu</span>
                     <span x-show="!p.tersimpan && p.alasan_tidak_simpan === 'sudah_ada'" class="text-sm text-arang/60">Sudah ada di pohonmu</span>
-                    <span x-show="!p.tersimpan && p.alasan_tidak_simpan === 'pohon_penuh'" class="text-sm text-arang/60">Pohon penuh (maks 15 orang)</span>
+                    <span x-show="!p.tersimpan && p.alasan_tidak_simpan === 'pohon_penuh'" class="text-sm text-arang/60">Pohon penuh (maks 28 orang)</span>
                     <button type="button" x-on:click="balik()" class="tombol-balik" aria-label="Balik kartu untuk melihat alasan">
                         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
                         Balik kartu · Kenapa?

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Anggota pohon yang sudah disimpan (maks 15 per pohon, 3 generasi).
+ * Anggota pohon yang sudah disimpan (maks 28 per pohon, satu per hubungan).
  */
 #[Fillable([
     'pohon_id', 'kode_hubungan', 'jalur', 'nama_panggilan', 'sapaan',

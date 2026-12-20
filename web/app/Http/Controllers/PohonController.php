@@ -20,7 +20,7 @@ use Illuminate\Http\Request;
  */
 class PohonController extends Controller
 {
-    private const MAKS = 15;
+    private const MAKS = 28;
 
     public function index(Request $request): JsonResponse
     {

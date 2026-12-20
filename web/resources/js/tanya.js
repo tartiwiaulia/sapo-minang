@@ -305,7 +305,7 @@ export function tanya() {
                 );
                 pohon.setAnggota(this.akun.pohon);
                 // tautan dari WhatsApp: tampilkan pohon kiriman teman (tidak menimpa pohon sendiri)
-                const kiriman = pohonDariUrl(MAKS_ANGGOTA - 1);
+                const kiriman = pohonDariUrl(MAKS_ANGGOTA);
                 if (kiriman) {
                     this.pohonTeman = kiriman;
                     pohon.setAnggota(kiriman);
@@ -342,7 +342,7 @@ export function tanya() {
         /** salin anggota pohon teman ke pohon sendiri (yang belum ada saja) */
         pakaiPohonTeman() {
             const baru = this.pohonTeman.filter((k) => !this.akun.pohon.includes(k));
-            const muat = baru.slice(0, Math.max(0, MAKS_ANGGOTA - 1 - this.akun.pohon.length));
+            const muat = baru.slice(0, Math.max(0, MAKS_ANGGOTA - this.akun.pohon.length));
             this.akun.pohon = [...this.akun.pohon, ...muat];
             this.akun.simpan();
             muat.forEach((k) => this.kirimPohonServer('simpan', k));
@@ -635,7 +635,7 @@ export function tanya() {
         simpan(p, el) {
             if (!p.boleh_simpan || p.tersimpan) return;
             if (this.pohonTeman) this.lihatPohonku();
-            if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan('Pohonmu sudah penuh (maks 15 orang).');
+            if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan(`Pohonmu sudah penuh (maks ${MAKS_ANGGOTA} orang).`);
             this.akun.pohon = [...this.akun.pohon, p.kode_hubungan];
             this.akun.simpan();
             this.kirimPohonServer('simpan', p.kode_hubungan);

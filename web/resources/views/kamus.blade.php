@@ -124,6 +124,5 @@
     </div>
 
     <p x-show="!daftar.length" x-cloak class="mt-10 text-center text-arang/55">Tidak ada yang cocok dengan “<span x-text="cari"></span>”.</p>
-    <p class="mt-10 text-center text-xs text-arang/45">Disusun tim dari jurnal, skripsi, dan kamus Minang. Masih dicek bersama penutur asli.</p>
 </div>
 @endsection

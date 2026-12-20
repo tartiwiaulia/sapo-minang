@@ -121,7 +121,7 @@ class TanyaService
 
         $langkah = array_values(array_filter(array_map('trim', explode('>', (string) $h->jalur))));
         $sudahAda = in_array($kode, $pohon, true);
-        $penuh = count($pohon) >= 15;
+        $penuh = count($pohon) >= 28;
         $bisaDiPohon = in_array($kode, self::POHON_DIDUKUNG, true);
 
         return [

@@ -271,7 +271,7 @@
         <div class="flex shrink-0 items-center gap-3 px-4 py-3 shadow-[0_8px_20px_-18px_rgba(90,40,10,.5)]">
             <div>
                 <h2 class="font-display text-xl font-semibold" x-text="pohonTeman ? 'Pohon kiriman teman' : 'Pohon keluargaku'"></h2>
-                <p class="text-xs text-arang/60"><span x-text="isiPohon.length ? isiPohon.length + 1 : 0"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
+                <p class="text-xs text-arang/60"><span x-text="isiPohon.length"></span> dari <span x-text="MAKS_ANGGOTA"></span> orang · berubah hanya setelah kamu tekan <b>Simpan</b></p>
             </div>
             <div class="ml-auto flex items-center gap-1">
                 <button type="button" x-on:click="bagikanPohon()" class="flex min-h-10 items-center gap-1.5 rounded-full bg-[#25d366]/12 px-3 text-xs font-semibold text-[#128c4a] transition hover:bg-[#25d366]/20" title="Bagikan pohon lewat WhatsApp">
