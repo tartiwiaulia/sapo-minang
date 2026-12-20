@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+torch
+transformers>=4.45
+scikit-learn
+joblib
+soundfile
+praat-parselmouth
+torchaudio

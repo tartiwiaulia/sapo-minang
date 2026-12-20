@@ -1,0 +1,730 @@
+[
+ {
+  "kode": "ibu",
+  "id_tabel": "A01",
+  "nama": "Ibu",
+  "pendek": null,
+  "jalur": "ibu",
+  "sapaan": [
+   "Amak",
+   "Mandeh",
+   "Ibu"
+  ],
+  "sapaan_utama": "Amak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Mandeh, Ande, Ama, Amai, Ibu",
+  "posisi_suku": "sasuku",
+  "generasi": 1,
+  "peran": "Penentu garis keturunan matrilineal; anak otomatis masuk ke dalam suku ibunya.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S02"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "ayah",
+  "id_tabel": "A02",
+  "nama": "Ayah",
+  "pendek": null,
+  "jalur": "ayah",
+  "sapaan": [
+   "Apak",
+   "Abak",
+   "Ayah"
+  ],
+  "sapaan_utama": "Apak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Abak, Ayah, Apa,Apak",
+  "posisi_suku": "bako",
+  "generasi": 1,
+  "peran": "Kepala keluarga inti yang berasal dari suku berbeda dan menghubungkan anak dengan kaum bako.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S04"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "saudara_lk_ibu",
+  "id_tabel": "A03",
+  "nama": "Saudara laki-laki ibu",
+  "pendek": null,
+  "jalur": "ibu > saudara_lk",
+  "sapaan": [
+   "Mamak",
+   "Mak Etek",
+   "Mok Su (adik ibu)",
+   "Mak Dang",
+   "Mak Ngah",
+   "Uwan (kakak ibu)",
+   "Ongku (Solok)"
+  ],
+  "sapaan_utama": "Mamak",
+  "sapaan_tua": "Mak Dang, Mak Tuo, Uwan, Mak Angah",
+  "sapaan_muda": "Mak Etek, Mak Uncu, Mok Su",
+  "sapaan_lain": "Ongku, Aciak, Angku",
+  "posisi_suku": "sasuku",
+  "generasi": 1,
+  "peran": "Pembimbing, pelindung, serta pengurus urusan adat dan harta pusaka tinggi bagi kamanakannya.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S03",
+   "S58"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "saudara_pr_ibu",
+  "id_tabel": "A04",
+  "nama": "Saudara perempuan ibu",
+  "pendek": null,
+  "jalur": "ibu > saudara_pr",
+  "sapaan": [
+   "Etek",
+   "Mak Tuo",
+   "Mak Ngah"
+  ],
+  "sapaan_utama": "Etek",
+  "sapaan_tua": "Mak Tuo, Mak Uwo, Mak Adang",
+  "sapaan_muda": "Etek, Uncu, Osu",
+  "sapaan_lain": "Mak Angah, Ociak, Unang",
+  "posisi_suku": "sasuku",
+  "generasi": 1,
+  "peran": "Kerabat perempuan satu suku dengan anak; berperan sebagai figur ibu kedua di dalam kaum.",
+  "nagari": "Padang, Pariaman",
+  "sumber_ids": [
+   "S02",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "suami_saudara_pr_ibu",
+  "id_tabel": "A05",
+  "nama": "Suami saudara perempuan ibu",
+  "pendek": null,
+  "jalur": "ibu > saudara_pr > suami",
+  "sapaan": [
+   "Pak Etek",
+   "Pak Tuo",
+   "Sumando"
+  ],
+  "sapaan_utama": "Pak Etek",
+  "sapaan_tua": "Pak Tuo",
+  "sapaan_muda": "Pak Etek",
+  "sapaan_lain": "Sumando",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Urang sumando yang menikah masuk ke kaum ibu; dihormati di rumah istrinya meski bukan sesuku.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S02"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "istri_saudara_lk_ibu",
+  "id_tabel": "A06",
+  "nama": "Istri saudara laki-laki ibu (istri mamak)",
+  "pendek": null,
+  "jalur": "ibu > saudara_lk > istri",
+  "sapaan": [
+   "Mintuo",
+   "Pasaman",
+   "Tante"
+  ],
+  "sapaan_utama": "Mintuo",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Etek [?]",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Pasangan dari mamak yang berasal dari suku lain dan dihormati melalui hubungan pernikahan.",
+  "nagari": "Pariaman, Agam",
+  "sumber_ids": [
+   "S01",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "perlu_revisi"
+ },
+ {
+  "kode": "saudara_pr_ayah",
+  "id_tabel": "A07",
+  "nama": "Saudara perempuan ayah",
+  "pendek": null,
+  "jalur": "ayah > saudara_pr",
+  "sapaan": [
+   "Mak Tuo",
+   "Uwo (kakak ayah)",
+   "Etek",
+   "Osu",
+   "Uncu (adik ayah)",
+   "Induak Bako (sebutan)"
+  ],
+  "sapaan_utama": "Mak Tuo",
+  "sapaan_tua": "Mak Tuo, Mak Uwo, Uwo",
+  "sapaan_muda": "Etek, Osu, Uncu",
+  "sapaan_lain": "Induak Bako (sebutan peran), Mintuo (Pesisir Selatan)",
+  "posisi_suku": "bako",
+  "generasi": 1,
+  "peran": "Kerabat perempuan inti dari pihak ayah (bako) yang sangat menyayangi anak pisang dalam adat.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S04",
+   "S10",
+   "S58"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "saudara_lk_ayah",
+  "id_tabel": "A08",
+  "nama": "Saudara laki-laki ayah",
+  "pendek": null,
+  "jalur": "ayah > saudara_lk",
+  "sapaan": [
+   "Pak Tuo",
+   "Pak Uwo (kakak ayah)",
+   "Pak Etek",
+   "Pak Osu (adik ayah)",
+   "Om (kota)"
+  ],
+  "sapaan_utama": "Pak Tuo",
+  "sapaan_tua": "Pak Tuo, Pak Uwo, Pak Dang",
+  "sapaan_muda": "Pak Etek, Pak Osu, Pak Angah",
+  "sapaan_lain": "Apak",
+  "posisi_suku": "bako",
+  "generasi": 1,
+  "peran": "Kerabat laki-laki pihak ayah (bako) yang ikut mendukung anak pisang pada momen penting kehidupan.",
+  "nagari": "Solok, Pesisir Selatan",
+  "sumber_ids": [
+   "S04",
+   "S11",
+   "S58"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "suami_saudara_pr_ayah",
+  "id_tabel": "A09",
+  "nama": "Suami saudara perempuan ayah",
+  "pendek": null,
+  "jalur": "ayah > saudara_pr > suami",
+  "sapaan": [
+   "Pak Etek",
+   "Pak Tuo (pihak ayah)"
+  ],
+  "sapaan_utama": "Pak Etek",
+  "sapaan_tua": "Pak Tuo",
+  "sapaan_muda": "Pak Etek",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Urang sumando di keluarga bako; disapa menurut urutan usianya terhadap ayah.",
+  "nagari": "Padang, Pariaman",
+  "sumber_ids": [
+   "S04",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "nenek_ibu",
+  "id_tabel": "A10",
+  "nama": "Nenek dari ibu",
+  "pendek": null,
+  "jalur": "ibu > ibu",
+  "sapaan": [
+   "Anduik",
+   "Nyiak",
+   "Anduang"
+  ],
+  "sapaan_utama": "Anduik",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Uwo, Uwak, Niniak, Enek, Amai, Ino, Adi, Gaek, Mak Uwo",
+  "posisi_suku": "sasuku",
+  "generasi": 2,
+  "peran": "Tetua perempuan satu suku yang menjadi rujukan utama garis keturunan dan tradisi kaum.",
+  "nagari": "Padang, Solok",
+  "sumber_ids": [
+   "S02",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "perlu_revisi"
+ },
+ {
+  "kode": "kakek_ibu",
+  "id_tabel": "A11",
+  "nama": "Kakek dari ibu",
+  "pendek": null,
+  "jalur": "ibu > ayah",
+  "sapaan": [
+   "Inyiak",
+   "Angku"
+  ],
+  "sapaan_utama": "Inyiak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Angku, Gaek, Antan, Atuak, Ayek",
+  "posisi_suku": "suku_lain",
+  "generasi": 2,
+  "peran": "Ayah dari ibu (sumando pada generasi nenek); dihormati sebagai tetua dalam keluarga besar.",
+  "nagari": "Pariaman, Agam",
+  "sumber_ids": [
+   "S01",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "nenek_ayah",
+  "id_tabel": "A12",
+  "nama": "Nenek dari ayah",
+  "pendek": null,
+  "jalur": "ayah > ibu",
+  "sapaan": [
+   "Anduik Bako",
+   "Nyiak"
+  ],
+  "sapaan_utama": "Anduik Bako",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Uwo, Uwak, Niniak, Enek, Amai, Ino, Adi",
+  "posisi_suku": "bako",
+  "generasi": 2,
+  "peran": "Tetua perempuan di keluarga bako yang mencurahkan kasih sayang kepada cucu sebagai anak pisang.",
+  "nagari": "Solok, Padang",
+  "sumber_ids": [
+   "S04",
+   "S11"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "kakek_ayah",
+  "id_tabel": "A13",
+  "nama": "Kakek dari ayah",
+  "pendek": null,
+  "jalur": "ayah > ayah",
+  "sapaan": [
+   "Inyiak Bako",
+   "Angku"
+  ],
+  "sapaan_utama": "Inyiak Bako",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Angku, Gaek, Antan, Atuak",
+  "posisi_suku": "bako",
+  "generasi": 2,
+  "peran": "Tetua laki-laki dari pihak ayah yang dihormati sebagai orang tua dalam garis keluarga ayah.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S04",
+   "S11"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "saudara_lk",
+  "id_tabel": "A14",
+  "nama": "Saudara laki-laki",
+  "pendek": null,
+  "jalur": "saudara_lk",
+  "sapaan": [
+   "Uda (kakak)",
+   "Adiak"
+  ],
+  "sapaan_utama": "Uda (kakak)",
+  "sapaan_tua": "Uda, Udo, Kak Tuo",
+  "sapaan_muda": "sebut nama, Adiak, Buyuang",
+  "sapaan_lain": null,
+  "posisi_suku": "sasuku",
+  "generasi": 0,
+  "peran": "Saudara laki-laki sesuku; kelak menjadi mamak bagi anak-anak saudara perempuannya.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S03",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "saudara_pr",
+  "id_tabel": "A15",
+  "nama": "Saudara perempuan",
+  "pendek": null,
+  "jalur": "saudara_pr",
+  "sapaan": [
+   "Uni (kakak)",
+   "Adiak"
+  ],
+  "sapaan_utama": "Uni (kakak)",
+  "sapaan_tua": "Uni, Unang, Kak Tuo",
+  "sapaan_muda": "sebut nama, Adiak, Upiak",
+  "sapaan_lain": null,
+  "posisi_suku": "sasuku",
+  "generasi": 0,
+  "peran": "Saudara perempuan sesuku yang meneruskan garis keturunan matrilineal di dalam kaum.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S02",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "anak_saudara_pr",
+  "id_tabel": "A16",
+  "nama": "Anak saudara perempuan",
+  "pendek": null,
+  "jalur": "saudara_pr > anak",
+  "sapaan": [
+   "Kamanakan"
+  ],
+  "sapaan_utama": "Kamanakan",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Kamanakan (sebutan)",
+  "posisi_suku": "sasuku",
+  "generasi": -1,
+  "peran": "Kamanakan satu suku yang dibimbing dan dilindungi oleh mamaknya dalam urusan adat dan harta pusaka.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S03"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "anak_saudara_lk",
+  "id_tabel": "A17",
+  "nama": "Anak saudara laki-laki",
+  "pendek": null,
+  "jalur": "saudara_lk > anak",
+  "sapaan": [
+   "Anak Pisang"
+  ],
+  "sapaan_utama": "Anak Pisang",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Anak Pisang (sebutan), Kamanakan",
+  "posisi_suku": "suku_lain",
+  "generasi": -1,
+  "peran": "Anak pisang bagi kaum kita (sukunya mengikuti ibunya); mendapat perhatian khusus dari keluarga ayah.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S04",
+   "S10"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "suami_saudara_pr",
+  "id_tabel": "A18",
+  "nama": "Suami saudara perempuan",
+  "pendek": null,
+  "jalur": "saudara_pr > suami",
+  "sapaan": [
+   "Uda",
+   "Urang Sumando"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Udo, Mando, Sumando",
+  "sapaan_muda": "sebut gelar, sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 0,
+  "peran": "Urang sumando di rumah keluarga; dihormati dan disapa dengan bahasa halus (kato malereang).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S01",
+   "S06"
+  ],
+  "catatan": null,
+  "status": "sudah_dicek"
+ },
+ {
+  "kode": "istri_saudara_lk",
+  "id_tabel": "A19",
+  "nama": "Istri saudara laki-laki",
+  "pendek": null,
+  "jalur": "saudara_lk > istri",
+  "sapaan": [
+   "Uni",
+   "Kakak (istri kakak laki-laki)",
+   "sebut nama (istri adik)"
+  ],
+  "sapaan_utama": "Uni",
+  "sapaan_tua": "Uni, Unang, Akak",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 0,
+  "peran": "Ipar perempuan yang masuk lewat pernikahan dan tetap bersuku sendiri; anak-anaknya ikut sukunya, jadi menjadi anak pisang bagi kaum kita.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S26"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "anak_saudara_lk_ibu",
+  "id_tabel": "A20",
+  "nama": "Anak saudara laki-laki ibu (anak mamak)",
+  "pendek": null,
+  "jalur": "ibu > saudara_lk > anak",
+  "sapaan": [
+   "Uda",
+   "Uni (kalau lebih tua)",
+   "sebut nama (kalau lebih muda)"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Uni",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 0,
+  "peran": "Anak mamak bersuku sama dengan ibunya (istri mamak), bukan dengan kita. Dulu menikahi anak mamak (pulang ka mamak) dianggap perkawinan ideal.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S02"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "anak_saudara_pr_ibu",
+  "id_tabel": "A21",
+  "nama": "Anak saudara perempuan ibu (anak etek)",
+  "pendek": null,
+  "jalur": "ibu > saudara_pr > anak",
+  "sapaan": [
+   "Uda",
+   "Uni (kalau lebih tua)",
+   "sebut nama (kalau lebih muda)"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Uni",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "sasuku",
+  "generasi": 0,
+  "peran": "Sepupu satu suku dan satu kaum, dianggap dunsanak dekat. Menikah dengannya termasuk kawin sasuku yang dilarang adat.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S64"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "anak_saudara_pr_ayah",
+  "id_tabel": "A22",
+  "nama": "Anak saudara perempuan ayah (anak bako)",
+  "pendek": null,
+  "jalur": "ayah > saudara_pr > anak",
+  "sapaan": [
+   "Uda",
+   "Uni (kalau lebih tua)",
+   "sebut nama (kalau lebih muda)"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Uni",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "bako",
+  "generasi": 0,
+  "peran": "Sepupu dari keluarga bako, sesuku dengan ayah. Menikah dengannya disebut pulang ka bako.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S04"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "anak_saudara_lk_ayah",
+  "id_tabel": "A23",
+  "nama": "Anak saudara laki-laki ayah",
+  "pendek": "anak pak tuo/etek",
+  "jalur": "ayah > saudara_lk > anak",
+  "sapaan": [
+   "Uda",
+   "Uni (kalau lebih tua)",
+   "sebut nama (kalau lebih muda)"
+  ],
+  "sapaan_utama": "Uda",
+  "sapaan_tua": "Uda, Uni",
+  "sapaan_muda": "sebut nama",
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 0,
+  "peran": "Sukunya ikut ibunya, bukan ayahnya, jadi biasanya berbeda suku dengan kita dan dengan bako.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S22",
+   "S58"
+  ],
+  "catatan": "Uda/Uni kalau lebih tua, sebut nama kalau lebih muda.",
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "istri_saudara_lk_ayah",
+  "id_tabel": "A24",
+  "nama": "Istri saudara laki-laki ayah",
+  "pendek": "istri pak tuo/etek",
+  "jalur": "ayah > saudara_lk > istri",
+  "sapaan": [
+   "[?]"
+  ],
+  "sapaan_utama": "[?]",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": null,
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Masuk lewat pernikahan dengan saudara laki-laki ayah.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [],
+  "catatan": "Sapaannya belum ditemukan di sumber yang dibaca [?].",
+  "status": "perlu_revisi"
+ },
+ {
+  "kode": "mertua_lk",
+  "id_tabel": "A25",
+  "nama": "Ayah mertua",
+  "pendek": "ayah mertua",
+  "jalur": "pasangan > ayah",
+  "sapaan": [
+   "Apak",
+   "Abak",
+   "Ayah",
+   "Apa"
+  ],
+  "sapaan_utama": "Apak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Abak, Ayah, Apa",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Orang tua pasangan; dihormati dengan bahasa halus (kato malereang).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "mertua_pr",
+  "id_tabel": "A26",
+  "nama": "Ibu mertua",
+  "pendek": "ibu mertua",
+  "jalur": "pasangan > ibu",
+  "sapaan": [
+   "Amak",
+   "Amai",
+   "Ibu",
+   "Mak"
+  ],
+  "sapaan_utama": "Amak",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Amai, Ibu, Mak",
+  "posisi_suku": "suku_lain",
+  "generasi": 1,
+  "peran": "Mintuo: orang tua pasangan; dihormati dengan bahasa halus (kato malereang).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": null,
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "menantu",
+  "id_tabel": "A27",
+  "nama": "Menantu",
+  "pendek": "menantu",
+  "jalur": "anak > pasangan",
+  "sapaan": [
+   "sebut gelar",
+   "sebut nama"
+  ],
+  "sapaan_utama": "sebut gelar",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "sebut nama",
+  "posisi_suku": "suku_lain",
+  "generasi": -1,
+  "peran": "Minantu: pasangan dari anak; pasangan hubungannya adalah mintuo (mertua).",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S78",
+   "S77"
+  ],
+  "catatan": "Menantu laki-laki: sebut gelar atau Pak + nama anak; menantu perempuan: sebut nama atau Amak + nama anak.",
+  "status": "belum_dicek"
+ },
+ {
+  "kode": "cucu",
+  "id_tabel": "A28",
+  "nama": "Cucu",
+  "pendek": "cucu",
+  "jalur": "anak > anak",
+  "sapaan": [
+   "sebut nama",
+   "Cucuang",
+   "Cuang",
+   "Cu",
+   "Yuang",
+   "Upiak"
+  ],
+  "sapaan_utama": "sebut nama",
+  "sapaan_tua": null,
+  "sapaan_muda": null,
+  "sapaan_lain": "Cucuang, Cuang, Cu, Yuang, Upiak",
+  "posisi_suku": "sasuku",
+  "generasi": -2,
+  "peran": "Cucu dari anak perempuan satu suku dengan kita; cucu dari anak laki-laki ikut suku ibunya.",
+  "nagari": "Umum (Sumatera Barat)",
+  "sumber_ids": [
+   "S58",
+   "S77"
+  ],
+  "catatan": "Posisi suku tergantung jalur anak laki-laki atau perempuan.",
+  "status": "belum_dicek"
+ }
+]
