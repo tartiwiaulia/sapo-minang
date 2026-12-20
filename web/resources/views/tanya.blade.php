@@ -208,8 +208,12 @@
             <div x-show="modeSapa" x-cloak x-transition class="mb-2 flex items-center gap-2">
                 <label for="penerima" class="shrink-0 text-xs font-semibold text-arang/70">Kirim ke:</label>
                 <select id="penerima" x-model="penerima" class="min-h-10 flex-1 rounded-full border border-marun/20 bg-white px-3 text-sm focus:border-emas focus:outline-none">
-                    <template x-for="r in daftarPenerima" :key="r.kode">
-                        <option :value="r.kode" x-text="r.label" :selected="r.kode === penerima"></option>
+                    <template x-for="g in kelompokPenerima" :key="g.judul">
+                        <optgroup :label="g.judul">
+                            <template x-for="r in g.isi" :key="r.kode">
+                                <option :value="r.kode" x-text="r.label" :selected="r.kode === penerima"></option>
+                            </template>
+                        </optgroup>
                     </template>
                 </select>
                 <button type="button" x-on:click="modeSapa = false" class="min-h-10 rounded-full px-3 text-xs text-arang/60 hover:bg-marun/10">Batal</button>

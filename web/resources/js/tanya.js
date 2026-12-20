@@ -529,11 +529,19 @@ export function tanya() {
         get panjang() {
             return (this.modeSapa ? this.teksSapa : this.teks).length;
         },
-        get daftarPenerima() {
+        /** semua penerima "Coba sapa dia": orang di pohon dulu, lalu keluarga lain, lalu teman sebaya */
+        get kelompokPenerima() {
+            const label = (k) => `${sapaanUtama(k)} · ${HUBUNGAN[k].nama.toLowerCase()}`;
+            const diPohon = this.akun.pohon.filter((k) => HUBUNGAN[k]);
+            const lain = Object.keys(HUBUNGAN).filter((k) => !diPohon.includes(k));
             return [
-                ...this.akun.pohon.map((k) => ({ kode: k, label: `${sapaanUtama(k)} · ${HUBUNGAN[k].nama.toLowerCase()}` })),
-                { kode: 'teman', label: 'Teman sebaya' },
-            ];
+                { judul: 'Di pohonmu', isi: diPohon.map((k) => ({ kode: k, label: label(k) })) },
+                { judul: diPohon.length ? 'Keluarga lain' : 'Keluarga', isi: lain.map((k) => ({ kode: k, label: label(k) })) },
+                { judul: 'Lainnya', isi: [{ kode: 'teman', label: 'Teman sebaya' }] },
+            ].filter((g) => g.isi.length);
+        },
+        get daftarPenerima() {
+            return this.kelompokPenerima.flatMap((g) => g.isi);
         },
         /** saran awal tampil sampai pesan pertama dikirim (mengetik saja tidak menyembunyikannya) */
         get tampilSambutan() {
@@ -588,7 +596,10 @@ export function tanya() {
 
         bukaSapa(teks) {
             const m = teks.toLowerCase();
-            const cocok = this.akun.pohon.find((k) => m.includes(sapaanUtama(k).toLowerCase()));
+            // cari penerima dari kata di kalimat ("coba sapa mamak"): orang di pohon dulu, lalu semua hubungan
+            const urut = [...new Set([...this.akun.pohon, ...Object.keys(HUBUNGAN)])].filter((k) => HUBUNGAN[k]);
+            const kata = (k) => sapaanUtama(k).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const cocok = urut.find((k) => !BUKAN_SAPAAN.includes(sapaanUtama(k)) && new RegExp(`(^|[^a-z])${kata(k)}([^a-z]|$)`).test(m));
             if (cocok) this.penerima = cocok;
             this.teks = '';
             this.modeSapa = true;
@@ -663,7 +674,6 @@ export function tanya() {
                 if (q.kode_hubungan === kode) Object.assign(q, { tersimpan: false, boleh_simpan: true, alasan_tidak_simpan: null });
             });
             pohon?.setAnggota(this.akun.pohon);
-            if (!this.akun.pohon.includes(this.penerima)) this.penerima = this.akun.pohon[0] ?? 'teman';
         },
 
         aturUlangPohon() {
