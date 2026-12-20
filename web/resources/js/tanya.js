@@ -303,7 +303,7 @@ export function tanya() {
                     },
                     { onPilih: (kode) => (this.dipilih = kode) },
                 );
-                pohon.setAnggota(this.akun.pohon);
+                pohon.setAnggota(this.pohonObrolan);
                 // tautan dari WhatsApp: tampilkan pohon kiriman teman (tidak menimpa pohon sendiri)
                 const kiriman = pohonDariUrl(MAKS_ANGGOTA);
                 if (kiriman) {
@@ -315,7 +315,7 @@ export function tanya() {
                     new ResizeObserver(() => pohon?.ukurUlang(false)).observe(this.$refs.panggung);
                 }
                 // user login: pohon disimpan di server (tabel pohon/anggota_pohon)
-                if (this.akun.masuk) this.muatPohonServer().then(() => this.pohonTeman && pohon?.setAnggota(this.pohonTeman));
+                if (this.akun.masuk) this.muatPohonServer();
                 this.muatRiwayat();
                 addEventListener('pagehide', () => this._tundaRiwayat && this.simpanSekarang());
                 const q = new URLSearchParams(location.search).get('q');
@@ -325,33 +325,58 @@ export function tanya() {
         },
 
         pohonTeman: null,
+        /** pohon milik obrolan yang sedang dibuka (tiap obrolan punya pohonnya sendiri) */
+        pohonObrolan: [],
         /** anggota yang sedang tampil di pohon (milik teman kalau sedang melihat kiriman) */
         get isiPohon() {
-            return this.pohonTeman ?? this.akun.pohon;
+            return this.pohonTeman ?? this.pohonObrolan;
+        },
+        /** ganti isi pohon obrolan ini dan gambar ulang */
+        pasangPohon(kode) {
+            this.pohonObrolan = [...new Set((kode ?? []).filter((k) => HUBUNGAN[k]))].slice(0, MAKS_ANGGOTA);
+            if (!this.pohonTeman) pohon?.setAnggota(this.pohonObrolan);
+        },
+        /** orang yang disimpan di obrolan mana pun juga masuk "Keluargaku" di akun (dipakai Profil dan Bamain) */
+        tambahKeAkun(kode) {
+            if (this.akun.pohon.includes(kode)) return;
+            this.akun.pohon = [...this.akun.pohon, kode];
+            this.akun.simpan();
+            this.kirimPohonServer('simpan', kode);
+        },
+        /** keluarkan dari akun hanya kalau tidak ada lagi di pohon obrolan lain */
+        lepasDariAkun(kode, kecuali = this.idObrolan) {
+            const masihAda =
+                this.daftarObrolan.some((o) => o.id !== kecuali && o.id !== this.idObrolan && (o.pohon ?? []).includes(kode)) ||
+                (kecuali !== this.idObrolan && this.pohonObrolan.includes(kode));
+            if (masihAda || !this.akun.pohon.includes(kode)) return;
+            this.akun.pohon = this.akun.pohon.filter((k) => k !== kode);
+            this.akun.simpan();
+            this.kirimPohonServer('hapus', kode);
         },
         bagikanPohon() {
-            const isi = this.pohonTeman ?? this.akun.pohon;
+            const isi = this.pohonTeman ?? this.pohonObrolan;
             if (!isi.length) return this.tampilkan('Simpan dulu minimal satu orang ke pohonmu, baru bisa dibagikan.');
             bagikanPohon(isi).then((m) => m && this.tampilkan(m));
         },
         lihatPohonku() {
             this.pohonTeman = null;
             history.replaceState(null, '', location.pathname);
-            pohon?.setAnggota(this.akun.pohon);
+            pohon?.setAnggota(this.pohonObrolan);
         },
         /** salin anggota pohon teman ke pohon sendiri (yang belum ada saja) */
         pakaiPohonTeman() {
-            const baru = this.pohonTeman.filter((k) => !this.akun.pohon.includes(k));
-            const muat = baru.slice(0, Math.max(0, MAKS_ANGGOTA - this.akun.pohon.length));
-            this.akun.pohon = [...this.akun.pohon, ...muat];
-            this.akun.simpan();
-            muat.forEach((k) => this.kirimPohonServer('simpan', k));
+            const baru = this.pohonTeman.filter((k) => !this.pohonObrolan.includes(k));
+            const muat = baru.slice(0, Math.max(0, MAKS_ANGGOTA - this.pohonObrolan.length));
+            this.pohonObrolan = [...this.pohonObrolan, ...muat];
+            muat.forEach((k) => this.tambahKeAkun(k));
             this.lihatPohonku();
+            this.segarkanStatusKartu();
+            this.simpanRiwayat();
             this.tampilkan(muat.length ? `${muat.length} orang ditambahkan ke pohonmu.` : 'Semua orang di pohon itu sudah ada di pohonmu.');
         },
 
         // ---------- riwayat chat ----------
-        daftarObrolan: [], // [{id, judul, diubah}]
+        daftarObrolan: [], // [{id, judul, diubah, pohon}]
         idObrolan: null, // id obrolan yang sedang dibuka (null = obrolan baru, belum tersimpan)
         panelRiwayat: false,
         mauHapus: null,
@@ -360,7 +385,7 @@ export function tanya() {
 
         /** Pasang pesan tersimpan; status "sudah di pohon" dihitung ulang dari pohon sekarang. */
         pasangPesan(daftar) {
-            const pohonKu = this.akun.pohon;
+            const pohonKu = this.pohonObrolan;
             this.pesan = (Array.isArray(daftar) ? daftar : []).slice(-MAKS_RIWAYAT).map((m) => {
                 const p = { ...m, id: idBaru() };
                 if (p.peran === 'ai' && p.jenis_kartu === 'jalur' && p.kode_hubungan) {
@@ -382,7 +407,7 @@ export function tanya() {
                 if (this.akun.masuk) {
                     this.daftarObrolan = await apiRiwayat('GET', '/api/riwayat');
                 } else {
-                    this.daftarObrolan = tamuObrolan.baca().map(({ id, judul, diubah }) => ({ id, judul, diubah }));
+                    this.daftarObrolan = tamuObrolan.baca().map(({ id, judul, diubah, pohon: ph }) => ({ id, judul, diubah, pohon: ph ?? null }));
                 }
             } catch {
                 this.daftarObrolan = [];
@@ -397,15 +422,21 @@ export function tanya() {
             if (id === this.idObrolan && this.pesan.length) return;
             this.simpanSekarang();
             let isi = null;
+            let ph = null;
             try {
-                isi = this.akun.masuk ? (await apiRiwayat('GET', `/api/riwayat/${id}`)).pesan : tamuObrolan.baca().find((o) => o.id === id)?.pesan;
+                const o = this.akun.masuk ? await apiRiwayat('GET', `/api/riwayat/${id}`) : tamuObrolan.baca().find((x) => x.id === id);
+                isi = o?.pesan;
+                ph = o?.pohon ?? null;
             } catch {
                 isi = null;
             }
             if (!isi) return this.tampilkan('Obrolan itu tidak bisa dibuka.');
+            // obrolan lama (sebelum pohon per obrolan): pohonnya diambil dari kartu yang dulu disimpan
+            if (!Array.isArray(ph)) ph = isi.filter((m) => m.jenis_kartu === 'jalur' && m.tersimpan && m.kode_hubungan).map((m) => m.kode_hubungan);
             this.mulaiBersih();
             this.idObrolan = id;
             this._token = { id };
+            this.pasangPohon(ph);
             this.pasangPesan(isi);
         },
 
@@ -415,6 +446,7 @@ export function tanya() {
             this.mulaiBersih();
             this.idObrolan = null;
             this._token = { id: null };
+            this.pasangPohon([]);
             this.panelRiwayat = false;
             this.$nextTick(() => this.$refs.kolom?.focus());
         },
@@ -440,12 +472,15 @@ export function tanya() {
             } catch {
                 return this.tampilkan('Gagal menghapus obrolan. Coba lagi.');
             }
+            const pohonDihapus = id === this.idObrolan ? [...this.pohonObrolan] : (this.daftarObrolan.find((o) => o.id === id)?.pohon ?? []);
             this.daftarObrolan = this.daftarObrolan.filter((o) => o.id !== id);
+            pohonDihapus.forEach((k) => this.lepasDariAkun(k, id));
             if (id === this.idObrolan) {
                 clearTimeout(this._tundaRiwayat);
                 this.mulaiBersih();
                 this.idObrolan = null;
                 this._token = { id: null };
+                this.pasangPohon([]);
             }
         },
 
@@ -464,21 +499,22 @@ export function tanya() {
             const pesan = JSON.parse(JSON.stringify(this.pesan.slice(-MAKS_RIWAYAT))).map(({ id, ...m }) => m);
             const judul = judulDari(pesan);
             const diubah = new Date().toISOString();
+            const pohonIni = [...this.pohonObrolan];
             const catatDaftar = (id) => {
-                this.daftarObrolan = [{ id, judul, diubah }, ...this.daftarObrolan.filter((o) => o.id !== id)];
+                this.daftarObrolan = [{ id, judul, diubah, pohon: pohonIni }, ...this.daftarObrolan.filter((o) => o.id !== id)];
                 if (token === this._token) this.idObrolan = id;
             };
 
             if (!this.akun.masuk) {
                 token.id ??= `L${Date.now()}`;
-                tamuObrolan.tulis([{ id: token.id, judul, diubah, pesan }, ...tamuObrolan.baca().filter((o) => o.id !== token.id)]);
+                tamuObrolan.tulis([{ id: token.id, judul, diubah, pesan, pohon: pohonIni }, ...tamuObrolan.baca().filter((o) => o.id !== token.id)]);
                 catatDaftar(token.id);
                 return;
             }
             // berurutan, supaya obrolan baru tidak terbuat dua kali
             this._antrian = this._antrian.then(async () => {
                 try {
-                    const r = await apiRiwayat('PUT', '/api/riwayat', { id: token.id, pesan });
+                    const r = await apiRiwayat('PUT', '/api/riwayat', { id: token.id, pesan, pohon: pohonIni });
                     token.id = r.id;
                     catatDaftar(r.id);
                 } catch {
@@ -506,8 +542,6 @@ export function tanya() {
                 if (Array.isArray(kode) && kode.length) {
                     this.akun.pohon = kode;
                     this.akun.simpan();
-                    pohon?.setAnggota(kode);
-                    if (!this.penerima || this.penerima === 'teman') this.penerima = kode[0];
                 }
             } catch {
                 /* offline: pakai yang di localStorage */
@@ -532,7 +566,7 @@ export function tanya() {
         /** semua penerima "Coba sapa dia": orang di pohon dulu, lalu keluarga lain, lalu teman sebaya */
         get kelompokPenerima() {
             const label = (k) => `${sapaanUtama(k)} · ${HUBUNGAN[k].nama.toLowerCase()}`;
-            const diPohon = this.akun.pohon.filter((k) => HUBUNGAN[k]);
+            const diPohon = this.pohonObrolan.filter((k) => HUBUNGAN[k]);
             const lain = Object.keys(HUBUNGAN).filter((k) => !diPohon.includes(k));
             return [
                 { judul: 'Di pohonmu', isi: diPohon.map((k) => ({ kode: k, label: label(k) })) },
@@ -573,7 +607,7 @@ export function tanya() {
             this.akun.catat('tanya');
             if (this.akun.hitung.tanya >= 10) this.akun.beriLencana('rajin_bertanya');
 
-            const hasil = await this.denganMuat(LANGKAH, () => api.tanya(teks, this.akun.pohon), teks);
+            const hasil = await this.denganMuat(LANGKAH, () => api.tanya(teks, this.pohonObrolan), teks);
             const p = this.tambahPesan({ peran: 'ai', tersimpan: false, ...hasil });
 
             this.simpanRiwayat();
@@ -597,7 +631,7 @@ export function tanya() {
         bukaSapa(teks) {
             const m = teks.toLowerCase();
             // cari penerima dari kata di kalimat ("coba sapa mamak"): orang di pohon dulu, lalu semua hubungan
-            const urut = [...new Set([...this.akun.pohon, ...Object.keys(HUBUNGAN)])].filter((k) => HUBUNGAN[k]);
+            const urut = [...new Set([...this.pohonObrolan, ...Object.keys(HUBUNGAN)])].filter((k) => HUBUNGAN[k]);
             const kata = (k) => sapaanUtama(k).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const cocok = urut.find((k) => !BUKAN_SAPAAN.includes(sapaanUtama(k)) && new RegExp(`(^|[^a-z])${kata(k)}([^a-z]|$)`).test(m));
             if (cocok) this.penerima = cocok;
@@ -646,10 +680,9 @@ export function tanya() {
         simpan(p, el) {
             if (!p.boleh_simpan || p.tersimpan) return;
             if (this.pohonTeman) this.lihatPohonku();
-            if (this.akun.pohon.length >= MAKS_ANGGOTA) return this.tampilkan(`Pohonmu sudah penuh (maks ${MAKS_ANGGOTA} orang).`);
-            this.akun.pohon = [...this.akun.pohon, p.kode_hubungan];
-            this.akun.simpan();
-            this.kirimPohonServer('simpan', p.kode_hubungan);
+            if (this.pohonObrolan.length >= MAKS_ANGGOTA) return this.tampilkan(`Pohonmu sudah penuh (maks ${MAKS_ANGGOTA} orang).`);
+            this.pohonObrolan = [...this.pohonObrolan, p.kode_hubungan];
+            this.tambahKeAkun(p.kode_hubungan);
             p.tersimpan = true;
             this.pesan.forEach((q) => {
                 if (q.kode_hubungan === p.kode_hubungan) q.boleh_simpan = false;
@@ -666,23 +699,35 @@ export function tanya() {
         },
 
         hapusAnggota(kode) {
-            this.akun.pohon = this.akun.pohon.filter((k) => k !== kode);
-            this.akun.simpan();
-            this.kirimPohonServer('hapus', kode);
+            this.pohonObrolan = this.pohonObrolan.filter((k) => k !== kode);
+            this.lepasDariAkun(kode);
             this.dipilih = null;
             this.pesan.forEach((q) => {
                 if (q.kode_hubungan === kode) Object.assign(q, { tersimpan: false, boleh_simpan: true, alasan_tidak_simpan: null });
             });
-            pohon?.setAnggota(this.akun.pohon);
+            pohon?.setAnggota(this.pohonObrolan);
+            this.simpanRiwayat();
         },
 
         aturUlangPohon() {
-            const lama = [...this.akun.pohon];
-            this.akun.pohon = [];
-            this.akun.simpan();
-            lama.forEach((k) => this.kirimPohonServer('hapus', k));
+            const lama = [...this.pohonObrolan];
+            this.pohonObrolan = [];
+            lama.forEach((k) => this.lepasDariAkun(k));
             this.dipilih = null;
-            pohon?.setAnggota(this.akun.pohon);
+            this.segarkanStatusKartu();
+            pohon?.setAnggota(this.pohonObrolan);
+            this.simpanRiwayat();
+        },
+
+        /** status tombol "Simpan ke pohon" di kartu jalur mengikuti pohon obrolan ini */
+        segarkanStatusKartu() {
+            const ph = this.pohonObrolan;
+            this.pesan.forEach((q) => {
+                if (q.peran !== 'ai' || q.jenis_kartu !== 'jalur' || !q.kode_hubungan) return;
+                const ada = ph.includes(q.kode_hubungan);
+                const penuh = ph.length >= MAKS_ANGGOTA;
+                Object.assign(q, { tersimpan: ada, boleh_simpan: !ada && !penuh && !!HUBUNGAN[q.kode_hubungan], alasan_tidak_simpan: ada ? 'sudah_ada' : penuh ? 'pohon_penuh' : null });
+            });
         },
 
         pakaiKalimat(kalimat, penerima) {

@@ -10,10 +10,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Satu percakapan di tab Tanya.
  */
-#[Fillable(['user_id', 'judul'])]
+#[Fillable(['user_id', 'judul', 'pohon'])]
 class Percakapan extends Model
 {
     protected $table = 'percakapan';
+
+    protected function casts(): array
+    {
+        return ['pohon' => 'array'];
+    }
 
     public function user(): BelongsTo
     {

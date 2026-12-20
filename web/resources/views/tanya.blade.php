@@ -205,18 +205,34 @@
 
         {{-- kolom ketik (selalu terlihat) --}}
         <form class="shrink-0 bg-krem/95 px-4 pb-4 pt-3 shadow-[0_-10px_24px_-20px_rgba(90,40,10,.5)]" x-on:submit.prevent="modeSapa ? kirimSapa() : kirim()">
-            <div x-show="modeSapa" x-cloak x-transition class="mb-2 flex items-center gap-2">
-                <label for="penerima" class="shrink-0 text-xs font-semibold text-arang/70">Kirim ke:</label>
-                <select id="penerima" x-model="penerima" class="min-h-10 flex-1 rounded-full border border-marun/20 bg-white px-3 text-sm focus:border-emas focus:outline-none">
-                    <template x-for="g in kelompokPenerima" :key="g.judul">
-                        <optgroup :label="g.judul">
-                            <template x-for="r in g.isi" :key="r.kode">
-                                <option :value="r.kode" x-text="r.label" :selected="r.kode === penerima"></option>
-                            </template>
-                        </optgroup>
-                    </template>
-                </select>
-                <button type="button" x-on:click="modeSapa = false" class="min-h-10 rounded-full px-3 text-xs text-arang/60 hover:bg-marun/10">Batal</button>
+            {{-- pilih mode: tanya ke Etek atau coba sapa kerabat; saat menyapa, pilihan penerima muncul di sebelahnya --}}
+            <div class="mb-2 flex min-h-10 flex-wrap items-center gap-2">
+                <div class="inline-flex shrink-0 rounded-full bg-marun/[.07] p-1" role="tablist" aria-label="Mode">
+                    <button type="button" role="tab" :aria-selected="!modeSapa" x-on:click="modeSapa = false; $nextTick(() => $refs.kolom.focus())"
+                            class="inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition duration-300"
+                            :class="!modeSapa ? 'bg-white text-marun shadow-sm' : 'text-arang/60 hover:text-marun'">
+                        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+                        Tanya Etek
+                    </button>
+                    <button type="button" role="tab" :aria-selected="modeSapa" x-on:click="modeSapa = true; $nextTick(() => $refs.kolom.focus())"
+                            class="inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition duration-300"
+                            :class="modeSapa ? 'bg-white text-marun shadow-sm' : 'text-arang/60 hover:text-marun'">
+                        <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+                        Coba sapa dia
+                    </button>
+                </div>
+                <div x-show="modeSapa" x-cloak x-transition.opacity class="flex min-w-[12rem] flex-1 items-center gap-2">
+                    <label for="penerima" class="shrink-0 text-xs font-semibold text-arang/60">ke</label>
+                    <select id="penerima" x-model="penerima" class="min-h-9 min-w-0 flex-1 rounded-full border border-marun/20 bg-white px-3 text-sm focus:border-emas focus:outline-none">
+                        <template x-for="g in kelompokPenerima" :key="g.judul">
+                            <optgroup :label="g.judul">
+                                <template x-for="r in g.isi" :key="r.kode">
+                                    <option :value="r.kode" x-text="r.label" :selected="r.kode === penerima"></option>
+                                </template>
+                            </optgroup>
+                        </template>
+                    </select>
+                </div>
             </div>
             <div class="flex items-end gap-2">
                 <div class="relative flex-1">
@@ -242,11 +258,6 @@
                 <button type="submit" :disabled="memuat" class="tombol tombol-utama size-[3.25rem] shrink-0 !p-0 disabled:opacity-40" aria-label="Kirim">
                     <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-            </div>
-            <div class="mt-2 flex items-center gap-2">
-                <button type="button" x-on:click="modeSapa = !modeSapa; $nextTick(() => $refs.kolom.focus())"
-                        class="min-h-9 rounded-full border px-3.5 text-xs font-semibold transition duration-300"
-                        :class="modeSapa ? 'border-marun bg-marun text-krem' : 'border-marun/25 text-marun hover:bg-marun/10'">Coba sapa dia</button>
             </div>
         </form>
     </section>

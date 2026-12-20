@@ -12,9 +12,11 @@ use Illuminate\Support\Str;
 /**
  * Riwayat chat Batanyo milik user yang login (daftar obrolan seperti ChatGPT).
  *
- *   GET    /api/riwayat               -> [{id, judul, diubah}]   daftar obrolan (terbaru dulu, maks 50)
- *   GET    /api/riwayat/{id}          -> {id, pesan: [...]}      isi satu obrolan
- *   PUT    /api/riwayat {id?, pesan}  -> {id}                    simpan isi obrolan; tanpa id = obrolan baru
+ *   GET    /api/riwayat                      -> [{id, judul, diubah, pohon}]   daftar obrolan (terbaru dulu, maks 50)
+ *   GET    /api/riwayat/{id}                 -> {id, pesan: [...], pohon}       isi satu obrolan
+ *   PUT    /api/riwayat {id?, pesan, pohon?} -> {id}                            simpan; tanpa id = obrolan baru
+ *
+ * pohon = kode hubungan yang disimpan di obrolan itu (pohon keluarga per obrolan, maks 28).
  *   DELETE /api/riwayat/{id}          -> hapus satu obrolan
  *
  * Tamu menyimpan riwayat di localStorage (tanya.js).
@@ -25,6 +27,8 @@ class RiwayatController extends Controller
 
     private const MAKS_DAFTAR = 50;
 
+    private const MAKS_POHON = 28;
+
     private const JENIS = ['jalur', 'nada', 'adat', 'tanya_balik', 'tolak'];
 
     public function index(Request $request): JsonResponse
@@ -33,8 +37,8 @@ class RiwayatController extends Controller
             ->whereHas('pesan')
             ->orderByDesc('updated_at')->orderByDesc('id')
             ->limit(self::MAKS_DAFTAR)
-            ->get(['id', 'judul', 'updated_at'])
-            ->map(fn (Percakapan $p) => ['id' => $p->id, 'judul' => $p->judul ?: 'Obrolan', 'diubah' => $p->updated_at?->toIso8601String()]);
+            ->get(['id', 'judul', 'pohon', 'updated_at'])
+            ->map(fn (Percakapan $p) => ['id' => $p->id, 'judul' => $p->judul ?: 'Obrolan', 'diubah' => $p->updated_at?->toIso8601String(), 'pohon' => $p->pohon]);
 
         return response()->json($daftar);
     }
@@ -47,7 +51,7 @@ class RiwayatController extends Controller
             ->map(fn (Pesan $m) => $m->kartu_json ?? ['peran' => $m->peran, 'teks' => $m->teks])
             ->values();
 
-        return response()->json(['id' => $p->id, 'pesan' => $pesan]);
+        return response()->json(['id' => $p->id, 'pesan' => $pesan, 'pohon' => $p->pohon]);
     }
 
     public function simpan(Request $request): JsonResponse
@@ -58,6 +62,8 @@ class RiwayatController extends Controller
             'pesan.*' => ['array'],
             'pesan.*.peran' => ['required', 'in:user,ai'],
             'pesan.*.teks' => ['nullable', 'string', 'max:2000'],
+            'pohon' => ['sometimes', 'nullable', 'array', 'max:'.self::MAKS_POHON],
+            'pohon.*' => ['string', 'max:40', 'regex:/^[a-z_]+$/'],
         ]);
         // validate() hanya mengembalikan kunci yang disebut di aturan; isi kartu dipakai utuh setelah lolos cek
         $pesan = array_values((array) $request->input('pesan', []));
@@ -87,6 +93,9 @@ class RiwayatController extends Controller
 
             $pertama = collect($pesan)->firstWhere('peran', 'user');
             $p->judul = $pertama ? Str::limit((string) ($pertama['teks'] ?? ''), 115) : null;
+            if ($request->has('pohon')) {
+                $p->pohon = array_values(array_unique((array) $request->input('pohon', [])));
+            }
             $p->save();
             $p->touch();
 

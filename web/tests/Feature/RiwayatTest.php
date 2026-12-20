@@ -94,4 +94,28 @@ class RiwayatTest extends TestCase
         $u = User::factory()->create();
         $this->actingAs($u)->putJson('/api/riwayat', ['pesan' => [['peran' => 'admin', 'teks' => 'x']]])->assertUnprocessable();
     }
+
+    public function test_tiap_obrolan_punya_pohon_sendiri(): void
+    {
+        $u = User::factory()->create();
+
+        $a = $this->actingAs($u)->putJson('/api/riwayat', ['pesan' => $this->pesanContoh(), 'pohon' => ['ayah', 'ibu']])->json('id');
+        $b = $this->actingAs($u)->putJson('/api/riwayat', ['pesan' => $this->pesanContoh('mamak aku panggil apa'), 'pohon' => ['saudara_lk_ibu']])->json('id');
+
+        $this->actingAs($u)->getJson("/api/riwayat/{$a}")->assertJsonPath('pohon', ['ayah', 'ibu']);
+        $this->actingAs($u)->getJson("/api/riwayat/{$b}")->assertJsonPath('pohon', ['saudara_lk_ibu']);
+        $this->actingAs($u)->getJson('/api/riwayat')->assertJsonPath('0.pohon', ['saudara_lk_ibu'])->assertJsonPath('1.pohon', ['ayah', 'ibu']);
+
+        // simpan tanpa kunci pohon tidak menghapus pohon yang sudah ada
+        $this->actingAs($u)->putJson('/api/riwayat', ['id' => $a, 'pesan' => $this->pesanContoh()])->assertOk();
+        $this->actingAs($u)->getJson("/api/riwayat/{$a}")->assertJsonPath('pohon', ['ayah', 'ibu']);
+    }
+
+    public function test_pohon_obrolan_ditolak_kalau_tidak_sah(): void
+    {
+        $u = User::factory()->create();
+
+        $this->actingAs($u)->putJson('/api/riwayat', ['pesan' => $this->pesanContoh(), 'pohon' => ['<script>']])->assertUnprocessable();
+        $this->actingAs($u)->putJson('/api/riwayat', ['pesan' => $this->pesanContoh(), 'pohon' => array_fill(0, 29, 'ayah')])->assertUnprocessable();
+    }
 }
