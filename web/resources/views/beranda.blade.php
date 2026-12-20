@@ -193,9 +193,9 @@
 
                     {{-- 3. kartu dibalik --}}
                     <div x-show="langkah === 2" x-cloak x-transition:enter="transition duration-300" x-transition:enter-start="opacity-0 translate-y-2" class="absolute inset-0 grid place-items-center p-6" style="perspective: 1100px">
-                        <div class="relative h-60 w-full max-w-sm cursor-pointer transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style="transform-style: preserve-3d"
-                             :style="`transform: rotateY(${dibalik ? 180 : 0}deg)`" x-on:click="dibalik = !dibalik">
-                            <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden">
+                        <div class="relative h-60 w-full max-w-sm cursor-pointer transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] [transform-style:preserve-3d]"
+                             :style="{ transform: `rotateY(${dibalik ? 180 : 0}deg)` }" x-on:click="dibalik = !dibalik">
+                            <div class="bingkai-songket [backface-visibility:hidden] [-webkit-backface-visibility:hidden]" style="position: absolute; inset: 0">
                                 <div class="relative flex h-full flex-col rounded-[19px] bg-[#fffaf0] p-6">
                                     <div class="flex items-start justify-between">
                                         <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-arang/45">Panggil dia</p>
@@ -208,7 +208,7 @@
                                     <span class="sudut-lipat" aria-hidden="true"></span>
                                 </div>
                             </div>
-                            <div class="bingkai-songket absolute inset-0" style="backface-visibility:hidden; transform: rotateY(180deg)">
+                            <div class="bingkai-songket [backface-visibility:hidden] [-webkit-backface-visibility:hidden]" style="position: absolute; inset: 0; transform: rotateY(180deg)">
                                 <div class="flex h-full flex-col rounded-[19px] bg-arang p-6 text-sm text-krem">
                                     <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-krem/50">Kenapa Pak Etek?</p>
                                     <ol class="mt-3 space-y-1.5 border-l-2 border-emas/60 pl-3">
@@ -268,7 +268,6 @@
                             <p class="text-xs font-semibold uppercase tracking-wider text-arang/45">Untuk</p>
                             <p class="text-sm font-medium">{{ $n['untuk'] }}</p>
                             <blockquote class="mt-4 flex-1 rounded-2xl bg-krem px-4 py-3 text-[15px] italic leading-relaxed text-arang/85">“{{ $n['contoh'] }}”</blockquote>
-                            <p class="mt-2 text-[11px] text-arang/40">Contoh dari data tim ({{ $n['id'] }})</p>
                         </div>
                     </article>
                 @endforeach
